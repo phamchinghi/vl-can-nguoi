@@ -1,0 +1,39 @@
+# Hạ tầng cho môi trường phát triển: PostgreSQL, Redis, S3 giả lập.
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-cannguoi}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cannguoi_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-cannguoi}
+    ports:
+      - '${POSTGRES_PORT:-5432}:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-cannguoi}']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - '${REDIS_PORT:-6379}:6379'
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # S3 giả lập cho dev (ảnh nơi làm việc). Production dùng S3 hoặc dịch vụ tương đương.
+  s3:
+    image: adobe/s3mock:latest
+    environment:
+      COM_ADOBE_TESTING_S3MOCK_STORE_INITIAL_BUCKETS: ${S3_BUCKET:-cannguoi-dev}
+      COM_ADOBE_TESTING_S3MOCK_STORE_REGION: ${S3_REGION:-ap-southeast-1}
+    ports:
+      - '${S3_PORT:-9090}:9090'
+
+volumes:
+  postgres_data:

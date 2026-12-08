@@ -1,0 +1,270 @@
+# Cần Người Bình Đại – CLAUDE.md
+
+Ứng dụng tìm việc thời vụ ở xã Bình Đại (tỉnh Vĩnh Long). Người tuyển (chủ quán, chủ shop, chủ đầm tôm…) đăng tin; người tìm việc lọc theo ngành nghề, giờ giấc, mức lương rồi gọi hoặc nhắn Zalo/Facebook. **Miễn phí cho cả hai phía; cách kiếm tiền tính sau.**
+
+File này vừa là hướng dẫn làm việc, vừa là **bảng theo dõi tiến độ**. Mỗi lần xong một chức năng, cập nhật bảng ở Mục 4 và Mục 6.
+
+---
+
+## 1. Tài liệu gốc (đọc trước khi làm)
+
+| Tài liệu                                                | Dùng để                                                                                                |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `can-nguoi-binh-dai/BRS-Can-Nguoi-Binh-Dai.docx` (v1.1) | Yêu cầu nghiệp vụ BR-xx, quy tắc QT-xx, **Mục 12: công nghệ và Jenkins**                               |
+| `can-nguoi-binh-dai/FSD-Can-Nguoi-Binh-Dai.docx` (v1.0) | Đặc tả hành vi từng chức năng FN-01 → FN-21: luồng chính, ngoại lệ, trường dữ liệu, tiêu chí chấp nhận |
+| `can-nguoi-binh-dai/ui/man-hinh.html`                   | Bản mẫu 57 màn hình (mở bằng trình duyệt, nhảy tới `#FN-05`…)                                          |
+| `can-nguoi-binh-dai/ui/DESIGN.md`                       | Token màu, cỡ chữ, khoảng cách của phong cách A                                                        |
+| `can-nguoi-binh-dai/kiem-tien.md`                       | Ghi chú kiếm tiền (chưa triển khai)                                                                    |
+
+Đọc file .docx bằng `pandoc -t markdown <file>` hoặc `textutil -convert txt -stdout <file>`.
+
+## 2. Quyết định đã chốt (không hỏi lại)
+
+- **Phong cách giao diện A** (flat, viền 1px, không bóng, xanh dương `#1D6FD8`, font Be Vietnam Pro). Không dark mode ở bản đầu.
+- **Front-end:** React Native + Expo SDK + TypeScript, Expo Router, TanStack Query, Zustand, React Hook Form + Zod, expo-notifications. Trang web chia sẻ tin: Next.js (SSR).
+- **Back-end:** Node.js 22 + NestJS + TypeScript, PostgreSQL 16 + Prisma, Redis 7 + BullMQ. Tìm kiếm không dấu bằng `unaccent` + `pg_trgm`.
+- **Monorepo** pnpm + Turborepo: `apps/mobile`, `apps/web`, `apps/api`, `packages/shared` (kiểu dữ liệu, schema Zod, danh mục mặc định).
+- **Triển khai:** Docker Compose + Nginx; **Jenkins** Multibranch Pipeline (PR chỉ kiểm tra, `develop` → Staging, `main`/tag → Production sau bước duyệt thủ công); app di động qua EAS Build/Submit/Update.
+- **Người dùng:** ai cũng đăng ký được; một cờ vai trò `employer` hoặc `seeker` chọn khi đăng ký, đổi được sau. Quản trị viên là vai trò `admin` riêng.
+- **Xem tin tự do, ẩn liên hệ tới khi đăng nhập.**
+- Không bán hay cho thuê lại phần mềm. Không thu phí ai ở phiên bản này.
+
+## 3. Quy tắc bắt buộc khi viết code
+
+### 3.1 Nghiệp vụ và bảo mật
+
+1. **Liên hệ không bao giờ lọt ra khỏi API công khai** (BR-33): số điện thoại, Zalo, Facebook nằm ở bảng riêng `job_contacts`, chỉ trả qua API riêng cho người đã đăng nhập. Không có trong danh sách tin, chi tiết tin, bản xem trước khi chia sẻ, trang Next.js, nhật ký, hay Sentry. Response luôn đi qua DTO/mapper, không trả thẳng entity.
+2. **Kiểm tra quyền ở máy chủ** cho mọi API (guard theo vai trò). Không tin giao diện.
+3. **Một nguồn schema:** schema Zod ở `packages/shared`, app và API dùng chung.
+4. **Bám FSD:** thông báo lỗi dùng đúng câu tiếng Việt trong FSD; mỗi chức năng phải đạt các **tiêu chí chấp nhận (AC)** của nó và có test cho các AC đó.
+5. **Bám bản mẫu UI** `man-hinh.html` và token ở `DESIGN.md`; không tự thêm màu hay phong cách.
+6. Nhật ký và Sentry **không ghi số điện thoại, OTP, token** (Nghị định 13/2023).
+7. Trạng thái tin đi qua một máy trạng thái duy nhất (FSD Mục 3.2), không sửa trạng thái rải rác.
+8. Không tự thêm tính năng ngoài FSD. Muốn thêm thì hỏi.
+9. Không commit khi chưa được yêu cầu; khi commit theo Mục 3.7. Không đưa mật khẩu, khóa API vào mã (dùng `.env` và Jenkins Credentials).
+
+### 3.2 Viết mã theo SOLID
+
+| Nguyên tắc                        | Áp dụng trong dự án                                                                                                                                                                                                                                                                                    |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **S** – một lý do để thay đổi     | Controller chỉ nhận request và gọi service. Service chứa nghiệp vụ. Repository là nơi duy nhất chạm Prisma. Màn hình/component chỉ hiển thị; logic đặt trong hook; gọi API đặt trong lớp `api` của feature. Một file một trách nhiệm.                                                                  |
+| **O** – mở để thêm, đóng để sửa   | Thêm hành vi bằng cách thêm class/mục mới, không sửa chỗ đang chạy. Ví dụ: mỗi bộ lọc tìm kiếm là một class cùng interface `JobFilter`; mỗi quy tắc phát hiện từ khóa đáng ngờ là một `SuspiciousRule`; chuyển trạng thái tin là một bảng khai báo, không phải chuỗi `if`.                             |
+| **L** – thay thế được             | Mọi bản cài đặt của một interface dùng thay nhau được mà không đổi hành vi hợp đồng. Ví dụ `FakeOtpSender` (dev, test) và `SmsOtpSender` (thật) phải cho cùng kết quả đối với bên gọi.                                                                                                                 |
+| **I** – interface nhỏ             | Tách theo vai trò: `OtpSender`, `PushSender`, `ImageStorage`, `Clock`, `JobRepository`… Không gom thành một interface "dịch vụ ngoài" to. Bên dùng chỉ phụ thuộc phần nó cần.                                                                                                                          |
+| **D** – phụ thuộc vào abstraction | Service nhận interface qua dependency injection của NestJS (injection token), không tự `new` dịch vụ ngoài, không import trực tiếp SDK trong service. Ở app, API client và storage được cấp qua provider/hook để thay được khi test. Thời gian lấy từ `Clock`, không gọi `Date.now()` trong nghiệp vụ. |
+
+### 3.3 Không hard-code: khai báo tập trung, dùng lại
+
+**Mọi chuỗi chữ và mọi giá trị hằng phải được khai báo đúng một lần ở nơi tập trung, rồi import để dùng.** Không viết trực tiếp trong JSX, service, controller, test.
+
+| Loại                                                                                                  | Nơi khai báo duy nhất                                                                                                           | Ví dụ                                                                                                                                                             |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Chữ hiển thị cho người dùng (nhãn, nút, tiêu đề, thông báo lỗi, thông báo đẩy, nội dung nhắc an toàn) | `packages/shared/src/messages/vi.ts`, theo khóa có nhóm. Chuỗi có tham số là hàm hoặc mẫu có chỗ điền. App, web, API dùng chung | `MESSAGES.auth.otpWrong(attemptsLeft)`                                                                                                                            |
+| Giá trị cấu hình nghiệp vụ                                                                            | `packages/shared/src/constants/limits.ts`, `timings.ts`…                                                                        | `MAX_ACTIVE_JOBS = 10`, `CONTACT_VIEWS_PER_DAY = 30`, `REPORTS_TO_AUTO_HIDE = 3`, `QUIET_HOURS = { start: '21:00', end: '06:00' }`, `REFRESH_TOKEN_TTL_DAYS = 90` |
+| Tập giá trị cố định (vai trò, trạng thái tin, ca làm, hình thức lương, lý do báo cáo, loại sự kiện)   | `packages/shared/src/constants/enums.ts` dùng `as const` hoặc enum; Prisma enum lấy cùng nguồn                                  | `UserRole.Employer`, `JobStatus.Active` – không viết `'employer'`, `'active'`                                                                                     |
+| Mã lỗi API                                                                                            | `packages/shared/src/constants/error-codes.ts`; lỗi nghiệp vụ là `AppError(ErrorCode.X)`                                        | `ErrorCode.ContactDailyLimitReached`                                                                                                                              |
+| Cấu hình môi trường (URL, khóa, tên bucket, cổng)                                                     | `.env` qua `ConfigModule`, kiểm tra bằng Zod lúc khởi động; truy cập qua một `AppConfigService`                                 | Không đọc `process.env` rải rác                                                                                                                                   |
+| Token giao diện (màu, cỡ chữ, khoảng cách, bo góc, độ cao nút)                                        | `apps/mobile/src/theme/tokens.ts`, lấy từ `DESIGN.md`                                                                           | Không viết mã màu hay số pixel trong component                                                                                                                    |
+| Đường dẫn route, khóa TanStack Query, khóa MMKV/SecureStore, tên hàng đợi BullMQ, tên sự kiện         | Mỗi loại một file khai báo (`routes.ts`, `query-keys.ts`, `storage-keys.ts`, `queue-names.ts`)                                  | `QUERY_KEYS.jobs.detail(id)`                                                                                                                                      |
+| Danh mục (ngành nghề, ca làm, khu vực, mẫu tin)                                                       | Lấy từ API/CSDL; chỉ giá trị khởi tạo nằm ở file seed                                                                           | Không liệt kê cứng trong giao diện                                                                                                                                |
+
+Quy tắc kèm theo:
+
+- Thấy cùng một giá trị hoặc cùng một đoạn logic **lần thứ hai** thì tách ra dùng lại, không chép.
+- Chỉ được viết thẳng các số `0`, `1`, `-1` và chuỗi rỗng khi nghĩa toán học rõ ràng (chỉ số mảng, bộ đếm).
+- Test cũng dùng hằng và khóa thông báo chung để đối chiếu, không chép lại câu chữ.
+- Đổi một thông báo hay một giới hạn là sửa **một chỗ**.
+
+### 3.4 Mã dễ đọc, dễ bảo trì, không lồng
+
+**Không viết lồng method.** Hiểu là bốn điều sau (nếu hiểu khác thì người dùng nói):
+
+1. Không định nghĩa hàm bên trong hàm. Ngoại lệ duy nhất: callback ngắn một dòng cho `map`, `filter`, `find`, `some`.
+2. Không gọi lồng nhiều tầng kiểu `a(b(c(d())))`. Gán kết quả trung gian vào biến có tên.
+3. Không lồng `if`, `for`, `try` quá **2 tầng**. Dùng _guard clause_ (trả về sớm) và tách thành hàm nhỏ có tên.
+4. Dùng `async/await`, không lồng `.then()`; không lồng toán tử ba ngôi.
+
+Các giới hạn mặc định (ESLint ép, xem Mục 3.5):
+
+| Hạng mục                 | Giới hạn                                    |
+| ------------------------ | ------------------------------------------- |
+| Độ dài một hàm           | ≤ 20 dòng                                   |
+| Số tham số               | ≤ 3 (nhiều hơn thì dùng một object có kiểu) |
+| Độ lồng khối             | ≤ 2                                         |
+| Độ phức tạp (cyclomatic) | ≤ 8                                         |
+| Độ dài file              | ≤ 200 dòng; component React ≤ 150 dòng      |
+
+Quy ước khác:
+
+- Tên rõ nghĩa, bằng tiếng Anh trong mã (chữ hiển thị mới là tiếng Việt, lấy từ `messages`). Hàm bắt đầu bằng động từ (`calculateExpiry`), biến boolean bắt đầu bằng `is`, `has`, `can`. Không viết tắt khó hiểu.
+- Nghiệp vụ thuần (tính hạn tin, so khớp từ khóa, kiểm tra chuyển trạng thái, lọc lương) viết thành **hàm thuần** để test dễ.
+- Chú thích chỉ nói **vì sao** (ví dụ: `// BR-33: liên hệ không được trả cho khách`). Code khó hiểu thì sửa code, không bù bằng chú thích.
+- TypeScript `strict`. Không `any`, không `@ts-ignore`, không `console.log`, không code chết, không biến thừa.
+- Lỗi nghiệp vụ dùng `AppError` có `ErrorCode`, không ném chuỗi hay `Error` chung chung.
+- Tên file, thư mục theo kiểu `kebab-case`; một class hoặc một component chính mỗi file.
+
+### 3.5 Cấu trúc thư mục và cách ép quy tắc
+
+```
+apps/api/src/modules/<module>/
+  <module>.controller.ts     # chỉ nhận request, gọi service
+  <module>.service.ts        # nghiệp vụ
+  <module>.repository.ts     # truy cập Prisma
+  dto/  mappers/  policies/  # DTO, đổi entity ↔ response, quy tắc quyền
+apps/mobile/src/features/<feature>/
+  screens/  components/  hooks/  api/
+apps/mobile/src/theme/tokens.ts
+packages/shared/src/
+  constants/  messages/  schemas/  types/
+```
+
+Ép bằng công cụ (cấu hình ở Giai đoạn 0, chạy trong Jenkins, lỗi thì pipeline đỏ):
+
+- ESLint: `max-lines-per-function`, `max-depth`, `max-params`, `complexity`, `max-lines`, `max-nested-callbacks`, `no-magic-numbers`, `no-nested-ternary`, `no-console`, `@typescript-eslint/no-explicit-any`.
+- `react/jsx-no-literals`: cấm chữ viết thẳng trong JSX, buộc dùng `MESSAGES`.
+- `no-restricted-imports`: cấm controller/service import Prisma và SDK ngoài trực tiếp (chỉ repository và file `*.client.ts` hạ tầng được), cấm feature này import nội bộ của feature khác. Cấu hình ở `eslint.config.mjs`.
+
+### 3.6 Danh sách kiểm tra trước khi báo xong một chức năng
+
+- [ ] Không còn chuỗi chữ hay số "ma thuật" nằm ngoài file khai báo tập trung (rà bằng ESLint và `grep`).
+- [ ] Không hàm nào lồng hàm, không `if` lồng quá 2 tầng, không hàm quá 20 dòng.
+- [ ] Mỗi class, hàm, component chỉ làm một việc; nghiệp vụ nằm ở service/hook, không nằm ở controller hay JSX.
+- [ ] Dịch vụ ngoài đi qua interface và được tiêm vào; có bản giả dùng cho test.
+- [ ] Lint, kiểm tra kiểu, test đều xanh; các AC của FSD đều có test.
+- [ ] Không có liên hệ, OTP, token trong response công khai, nhật ký hay Sentry.
+
+### 3.7 Quy ước commit (Conventional Commits)
+
+Theo https://www.conventionalcommits.org/ (v1.0.0). Dạng: `<type>(<scope>): <mô tả>`.
+
+- **type**: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`.
+- **scope** (tùy chọn): `api`, `mobile`, `web`, `shared`, `db`, `infra`, hoặc mã chức năng như `fn-01`.
+- **mô tả**: tiếng Anh, thức mệnh lệnh, viết thường, không chấm cuối, tối đa 72 ký tự (ví dụ `feat(api): add otp login endpoint`).
+- Thay đổi phá vỡ tương thích: thêm `!` sau type/scope và đoạn `BREAKING CHANGE:` ở phần chân.
+- Thân commit (nếu cần) nói **vì sao**, cách phần mô tả một dòng trống.
+- **Không** thêm `Co-Authored-By` hay dòng ghi công ai khác vào message.
+- Tác giả commit: `bumchini`.
+- Mỗi commit một thay đổi có ý nghĩa; không commit `.env`, khóa, mật khẩu.
+
+## 4. Thứ tự ưu tiên và tiến độ
+
+Trạng thái: ⬜ chưa làm · 🟨 đang làm · ✅ xong (đã qua AC) · ⏸ hoãn
+
+Lý do sắp xếp: làm **vòng lặp cốt lõi** (đăng tin → xem tin → liên hệ) trước để có thứ chạy thật sớm; **an toàn chống lừa đảo phải xong trước khi mở cho người dùng thật**; phần giữ chân và quản trị mở rộng làm sau.
+
+### Giai đoạn 0 – Nền tảng (làm trước tiên)
+
+| #   | Việc                                                                                                                                                                                     | Trạng thái |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| 0.1 | Khởi tạo monorepo (pnpm + Turborepo), TypeScript `strict`, Prettier, **ESLint ép các quy tắc ở Mục 3.4–3.5** (độ dài hàm, độ lồng, magic number, chữ trong JSX, ranh giới module)        | ✅         |
+| 0.2 | `packages/shared`: kiểu dữ liệu, schema Zod, **kho chữ `messages/vi.ts`**, **hằng số `constants/` (limits, timings, enums, error-codes)**, danh mục mặc định                             | ✅         |
+| 0.3 | `apps/api` NestJS: khung dự án, cấu hình, `/health`, Swagger, nhật ký pino                                                                                                               | ✅         |
+| 0.4 | PostgreSQL + Prisma: schema (users, jobs, job_contacts, saved_jobs, reports, events, catalog…), migration, **dữ liệu khởi tạo** (ngành nghề, ca làm, khu vực, mẫu tin, từ khóa đáng ngờ) | ✅         |
+| 0.5 | Docker Compose cho dev (PostgreSQL, Redis, S3Mock (adobe/s3mock) thay S3, vì image MinIO không tải được)                                                                                 | ✅         |
+| 0.6 | `apps/mobile` Expo: khung dự án, Expo Router, bộ token + font theo DESIGN.md, các component dùng chung (nút, ô nhập, thẻ tin, chip, bottom sheet, thanh tab theo vai trò)                | ✅         |
+| 0.7 | `apps/web` Next.js: khung dự án (chỉ để phục vụ FN-12)                                                                                                                                   | ✅         |
+| 0.8 | Jenkinsfile: kiểm tra (lint, tsc, test) cho PR; khung build Docker                                                                                                                       | ✅         |
+
+### Giai đoạn 1 – Vòng lặp cốt lõi (MVP)
+
+| Thứ tự | FN    | Chức năng                                     | Phụ thuộc    | Back-end | Front-end | Trạng thái |
+| ------ | ----- | --------------------------------------------- | ------------ | -------- | --------- | ---------- |
+| 1      | FN-01 | Đăng nhập / đăng ký OTP, chọn vai trò, hồ sơ  | 0.x          | ⬜       | ⬜        | ⬜         |
+| 2      | FN-08 | Danh sách tin (Trang chủ)                     | FN-01        | ⬜       | ⬜        | ⬜         |
+| 3      | FN-10 | Xem chi tiết tin                              | FN-08        | ⬜       | ⬜        | ⬜         |
+| 4      | FN-11 | Xem liên hệ, Gọi / Zalo / Facebook            | FN-01, FN-10 | ⬜       | ⬜        | ⬜         |
+| 5      | FN-05 | Đăng tin tuyển                                | FN-01        | ⬜       | ⬜        | ⬜         |
+| 6      | FN-06 | Quản lý tin của tôi (sửa, đóng, gia hạn, xóa) | FN-05        | ⬜       | ⬜        | ⬜         |
+| 7      | FN-21 | Tự động hết hạn tin và nhắc người tuyển       | FN-05        | ⬜       | ⬜        | ⬜         |
+
+> Làm FN-05 sớm hơn nếu cần có dữ liệu thật để thử FN-08/FN-10 (dùng dữ liệu seed trong lúc chờ).
+
+### Giai đoạn 2 – Tìm kiếm, chia sẻ, tài khoản
+
+| Thứ tự | FN    | Chức năng                                    | Phụ thuộc    | Back-end | Front-end | Trạng thái |
+| ------ | ----- | -------------------------------------------- | ------------ | -------- | --------- | ---------- |
+| 8      | FN-09 | Tìm kiếm và lọc                              | FN-08        | ⬜       | ⬜        | ⬜         |
+| 9      | FN-12 | Chia sẻ tin (kèm trang web Next.js cho link) | FN-10        | ⬜       | ⬜        | ⬜         |
+| 10     | FN-13 | Lưu tin                                      | FN-01, FN-08 | ⬜       | ⬜        | ⬜         |
+| 11     | FN-03 | Quản lý hồ sơ, đổi vai trò                   | FN-01        | ⬜       | ⬜        | ⬜         |
+| 12     | FN-02 | Đăng xuất                                    | FN-01        | ⬜       | ⬜        | ⬜         |
+
+### Giai đoạn 3 – An toàn (bắt buộc xong trước khi mở cho người dùng thật)
+
+| Thứ tự | FN    | Chức năng                                                      | Phụ thuộc    | Back-end | Front-end | Trạng thái |
+| ------ | ----- | -------------------------------------------------------------- | ------------ | -------- | --------- | ---------- |
+| 13     | FN-15 | Báo cáo tin vi phạm                                            | FN-10        | ⬜       | ⬜        | ⬜         |
+| 14     | FN-16 | Kiểm duyệt tin, xử lý báo cáo (gồm màn admin, quét từ khóa)    | FN-05, FN-15 | ⬜       | ⬜        | ⬜         |
+| 15     | FN-17 | Khóa / mở khóa tài khoản                                       | FN-16        | ⬜       | ⬜        | ⬜         |
+| 16     | FN-04 | Xóa tài khoản (**Apple bắt buộc có trong app mới được duyệt**) | FN-01        | ⬜       | ⬜        | ⬜         |
+
+### Giai đoạn 4 – Giữ chân người dùng
+
+| Thứ tự | FN    | Chức năng                    | Phụ thuộc    | Back-end | Front-end | Trạng thái |
+| ------ | ----- | ---------------------------- | ------------ | -------- | --------- | ---------- |
+| 17     | FN-14 | Thông báo việc mới phù hợp   | FN-03, FN-05 | ⬜       | ⬜        | ⬜         |
+| 18     | FN-07 | Thống kê tin cho người tuyển | FN-11        | ⬜       | ⬜        | ⬜         |
+
+### Giai đoạn 5 – Quản trị mở rộng (làm khi đã có người dùng)
+
+| Thứ tự | FN    | Chức năng                                                      | Phụ thuộc | Back-end | Front-end | Trạng thái |
+| ------ | ----- | -------------------------------------------------------------- | --------- | -------- | --------- | ---------- |
+| 19     | FN-18 | Quản lý danh mục (giao diện admin; dữ liệu seed đã có từ GĐ 0) | FN-16     | ⬜       | ⬜        | ⬜         |
+| 20     | FN-19 | Bảng thống kê quản trị                                         | FN-16     | ⬜       | ⬜        | ⬜         |
+| 21     | FN-20 | Xác minh người tuyển                                           | FN-16     | ⬜       | ⬜        | ⬜         |
+
+### Giai đoạn 6 – Phát hành
+
+| #   | Việc                                                                                         | Trạng thái |
+| --- | -------------------------------------------------------------------------------------------- | ---------- |
+| 6.1 | Jenkins: pipeline đầy đủ API/Web (build image, đẩy registry, triển khai Staging, smoke test) | ⬜         |
+| 6.2 | Jenkins: pipeline app di động (EAS Build, TestFlight / Google Play Internal)                 | ⬜         |
+| 6.3 | Môi trường Production (VPS tại Việt Nam, Nginx, HTTPS, sao lưu PostgreSQL)                   | ⬜         |
+| 6.4 | Điều khoản sử dụng, Chính sách quyền riêng tư (cần trước khi lên cửa hàng)                   | ⬜         |
+| 6.5 | Nhà cung cấp SMS OTP thật (brandname) và Expo/FCM/APNs cho thông báo đẩy                     | ⬜         |
+| 6.6 | Gửi App Store và Google Play                                                                 | ⬜         |
+
+**Điều kiện để mở cho người dùng thật:** xong Giai đoạn 0–3, FN-04 và Giai đoạn 6.
+
+### Hoãn lại
+
+| Việc                                               | Lý do                               |
+| -------------------------------------------------- | ----------------------------------- |
+| BR-06 Đăng nhập nhanh bằng Zalo                    | Mức "Có thể", chưa đặc tả trong FSD |
+| BR-27 Sắp xếp theo khoảng cách                     | Mức "Có thể"                        |
+| Mô hình kiếm tiền, mục "Việc làm xa: nhà máy, KCN" | Chưa quyết định                     |
+| Dark mode                                          | Chưa cần ở bản đầu                  |
+
+## 5. Quy trình khi được yêu cầu "làm chức năng FN-xx"
+
+1. Mở mục FN-xx trong FSD (luồng chính, ngoại lệ, trường, quy tắc, AC) và màn tương ứng trong `man-hinh.html#FN-xx`.
+2. Kiểm tra **phụ thuộc** ở Mục 4 đã xong chưa. Chưa xong thì báo và đề nghị làm phụ thuộc trước.
+3. Làm Back-end trước (API + test), rồi Front-end (màn hình + trạng thái lỗi/rỗng/giới hạn như bản mẫu).
+4. Chạy lint, kiểm tra kiểu, test; với màn hình thì chạy thử trên giả lập hoặc Expo và xem bằng mắt. Đối chiếu **danh sách ở Mục 3.6** (SOLID, không hard-code, không lồng).
+5. Đối chiếu từng AC của FSD, nêu rõ AC nào đạt, AC nào chưa.
+6. Cập nhật bảng Mục 4 (đổi trạng thái) và ghi một dòng vào Mục 6.
+7. Báo lại: đã làm gì, chưa làm gì, điều gì cần người dùng quyết.
+
+## 6. Nhật ký tiến độ
+
+| Ngày       | Việc đã làm                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 07/12/2026 | Viết BRS v1.0, FSD v1.0, chọn phong cách A, dựng 57 màn mẫu HTML, bổ sung công nghệ và Jenkins vào BRS v1.1                                                                                                                                                                                                                                                                                                                                        |
+| 08/12/2026 | Tạo CLAUDE.md, sắp thứ tự ưu tiên 21 chức năng. Chưa viết mã.                                                                                                                                                                                                                                                                                                                                                                                      |
+| 08/12/2026 | Xong Giai đoạn 0: monorepo + ESLint ép quy tắc; `packages/shared` (16 test); API NestJS (`/api/health`, 10 test, chạy được trong Docker); schema Prisma 15 bảng + migration (có `unaccent`, `pg_trgm`) + seed; Docker Compose dev; Expo app (token, font Be Vietnam Pro, component dùng chung, tab theo vai trò, Metro bundle được); Next.js khung; Jenkinsfile + Dockerfile. Lint, tsc, test xanh toàn workspace. Chưa chạy thử trên giả lập iOS. |
+
+## 7. Việc cần người dùng chuẩn bị (khi tới bước tương ứng)
+
+- Nhà cung cấp SMS/ZNS để gửi OTP (cần ở Giai đoạn 1 nếu muốn thử OTP thật; dev dùng OTP giả).
+- Máy chủ Jenkins đã có hay chưa, và địa chỉ VPS cho Staging/Production (Giai đoạn 6).
+- Tài khoản Apple Developer, Google Play Console, Expo (Giai đoạn 6).
+- Tên miền (link chia sẻ tin, ví dụ `cannguoi.vn`; trong bản mẫu đang dùng tạm).
+- Tên chính thức của app (hiện là tên tạm “Cần Người Bình Đại”).
+
+## 8. Lưu ý kỹ thuật đã chốt trong Giai đoạn 0
+
+- TypeScript ghim `~5.9` (typescript-eslint chưa hỗ trợ 6/7); `expo install --fix` hay nâng lên 6, nhớ ghim lại.
+- Test API chạy với `NODE_OPTIONS=--experimental-vm-modules` vì NestJS 12 là ESM.
+- `react/jsx-no-literals` đặt `ignoreProps: true`: cấm chữ hiển thị trong JSX, cho phép giá trị prop kiểu enum (`variant="caption"`). Nhãn truy cập (`accessibilityLabel`) vẫn phải lấy từ `MESSAGES`.
+- Ca làm và lý do báo cáo là enum (hằng trong `packages/shared`), không phải danh mục quản lý được như FSD FN-18 mô tả. Nếu muốn admin sửa được thì đổi sang bảng.
+- Dockerfile API tạm giữ nguyên cây workspace (chưa tối ưu kích thước); Giai đoạn 6.1 sẽ tối ưu.

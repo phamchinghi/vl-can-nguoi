@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phong cách mẫu – Cần Người Bình Đại</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --page-bg: #EDEFF2;
+    --page-text: #111827;
+    --page-muted: #5B6472;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Be Vietnam Pro", system-ui, sans-serif;
+    background: var(--page-bg);
+    color: var(--page-text);
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page { max-width: 1240px; margin: 0 auto; padding: 40px 16px 80px; }
+  .page-head h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.01em; }
+  .page-head p { color: var(--page-muted); margin-top: 8px; max-width: 760px; }
+  .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .toc a { text-decoration: none; color: var(--page-text); background: #fff; border: 1px solid #D8DCE2; padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 500; }
+  .toc a:hover { border-color: #9AA3AF; }
+
+  section.style { margin-top: 56px; }
+  .style-head { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: flex-start; justify-content: space-between; }
+  .style-head h2 { font-size: 22px; font-weight: 700; }
+  .style-head h2 span { color: var(--page-muted); font-weight: 500; font-size: 15px; margin-left: 8px; }
+  .style-head .desc { color: var(--page-muted); margin-top: 6px; max-width: 640px; font-size: 15px; }
+  .swatches { display: flex; gap: 6px; }
+  .swatches i { width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(0,0,0,.08); display: block; }
+  .proscons { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 16px; font-size: 14px; }
+  .proscons div { background: #fff; border-radius: 12px; padding: 12px 14px; border: 1px solid #DDE1E6; }
+  .proscons b { display: block; margin-bottom: 4px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--page-muted); }
+  .phones { display: flex; gap: 28px; margin-top: 20px; overflow-x: auto; padding: 8px 4px 20px; scrollbar-width: thin; }
+  .phone-wrap { flex: 0 0 auto; }
+  .phone-wrap figcaption { text-align: center; font-size: 13px; color: var(--page-muted); margin-top: 10px; font-weight: 500; }
+
+  /* ---------- Phone frame ---------- */
+  .phone {
+    width: 340px; height: 700px; border-radius: 40px; background: #0B0B0C; padding: 10px;
+    box-shadow: 0 20px 40px -20px rgba(15, 23, 42, .35);
+  }
+  .screen {
+    width: 100%; height: 100%; border-radius: 31px; overflow: hidden; position: relative;
+    background: var(--bg); color: var(--text); display: flex; flex-direction: column;
+    font-size: var(--fs, 14px);
+  }
+  .statusbar { height: 34px; flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; font-size: 12px; font-weight: 600; }
+  .scroll { flex: 1; overflow-y: auto; scrollbar-width: none; }
+  .scroll::-webkit-scrollbar { display: none; }
+
+  /* ---------- Style tokens ---------- */
+  .s-a { --bg:#F5F7FA; --surface:#FFFFFF; --border:#E3E7ED; --text:#0F172A; --muted:#64748B; --accent:#1D6FD8; --accent-ink:#fff; --accent-soft:#E8F1FD; --urgent:#D93A3F; --urgent-soft:#FDECEC; --ok:#16A34A; --radius:12px; --radius-sm:8px; --fs:14px; --title-w:600; --btn-h:46px; }
+  .s-b { --bg:#F3EFE4; --surface:#FFFDF7; --border:transparent; --text:#1E2A20; --muted:#6B705C; --accent:#2F7D4F; --accent-ink:#fff; --accent-soft:#E1EFE3; --urgent:#D9711A; --urgent-soft:#FBE8D3; --ok:#2F7D4F; --radius:20px; --radius-sm:14px; --fs:14px; --title-w:700; --btn-h:50px; }
+  .s-c { --bg:#FFFFFF; --surface:#FFFFFF; --border:#1A1A1A; --text:#111111; --muted:#3F3F46; --accent:#EA580C; --accent-ink:#fff; --accent-soft:#FFEBDD; --urgent:#C81E1E; --urgent-soft:#FDE2E2; --ok:#15803D; --radius:10px; --radius-sm:8px; --fs:16px; --title-w:800; --btn-h:56px; }
+  .s-d { --bg:#EEF5F7; --surface:#FFFFFF; --border:#DCE8EC; --text:#0B2530; --muted:#5A7480; --accent:#0E8A8A; --accent-ink:#fff; --accent-soft:#DDF2F1; --urgent:#F04438; --urgent-soft:#FEE4E2; --ok:#0E8A8A; --radius:16px; --radius-sm:12px; --fs:14px; --title-w:700; --btn-h:48px; }
+
+  /* ---------- App components ---------- */
+  .appbar { padding: 6px 16px 12px; flex: 0 0 auto; }
+  .appbar .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .brand { font-weight: 800; font-size: 1.15em; letter-spacing: -0.01em; }
+  .brand small { display: block; font-weight: 500; font-size: .72em; color: var(--muted); letter-spacing: 0; }
+  .login-chip { font-size: .86em; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 6px 12px; white-space: nowrap; }
+  .search { margin-top: 12px; display: flex; gap: 8px; }
+  .search .box span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .search .box { min-width: 0; flex: 1; height: 42px; border-radius: var(--radius-sm); background: var(--surface); border: 1px solid var(--border); display: flex; align-items: center; gap: 8px; padding: 0 12px; color: var(--muted); font-size: .93em; }
+  .search .filter { width: 42px; height: 42px; border-radius: var(--radius-sm); background: var(--surface); border: 1px solid var(--border); display: grid; place-items: center; color: var(--text); position: relative; }
+  .search .filter b { position: absolute; top: -4px; right: -4px; background: var(--accent); color: var(--accent-ink); font-size: 10px; width: 16px; height: 16px; border-radius: 50%; display: grid; place-items: center; }
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding: 4px 16px 12px; scrollbar-width: none; flex: 0 0 auto; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: 0 0 auto; font-size: .86em; font-weight: 500; padding: 7px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--text); white-space: nowrap; }
+  .chip.on { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .chip.urgent { color: var(--urgent); background: var(--urgent-soft); border-color: transparent; font-weight: 600; }
+  .section-label { padding: 4px 16px 8px; font-size: .8em; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+
+  .list { padding: 0 16px 16px; display: flex; flex-direction: column; gap: 10px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; }
+  .card .top { display: flex; gap: 6px; align-items: center; margin-bottom: 6px; flex-wrap: wrap; }
+  .badge { font-size: .74em; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
+  .badge.urgent { background: var(--urgent-soft); color: var(--urgent); }
+  .badge.ok { background: var(--accent-soft); color: var(--accent); }
+  .card h3 { font-size: 1.04em; font-weight: var(--title-w); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .card .shop { color: var(--muted); font-size: .86em; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card .pay { font-weight: 700; color: var(--accent); margin-top: 8px; font-size: 1em; }
+  .card .meta { display: flex; flex-wrap: wrap; gap: 4px 12px; color: var(--muted); font-size: .82em; margin-top: 6px; }
+  .card .meta span { display: inline-flex; align-items: center; gap: 4px; }
+  .card .foot { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); color: var(--muted); font-size: .8em; }
+  .icon { width: 1.1em; height: 1.1em; flex: 0 0 auto; }
+  .bm { color: var(--muted); }
+
+  .tabbar { flex: 0 0 auto; height: 64px; background: var(--surface); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr); align-items: center; padding-bottom: 6px; }
+  .tab { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: .7em; color: var(--muted); font-weight: 500; }
+  .tab.on { color: var(--accent); font-weight: 700; }
+  .tab .icon { width: 22px; height: 22px; }
+  .tab.post .plus { width: 40px; height: 40px; border-radius: 14px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; margin-top: -8px; }
+  .tab.post .plus .icon { width: 22px; height: 22px; }
+
+  /* Detail */
+  .topnav { display: flex; align-items: center; justify-content: space-between; padding: 4px 12px 8px; flex: 0 0 auto; }
+  .iconbtn { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+  .hero { margin: 0 16px; height: 130px; border-radius: var(--radius); position: relative; overflow: hidden;
+    background: linear-gradient(180deg, #CFE8F0 0%, #CFE8F0 45%, #7FB8C9 45%, #4E93A8 100%); display: grid; place-items: center; font-size: 54px; }
+  .hero::after { content: "Ảnh nơi làm việc"; position: absolute; right: 10px; bottom: 8px; font-size: 11px; color: #fff; background: rgba(0,0,0,.35); padding: 2px 8px; border-radius: 999px; }
+  .masked span { display: inline-flex; align-items: center; gap: 6px; }
+  .detail { padding: 14px 16px 16px; }
+  .detail h1 { font-size: 1.3em; font-weight: var(--title-w); line-height: 1.3; margin-top: 8px; }
+  .detail .shop { color: var(--muted); font-size: .9em; margin-top: 4px; display: flex; align-items: center; gap: 6px; }
+  .verified { color: var(--ok); font-weight: 600; font-size: .86em; }
+  .pay-big { margin-top: 12px; background: var(--accent-soft); border-radius: var(--radius-sm); padding: 12px 14px; }
+  .pay-big .v { font-size: 1.25em; font-weight: 800; color: var(--accent); }
+  .pay-big .n { font-size: .84em; color: var(--muted); margin-top: 2px; }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .fact { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; }
+  .fact .k { font-size: .76em; color: var(--muted); }
+  .fact .v { font-weight: 600; font-size: .92em; margin-top: 2px; }
+  .desc { margin-top: 14px; font-size: .93em; color: var(--text); }
+  .desc h4 { font-size: .86em; color: var(--muted); font-weight: 600; margin-bottom: 4px; text-transform: uppercase; letter-spacing: .04em; }
+  .safety { margin-top: 14px; display: flex; gap: 10px; padding: 12px; border-radius: var(--radius-sm); background: #FFF7E6; color: #7A4B00; font-size: .84em; border: 1px solid #F6DFAE; }
+  .contact-bar { flex: 0 0 auto; padding: 12px 16px 16px; background: var(--surface); border-top: 1px solid var(--border); }
+  .masked { display: flex; justify-content: space-between; align-items: center; font-size: .86em; color: var(--muted); margin-bottom: 10px; }
+  .masked b { color: var(--text); letter-spacing: .08em; font-size: 1.05em; }
+  .btn { height: var(--btn-h); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; font-size: .98em; width: 100%; border: 0; }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); }
+  .btn.ghost { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+
+  /* Post */
+  .post-head { padding: 4px 16px 4px; }
+  .post-head h1 { font-size: 1.3em; font-weight: var(--title-w); }
+  .post-head p { color: var(--muted); font-size: .88em; margin-top: 4px; }
+  .steps { display: flex; gap: 6px; padding: 12px 16px; }
+  .steps i { height: 4px; flex: 1; border-radius: 4px; background: var(--border); }
+  .steps i.on { background: var(--accent); }
+  .tpl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 16px 16px; }
+  .tpl { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 12px; display: flex; flex-direction: column; gap: 8px; min-height: 104px; }
+  .tpl .ico { width: 36px; height: 36px; border-radius: 10px; background: var(--accent-soft); display: grid; place-items: center; font-size: 19px; }
+  .tpl b { font-size: .95em; font-weight: 700; line-height: 1.25; }
+  .tpl small { color: var(--muted); font-size: .78em; }
+  .tpl.sel { border: 2px solid var(--accent); background: var(--accent-soft); }
+  .tpl.custom { border-style: dashed; }
+  .post-foot { flex: 0 0 auto; padding: 12px 16px 16px; background: var(--surface); border-top: 1px solid var(--border); }
+  .post-foot .hint { text-align: center; color: var(--muted); font-size: .8em; margin-bottom: 8px; }
+
+  /* ---------- Style-specific overrides ---------- */
+  /* B: soft, borderless, gentle shadow */
+  .s-b .card, .s-b .tpl, .s-b .fact { box-shadow: 0 1px 2px rgba(60,50,20,.06), 0 4px 14px -6px rgba(60,50,20,.12); }
+  .s-b .search .box, .s-b .search .filter, .s-b .chip, .s-b .iconbtn { box-shadow: 0 1px 2px rgba(60,50,20,.08); }
+  .s-b .chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .s-b .card .foot { border-top: 1px dashed #E5DFCF; }
+  .s-b .tabbar, .s-b .contact-bar, .s-b .post-foot { border-top: 0; box-shadow: 0 -6px 20px -10px rgba(60,50,20,.25); }
+  .s-b .tpl.sel { border: 2px solid var(--accent); }
+
+  /* C: high contrast, big type, thick borders */
+  .s-c .card, .s-c .tpl, .s-c .fact, .s-c .search .box, .s-c .search .filter, .s-c .iconbtn, .s-c .chip { border-width: 2px; }
+  .s-c .chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .s-c .card .pay { font-size: 1.15em; color: var(--text); }
+  .s-c .card .pay::before { content: "💰 "; }
+  .s-c .badge.urgent { background: var(--urgent); color: #fff; }
+  .s-c .pay-big { background: #FFF4EC; border: 2px solid var(--accent); }
+  .s-c .pay-big .v { color: var(--text); }
+  .s-c .tabbar { border-top: 2px solid var(--border); height: 70px; }
+  .s-c .tab { font-size: .72em; }
+  .s-c .contact-bar, .s-c .post-foot { border-top: 2px solid var(--border); }
+  .s-c .card .foot { border-top: 2px solid #E5E5E5; }
+
+  /* D: ocean gradient header */
+  .s-d .statusbar, .s-d .appbar { background: linear-gradient(135deg, #0E8A8A 0%, #155E83 100%); color: #fff; }
+  .s-d .appbar { padding-bottom: 18px; border-radius: 0 0 24px 24px; }
+  .s-d .brand small { color: rgba(255,255,255,.75); }
+  .s-d .login-chip { background: rgba(255,255,255,.18); color: #fff; }
+  .s-d .search .box, .s-d .search .filter { border: 0; }
+  .s-d .search .filter b { background: #FFD166; color: #0B2530; }
+  .s-d .chips { padding-top: 14px; }
+  .s-d .chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .s-d .card { border: 0; box-shadow: 0 1px 2px rgba(11,37,48,.06), 0 8px 20px -12px rgba(11,37,48,.25); }
+  .s-d .tpl, .s-d .fact { border: 0; box-shadow: 0 1px 2px rgba(11,37,48,.06), 0 6px 16px -10px rgba(11,37,48,.25); }
+  .s-d .tab.post .plus { background: linear-gradient(135deg, #0E8A8A, #155E83); border-radius: 50%; width: 46px; height: 46px; margin-top: -18px; box-shadow: 0 6px 14px -4px rgba(14,138,138,.6); }
+  .s-d .btn.primary { background: linear-gradient(135deg, #0E8A8A, #155E83); }
+  .s-d.detail-screen .statusbar { background: transparent; color: var(--text); }
+
+  @media (max-width: 600px) {
+    .page { padding-top: 24px; }
+    .page-head h1 { font-size: 22px; }
+    .phone { width: 300px; height: 640px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="page-head">
+    <h1>Chọn phong cách giao diện</h1>
+    <p>Bốn hướng cho app “Cần Người Bình Đại”, mỗi hướng dựng ba màn giống nhau: <b>Trang chủ</b> (danh sách và lọc), <b>Chi tiết tin</b> khi chưa đăng nhập (liên hệ bị ẩn), và <b>Đăng tin</b> bước chọn mẫu. Nội dung và bố cục giữ nguyên, chỉ đổi phong cách để so sánh công bằng. Số liệu và tên quán là giả.</p>
+    <nav class="toc">
+      <a href="#a">A · Sạch &amp; tin cậy</a>
+      <a href="#b">B · Mềm, ấm miền Tây</a>
+      <a href="#c">C · Chữ to, tương phản cao</a>
+      <a href="#d">D · Biển Bình Đại</a>
+    </nav>
+  </header>
+  <main id="styles"></main>
+</div>
+
+<script>
+const ICON = {
+  search: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+  filter: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>',
+  pin: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+  clock: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  users: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></svg>',
+  bookmark: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',
+  home: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>',
+  user: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+  plus: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  back: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>',
+  share: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>',
+  lock: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+  shield: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>',
+  flag: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h11l-2 4 2 4H5"/></svg>',
+};
+
+const JOBS = [
+  { urgent: true, verified: true, title: "Cần 3 người thu hoạch tôm sáng mai", shop: "Đầm tôm Út Hiền · ấp Thừa Long", pay: "300.000 đ/ngày", shift: "Sáng 5h–11h", area: "Thừa Đức", ago: "15 phút trước", slots: 3 },
+  { urgent: false, verified: false, title: "Phụ quán cà phê ca tối, ưu tiên bạn ở gần chợ Bình Đại, biết pha chế cơ bản", shop: "Cà phê Gió Biển – chi nhánh chợ Bình Đại (Nguyễn Thị Phương Thảo)", pay: "22.000–25.000 đ/giờ", shift: "Tối 17h–22h", area: "Bình Đại", ago: "2 giờ trước", slots: 1 },
+  { urgent: false, verified: true, title: "Phụ bếp, rửa chén nhà hàng hải sản cuối tuần", shop: "Nhà hàng Hải Sản Cồn Chài", pay: "250.000 đ/ngày", shift: "Cuối tuần", area: "Thới Thuận", ago: "Hôm qua", slots: 2 },
+];
+
+function homeScreen() {
+  const cards = JOBS.map((j) => `
+    <article class="card">
+      <div class="top">
+        ${j.urgent ? '<span class="badge urgent">🔥 Cần gấp</span>' : ''}
+        ${j.verified ? '<span class="badge ok">✓ Đã xác minh</span>' : ''}
+      </div>
+      <h3>${j.title}</h3>
+      <div class="shop">${j.shop}</div>
+      <div class="pay">${j.pay}</div>
+      <div class="meta">
+        <span>${ICON.clock}${j.shift}</span>
+        <span>${ICON.pin}${j.area}</span>
+        <span>${ICON.users}Cần ${j.slots}</span>
+      </div>
+      <div class="foot"><span>${j.ago}</span><span class="bm">${ICON.bookmark}</span></div>
+    </article>`).join("");
+  return `
+    <div class="statusbar"><span>9:41</span><span>●●● 4G</span></div>
+    <div class="appbar">
+      <div class="row">
+        <div class="brand">Cần Người<small>Việc quanh Bình Đại</small></div>
+        <span class="login-chip">Đăng nhập</span>
+      </div>
+      <div class="search">
+        <div class="box">${ICON.search}<span>Tìm việc: phụ quán, thu hoạch tôm…</span></div>
+        <div class="filter">${ICON.filter}<b>2</b></div>
+      </div>
+    </div>
+    <div class="chips">
+      <span class="chip urgent">🔥 Cần gấp</span>
+      <span class="chip on">Tất cả</span>
+      <span class="chip">Phụ quán</span>
+      <span class="chip">Thủy sản</span>
+      <span class="chip">Đám tiệc</span>
+      <span class="chip">Bán hàng</span>
+    </div>
+    <div class="scroll">
+      <div class="section-label">28 việc đang tuyển</div>
+      <div class="list">${cards}</div>
+    </div>
+    <nav class="tabbar">
+      <div class="tab on">${ICON.home}Trang chủ</div>
+      <div class="tab">${ICON.bookmark}Đã lưu</div>
+      <div class="tab post"><span class="plus">${ICON.plus}</span>Đăng tin</div>
+      <div class="tab">${ICON.user}Tài khoản</div>
+    </nav>`;
+}
+
+function detailScreen() {
+  const j = JOBS[0];
+  return `
+    <div class="statusbar"><span>9:41</span><span>●●● 4G</span></div>
+    <div class="topnav">
+      <span class="iconbtn">${ICON.back}</span>
+      <div style="display:flex;gap:8px"><span class="iconbtn">${ICON.bookmark}</span><span class="iconbtn">${ICON.share}</span></div>
+    </div>
+    <div class="scroll">
+      <div class="hero">🦐</div>
+      <div class="detail">
+        <span class="badge urgent">🔥 Cần gấp · còn 2 ngày</span>
+        <h1>${j.title}</h1>
+        <div class="shop">${j.shop} <span class="verified">✓ Đã xác minh</span></div>
+        <div class="pay-big"><div class="v">${j.pay}</div><div class="n">Bao cơm trưa · trả cuối ngày</div></div>
+        <div class="facts">
+          <div class="fact"><div class="k">Ca làm</div><div class="v">${j.shift}</div></div>
+          <div class="fact"><div class="k">Bắt đầu</div><div class="v">Ngày mai, 08/12</div></div>
+          <div class="fact"><div class="k">Số người cần</div><div class="v">3 người</div></div>
+          <div class="fact"><div class="k">Khu vực</div><div class="v">${j.area}</div></div>
+        </div>
+        <div class="desc"><h4>Mô tả</h4>Kéo lưới, lựa tôm, rửa và xếp vào thùng đá. Không cần kinh nghiệm, có người hướng dẫn. Mang ủng và áo mưa nếu có.</div>
+        <div class="safety">${ICON.shield}<div><b>Không đặt cọc, không đóng phí</b> để nhận việc. Gặp trường hợp này hãy bấm Báo cáo.</div></div>
+        <div style="display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.84em;margin-top:12px">${ICON.flag}Báo cáo tin này</div>
+      </div>
+    </div>
+    <div class="contact-bar">
+      <div class="masked"><span>${ICON.lock} Liên hệ người tuyển</span><b>09xx xxx xxx</b></div>
+      <div class="btn primary">Đăng nhập để xem liên hệ</div>
+    </div>`;
+}
+
+function postScreen() {
+  const tpls = [
+    ["☕", "Phụ quán", "Cà phê, quán ăn"],
+    ["🦐", "Thu hoạch tôm", "Đầm tôm, ao nuôi", true],
+    ["🍽️", "Rửa chén, phụ bếp", "Nhà hàng, đám tiệc"],
+    ["🥥", "Lột dừa", "Nông nghiệp"],
+    ["🛍️", "Bán hàng", "Tạp hóa, shop"],
+    ["✏️", "Tự soạn", "Tin khác", false, true],
+  ];
+  return `
+    <div class="statusbar"><span>9:41</span><span>●●● 4G</span></div>
+    <div class="topnav"><span class="iconbtn">${ICON.back}</span><span style="color:var(--muted);font-size:.86em;font-weight:600">Bước 1/3</span><span style="width:38px"></span></div>
+    <div class="post-head"><h1>Bạn cần tuyển việc gì?</h1><p>Chọn mẫu, app điền sẵn nội dung. Bạn chỉ cần sửa lương và giờ làm.</p></div>
+    <div class="steps"><i class="on"></i><i></i><i></i></div>
+    <div class="scroll">
+      <div class="tpl-grid">
+        ${tpls.map(([i, b, s, sel, custom]) => `<div class="tpl ${sel ? 'sel' : ''} ${custom ? 'custom' : ''}"><span class="ico">${i}</span><b>${b}</b><small>${s}</small></div>`).join("")}
+      </div>
+    </div>
+    <div class="post-foot"><div class="hint">Đăng xong trong khoảng 1 phút</div><div class="btn primary">Tiếp tục với “Thu hoạch tôm”</div></div>`;
+}
+
+const STYLES = [
+  { id: "a", cls: "s-a", name: "A · Sạch & tin cậy", tag: "Flat, viền mảnh",
+    desc: "Nền xám rất nhạt, thẻ trắng viền 1px, không đổ bóng, xanh dương làm màu nhấn. Kiểu quen thuộc của các app tuyển dụng, ngân hàng.",
+    sw: ["#1D6FD8", "#E8F1FD", "#D93A3F", "#F5F7FA", "#0F172A"],
+    pros: "Rõ ràng, chuyên nghiệp, tạo cảm giác tin cậy (quan trọng khi chống tin lừa đảo). Dễ làm, dễ mở rộng.",
+    cons: "Ít cá tính, nhìn giống nhiều app khác; không gợi cảm giác địa phương.",
+    fit: "Muốn an toàn, nhanh triển khai." },
+  { id: "b", cls: "s-b", name: "B · Mềm, ấm miền Tây", tag: "Không viền, bo tròn lớn, màu đất",
+    desc: "Nền kem, thẻ không viền nổi nhẹ bằng bóng mềm, xanh lá dừa làm màu nhấn, cam cho tin gấp. Gợi chợ quê, vườn dừa.",
+    sw: ["#2F7D4F", "#E1EFE3", "#D9711A", "#F3EFE4", "#1E2A20"],
+    pros: "Thân thiện, gần gũi, có bản sắc địa phương; dễ nhớ.",
+    cons: "Ranh giới giữa các thẻ mờ hơn A; màu kem có thể trông cũ trên màn hình rẻ.",
+    fit: "Muốn app có “chất” Bình Đại, gần gũi với chủ quán." },
+  { id: "c", cls: "s-c", name: "C · Chữ to, tương phản cao", tag: "Viền đậm, chữ 16px, nút 56px",
+    desc: "Nền trắng, viền đen dày, chữ lớn và đậm, cam làm màu nhấn, nút cao. Ưu tiên người lớn tuổi, đọc ngoài nắng.",
+    sw: ["#EA580C", "#FFEBDD", "#C81E1E", "#FFFFFF", "#111111"],
+    pros: "Dễ đọc nhất, dễ bấm nhất, dùng tốt ngoài trời (chủ đầm tôm, chủ quán lớn tuổi).",
+    cons: "Mỗi màn chứa ít tin hơn; nhìn “thô”, kém hấp dẫn với người trẻ.",
+    fit: "Người dùng chính là người lớn tuổi, ít quen công nghệ." },
+  { id: "d", cls: "s-d", name: "D · Biển Bình Đại", tag: "Đầu trang gradient, thẻ nổi",
+    desc: "Đầu trang chuyển màu xanh biển, thẻ trắng nổi nhẹ, nút Đăng tin tròn nổi giữa thanh tab. Trẻ trung, gợi biển Thừa Đức.",
+    sw: ["#0E8A8A", "#155E83", "#DDF2F1", "#F04438", "#EEF5F7"],
+    pros: "Bắt mắt, trẻ trung, hợp người trẻ; nút Đăng tin rất nổi bật.",
+    cons: "Gradient tốn công giữ đồng bộ; đầu trang chiếm thêm chỗ trên màn nhỏ.",
+    fit: "Muốn thu hút giới trẻ, chia sẻ lên mạng xã hội trông đẹp." },
+];
+
+document.getElementById("styles").innerHTML = STYLES.map((s) => `
+  <section class="style" id="${s.id}">
+    <div class="style-head">
+      <div>
+        <h2>${s.name}<span>${s.tag}</span></h2>
+        <p class="desc">${s.desc}</p>
+      </div>
+      <div class="swatches">${s.sw.map((c) => `<i style="background:${c}" title="${c}"></i>`).join("")}</div>
+    </div>
+    <div class="proscons">
+      <div><b>Ưu điểm</b>${s.pros}</div>
+      <div><b>Nhược điểm</b>${s.cons}</div>
+      <div><b>Hợp khi</b>${s.fit}</div>
+    </div>
+    <div class="phones">
+      <figure class="phone-wrap"><div class="phone"><div class="screen ${s.cls}">${homeScreen()}</div></div><figcaption>Trang chủ</figcaption></figure>
+      <figure class="phone-wrap"><div class="phone"><div class="screen ${s.cls} detail-screen">${detailScreen()}</div></div><figcaption>Chi tiết tin (chưa đăng nhập)</figcaption></figure>
+      <figure class="phone-wrap"><div class="phone"><div class="screen ${s.cls}">${postScreen()}</div></div><figcaption>Đăng tin – chọn mẫu</figcaption></figure>
+    </div>
+  </section>`).join("");
+</script>
+</body>
+</html>

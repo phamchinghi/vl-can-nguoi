@@ -1,0 +1,14 @@
+packages:
+  - 'apps/*'
+  - 'packages/*'
+# Chỉ cho chạy script cài đặt của các gói cần thiết (Prisma tải engine, esbuild tải bản nhị phân).
+allowBuilds:
+  '@parcel/watcher': false
+  '@prisma/client': true
+  '@prisma/engines': true
+  '@scarf/scarf': false
+  esbuild: true
+  prisma: true
+minimumReleaseAgeExclude:
+  - '@tanstack/query-core@5.108.7'
+  - '@tanstack/react-query@5.108.7'

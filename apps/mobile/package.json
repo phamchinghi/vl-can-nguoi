@@ -1,0 +1,39 @@
+{
+  "name": "@can-nguoi/mobile",
+  "version": "0.1.0",
+  "private": true,
+  "main": "expo-router/entry",
+  "scripts": {
+    "dev": "expo start",
+    "ios": "expo start --ios",
+    "android": "expo start --android",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "jest",
+    "build": "expo export --platform ios --output-dir dist"
+  },
+  "dependencies": {
+    "@can-nguoi/shared": "workspace:*",
+    "@expo-google-fonts/be-vietnam-pro": "^0.4.1",
+    "@tanstack/react-query": "^5.108.7",
+    "expo": "~58.1.1",
+    "expo-constants": "*",
+    "expo-font": "*",
+    "expo-linking": "*",
+    "expo-router": "~58.0.34",
+    "expo-splash-screen": "*",
+    "expo-status-bar": "*",
+    "react": "^19.3.0",
+    "react-native": "*",
+    "react-native-safe-area-context": "*",
+    "react-native-screens": "^4.30.1",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/react": "*",
+    "jest": "^30.5.2",
+    "jest-expo": "*",
+    "typescript": "~5.9.3"
+  }
+}

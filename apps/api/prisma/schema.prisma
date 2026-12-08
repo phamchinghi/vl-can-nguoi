@@ -1,0 +1,321 @@
+// Schema dữ liệu. Giá trị enum khớp packages/shared/src/constants/enums.ts.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  employer
+  seeker
+  admin
+}
+
+enum AccountStatus {
+  active
+  locked
+  deleted
+}
+
+enum JobStatus {
+  pending_review
+  active
+  filled
+  expired
+  hidden
+  deleted
+}
+
+enum PayType {
+  hourly
+  daily
+  monthly
+  piecework
+}
+
+enum JobShift {
+  morning
+  afternoon
+  evening
+  all_day
+  rotating
+  weekend
+  flexible
+}
+
+enum ReportReason {
+  scam
+  wrong_info
+  already_filled
+  inappropriate
+  other
+}
+
+enum ReportStatus {
+  new
+  resolved
+  dismissed
+}
+
+enum JobEventType {
+  view
+  contact_view
+  call_click
+  zalo_click
+  facebook_click
+  share
+  save
+}
+
+enum ModerationAction {
+  approve
+  restore
+  hide
+  delete
+  dismiss_report
+  lock_user
+  unlock_user
+  verify_employer
+}
+
+model User {
+  id              String        @id @default(uuid())
+  phone           String        @unique
+  displayName     String
+  role            UserRole
+  status          AccountStatus @default(active)
+  areaId          String?
+  zaloPhone       String?
+  facebookUrl     String?
+  isVerified      Boolean       @default(false)
+  verifiedNote    String?
+  lockedUntil     DateTime?
+  lockReason      String?
+  termsAcceptedAt DateTime
+  termsVersion    String
+  notifyEnabled   Boolean       @default(true)
+  notifyMaxPerDay Int           @default(5)
+  roleChangedAt   DateTime?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  deletedAt       DateTime?
+
+  area               Area?                  @relation(fields: [areaId], references: [id])
+  interestCategories UserInterestCategory[]
+  interestAreas      UserInterestArea[]
+  refreshTokens      RefreshToken[]
+  pushTokens         PushToken[]
+  jobs               Job[]
+  savedJobs          SavedJob[]
+  reports            Report[]               @relation("ReportReporter")
+  handledReports     Report[]               @relation("ReportHandler")
+  moderationLogs     ModerationLog[]
+
+  @@index([status])
+  @@index([role])
+}
+
+model RefreshToken {
+  id         String    @id @default(uuid())
+  userId     String
+  tokenHash  String    @unique
+  deviceInfo String?
+  expiresAt  DateTime
+  revokedAt  DateTime?
+  createdAt  DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model PushToken {
+  id        String   @id @default(uuid())
+  userId    String
+  token     String   @unique
+  platform  String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Category {
+  id        String  @id @default(uuid())
+  name      String  @unique
+  icon      String
+  sortOrder Int
+  isVisible Boolean @default(true)
+
+  jobs       Job[]
+  templates  JobTemplate[]
+  interested UserInterestCategory[]
+}
+
+model Area {
+  id        String  @id @default(uuid())
+  name      String  @unique
+  sortOrder Int
+  isVisible Boolean @default(true)
+
+  users      User[]
+  jobs       Job[]
+  interested UserInterestArea[]
+}
+
+model JobTemplate {
+  id             String     @id @default(uuid())
+  categoryId     String
+  name           String
+  hint           String
+  icon           String
+  title          String
+  description    String
+  defaultShifts  JobShift[]
+  defaultPayType PayType
+  sortOrder      Int
+  isVisible      Boolean    @default(true)
+
+  category Category @relation(fields: [categoryId], references: [id])
+}
+
+model SuspiciousKeyword {
+  id       String  @id @default(uuid())
+  keyword  String  @unique
+  isActive Boolean @default(true)
+}
+
+model UserInterestCategory {
+  userId     String
+  categoryId String
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@id([userId, categoryId])
+}
+
+model UserInterestArea {
+  userId String
+  areaId String
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  area Area @relation(fields: [areaId], references: [id], onDelete: Cascade)
+
+  @@id([userId, areaId])
+}
+
+model Job {
+  id                     String     @id @default(uuid())
+  ownerId                String
+  categoryId             String
+  areaId                 String
+  title                  String
+  description            String?
+  shifts                 JobShift[]
+  workHours              String?
+  startDate              DateTime   @db.Date
+  payType                PayType
+  payFrom                Int
+  payTo                  Int?
+  payNote                String?
+  slots                  Int
+  addressDetail          String?
+  photoKeys              String[]
+  isUrgent               Boolean    @default(false)
+  status                 JobStatus
+  hiddenReason           String?
+  firstActiveAt          DateTime?
+  expiresAt              DateTime?
+  refreshedAt            DateTime   @default(now())
+  expiringReminderSentAt DateTime?
+  askedIfFilledAt        DateTime?
+  createdAt              DateTime   @default(now())
+  updatedAt              DateTime   @updatedAt
+
+  owner    User        @relation(fields: [ownerId], references: [id])
+  category Category    @relation(fields: [categoryId], references: [id])
+  area     Area        @relation(fields: [areaId], references: [id])
+  contact  JobContact?
+  savedBy  SavedJob[]
+  reports  Report[]
+  events   JobEvent[]
+
+  @@index([status, isUrgent, refreshedAt(sort: Desc)])
+  @@index([status, expiresAt])
+  @@index([ownerId, status])
+  @@index([categoryId])
+  @@index([areaId])
+}
+
+// Liên hệ tách riêng khỏi bảng tin để không lọt ra API công khai (BR-33).
+model JobContact {
+  jobId        String  @id
+  phone        String?
+  zaloPhone    String?
+  facebookUrl  String?
+  consentShown Boolean
+
+  job Job @relation(fields: [jobId], references: [id], onDelete: Cascade)
+}
+
+model SavedJob {
+  userId  String
+  jobId   String
+  savedAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  job  Job  @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@id([userId, jobId])
+  @@index([userId, savedAt(sort: Desc)])
+}
+
+model Report {
+  id          String       @id @default(uuid())
+  jobId       String
+  reporterId  String?
+  reason      ReportReason
+  note        String?
+  status      ReportStatus @default(new)
+  handledById String?
+  handledAt   DateTime?
+  createdAt   DateTime     @default(now())
+
+  job      Job   @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  reporter User? @relation("ReportReporter", fields: [reporterId], references: [id], onDelete: SetNull)
+  handler  User? @relation("ReportHandler", fields: [handledById], references: [id], onDelete: SetNull)
+
+  @@unique([jobId, reporterId])
+  @@index([status, createdAt])
+}
+
+model JobEvent {
+  id        String       @id @default(uuid())
+  jobId     String
+  actorKey  String
+  type      JobEventType
+  createdAt DateTime     @default(now())
+
+  job Job @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@index([jobId, type, createdAt])
+}
+
+model ModerationLog {
+  id         String           @id @default(uuid())
+  actorId    String?
+  action     ModerationAction
+  targetType String
+  targetId   String
+  reason     String?
+  createdAt  DateTime         @default(now())
+
+  actor User? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([targetType, targetId])
+}

@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Màn hình – Cần Người Bình Đại</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#F5F7FA; --surface:#FFFFFF; --border:#E3E7ED; --text:#0F172A; --muted:#64748B;
+    --accent:#1D6FD8; --accent-ink:#fff; --accent-soft:#E8F1FD; --urgent:#D93A3F; --urgent-soft:#FDECEC;
+    --ok:#16A34A; --ok-soft:#E7F6EC; --warn-bg:#FFF7E6; --warn:#7A4B00; --warn-border:#F6DFAE;
+    --radius:12px; --radius-sm:8px; --btn-h:46px;
+    --page-bg:#E9ECF0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Be Vietnam Pro", system-ui, sans-serif; background: var(--page-bg); color: var(--text); line-height: 1.45; -webkit-font-smoothing: antialiased; }
+
+  /* ---------- Page layout ---------- */
+  .layout { display: grid; grid-template-columns: 250px 1fr; min-height: 100vh; }
+  .side { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: #fff; border-right: 1px solid #DDE1E6; padding: 24px 16px; scrollbar-width: thin; }
+  .side h1 { font-size: 17px; font-weight: 800; }
+  .side p { color: var(--muted); font-size: 12px; margin-top: 4px; }
+  .side h5 { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 18px 0 6px; }
+  .side a { display: block; text-decoration: none; color: var(--text); font-size: 13px; padding: 5px 8px; border-radius: 6px; }
+  .side a:hover { background: var(--bg); }
+  .side a b { color: var(--muted); font-weight: 600; margin-right: 6px; font-size: 12px; }
+  .content { padding: 32px 32px 80px; min-width: 0; }
+  .intro { max-width: 820px; }
+  .intro h2 { font-size: 26px; font-weight: 800; letter-spacing: -.01em; }
+  .intro p { color: var(--muted); margin-top: 8px; }
+  .intro ul { margin: 10px 0 0 18px; color: var(--muted); font-size: 14px; }
+  .group-title { margin-top: 48px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; border-bottom: 1px solid #D5DAE0; padding-bottom: 8px; }
+  section.fn { margin-top: 28px; }
+  section.fn h3 { font-size: 19px; font-weight: 700; }
+  section.fn h3 span { color: var(--accent); margin-right: 8px; }
+  section.fn .note { color: var(--muted); font-size: 14px; margin-top: 4px; max-width: 820px; }
+  .phones { display: flex; gap: 24px; overflow-x: auto; padding: 16px 4px 12px; scrollbar-width: thin; }
+  figure { flex: 0 0 auto; width: 320px; }
+  figcaption { font-size: 13px; color: var(--muted); margin-top: 10px; line-height: 1.4; }
+  figcaption b { color: var(--text); font-weight: 600; display: block; }
+
+  /* ---------- Phone ---------- */
+  .phone { width: 320px; height: 670px; border-radius: 38px; background: #0B0B0C; padding: 9px; box-shadow: 0 18px 36px -20px rgba(15,23,42,.45); }
+  .screen { width: 100%; height: 100%; border-radius: 30px; overflow: hidden; position: relative; background: var(--bg); display: flex; flex-direction: column; font-size: 14px; }
+  .screen.white { background: var(--surface); }
+  .statusbar { height: 32px; flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; font-size: 12px; font-weight: 600; }
+  .scroll { flex: 1; overflow-y: auto; scrollbar-width: none; min-height: 0; }
+  .scroll::-webkit-scrollbar { display: none; }
+  .pad { padding: 0 16px 16px; }
+  .icon { width: 18px; height: 18px; flex: 0 0 auto; }
+
+  /* ---------- Bars ---------- */
+  .appbar { padding: 4px 16px 10px; flex: 0 0 auto; }
+  .appbar .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .brand { font-weight: 800; font-size: 16px; }
+  .brand small { display: block; font-weight: 500; font-size: 11px; color: var(--muted); }
+  .pill { font-size: 12px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 6px 12px; white-space: nowrap; }
+  .avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-weight: 700; font-size: 13px; }
+  .search { margin-top: 10px; display: flex; gap: 8px; }
+  .search .box { flex: 1; min-width: 0; height: 42px; border-radius: var(--radius-sm); background: var(--surface); border: 1px solid var(--border); display: flex; align-items: center; gap: 8px; padding: 0 12px; color: var(--muted); font-size: 13px; }
+  .search .box.filled { color: var(--text); }
+  .search .box span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1; }
+  .sqbtn { width: 42px; height: 42px; border-radius: var(--radius-sm); background: var(--surface); border: 1px solid var(--border); display: grid; place-items: center; position: relative; flex: 0 0 auto; }
+  .sqbtn b { position: absolute; top: -5px; right: -5px; background: var(--accent); color: #fff; font-size: 10px; min-width: 17px; height: 17px; border-radius: 9px; display: grid; place-items: center; padding: 0 4px; }
+  .topnav { display: flex; align-items: center; gap: 8px; padding: 4px 12px 8px; flex: 0 0 auto; min-height: 50px; }
+  .topnav .t { flex: 1; font-weight: 700; font-size: 16px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .topnav .sp { width: 38px; flex: 0 0 auto; }
+  .iconbtn { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--border); flex: 0 0 auto; }
+  .tabbar { flex: 0 0 auto; height: 62px; background: var(--surface); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr); align-items: center; padding-bottom: 6px; }
+  .tabbar.three { grid-template-columns: repeat(3, 1fr); }
+  .tab { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10px; color: var(--muted); font-weight: 500; }
+  .tab.on { color: var(--accent); font-weight: 700; }
+  .tab .icon { width: 22px; height: 22px; }
+  .tab .plus { width: 40px; height: 40px; border-radius: 14px; background: var(--accent); color: #fff; display: grid; place-items: center; margin-top: -8px; }
+  .page-title { padding: 4px 16px 12px; }
+  .page-title h1 { font-size: 20px; font-weight: 700; line-height: 1.3; }
+  .page-title p { color: var(--muted); font-size: 13px; margin-top: 4px; }
+
+  /* ---------- Chips, badges ---------- */
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 16px 12px; scrollbar-width: none; flex: 0 0 auto; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: 0 0 auto; font-size: 12px; font-weight: 500; padding: 7px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
+  .chip.on { background: var(--text); color: #fff; border-color: var(--text); }
+  .chip.urgent { color: var(--urgent); background: var(--urgent-soft); border-color: transparent; font-weight: 600; }
+  .chip.active { background: var(--accent-soft); color: var(--accent); border-color: transparent; font-weight: 600; }
+  .wrapchips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .badge { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; display: inline-block; white-space: nowrap; }
+  .badge.urgent { background: var(--urgent-soft); color: var(--urgent); }
+  .badge.ok { background: var(--ok-soft); color: var(--ok); }
+  .badge.info { background: var(--accent-soft); color: var(--accent); }
+  .badge.gray { background: #EEF1F5; color: var(--muted); }
+  .badge.warn { background: var(--warn-bg); color: var(--warn); }
+  .label { padding: 4px 16px 8px; font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+
+  /* ---------- Job card ---------- */
+  .list { padding: 0 16px 16px; display: flex; flex-direction: column; gap: 10px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; }
+  .card .top { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+  .card .top:empty { display: none; }
+  .card h4 { font-size: 15px; font-weight: 600; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .card .shop { color: var(--muted); font-size: 12px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card .pay { font-weight: 700; color: var(--accent); margin-top: 8px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 4px 12px; color: var(--muted); font-size: 12px; margin-top: 6px; }
+  .meta span { display: inline-flex; align-items: center; gap: 4px; }
+  .meta .icon { width: 14px; height: 14px; }
+  .card .foot { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); color: var(--muted); font-size: 12px; }
+  .card.dim { opacity: .6; }
+  .bm.on { color: var(--accent); }
+
+  /* ---------- Forms ---------- */
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  .field label em { color: var(--urgent); font-style: normal; }
+  .input { height: 44px; border-radius: var(--radius-sm); background: var(--surface); border: 1px solid var(--border); display: flex; align-items: center; padding: 0 12px; gap: 8px; font-size: 14px; }
+  .input.ph { color: #94A3B8; }
+  .input.focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .input.error { border-color: var(--urgent); }
+  .input .pre { color: var(--muted); padding-right: 8px; border-right: 1px solid var(--border); }
+  .input.area { height: 78px; align-items: flex-start; padding-top: 10px; line-height: 1.4; }
+  .input .suf { margin-left: auto; color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .help { font-size: 12px; color: var(--muted); margin-top: 5px; }
+  .err { font-size: 12px; color: var(--urgent); margin-top: 5px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .seg { display: flex; background: #EEF1F5; border-radius: var(--radius-sm); padding: 3px; gap: 3px; }
+  .seg span { flex: 1; text-align: center; font-size: 12px; font-weight: 600; padding: 7px 4px; border-radius: 6px; color: var(--muted); white-space: nowrap; }
+  .seg span.on { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(15,23,42,.1); }
+  .check { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; margin-bottom: 10px; }
+  .check i { width: 20px; height: 20px; border-radius: 5px; border: 1.5px solid #94A3B8; flex: 0 0 auto; display: grid; place-items: center; background: var(--surface); margin-top: 1px; }
+  .check i.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .check a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .switch { width: 40px; height: 24px; border-radius: 12px; background: #CBD5E1; position: relative; flex: 0 0 auto; }
+  .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; }
+  .switch.on { background: var(--accent); }
+  .switch.on::after { left: 19px; }
+  .otp { display: flex; gap: 8px; justify-content: space-between; }
+  .otp span { width: 42px; height: 52px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); display: grid; place-items: center; font-size: 22px; font-weight: 700; }
+  .otp span.cur { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .otp.error span { border-color: var(--urgent); color: var(--urgent); }
+  .photos { display: flex; gap: 8px; }
+  .photos span { width: 64px; height: 64px; border-radius: var(--radius-sm); background: #DCE7F3; display: grid; place-items: center; font-size: 26px; position: relative; }
+  .photos span.add { background: var(--surface); border: 1px dashed #94A3B8; color: var(--muted); font-size: 11px; text-align: center; line-height: 1.2; }
+
+  /* ---------- Buttons ---------- */
+  .btn { height: var(--btn-h); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; font-size: 14px; width: 100%; white-space: nowrap; }
+  .btn.primary { background: var(--accent); color: #fff; }
+  .btn.ghost { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+  .btn.danger { background: var(--urgent); color: #fff; }
+  .btn.danger-ghost { background: var(--surface); color: var(--urgent); border: 1px solid #F3C6C8; }
+  .btn.disabled { background: #CBD5E1; color: #fff; }
+  .btn.sm { height: 36px; font-size: 13px; width: auto; padding: 0 14px; }
+  .btn.zalo { background: #0068FF; color: #fff; }
+  .btn.fb { background: #fff; color: #0866FF; border: 1px solid var(--border); }
+  .btns { display: flex; gap: 8px; }
+  .bottom { flex: 0 0 auto; padding: 12px 16px 16px; background: var(--surface); border-top: 1px solid var(--border); }
+  .link { color: var(--accent); font-weight: 600; font-size: 13px; }
+
+  /* ---------- Detail ---------- */
+  .hero { margin: 0 16px; height: 120px; border-radius: var(--radius); background: linear-gradient(180deg,#CFE8F0 0%,#CFE8F0 45%,#7FB8C9 45%,#4E93A8 100%); display: grid; place-items: center; font-size: 48px; position: relative; }
+  .detail { padding: 12px 16px 16px; }
+  .detail h1 { font-size: 19px; font-weight: 700; line-height: 1.3; margin-top: 8px; }
+  .detail .shop { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .verified { color: var(--ok); font-weight: 600; font-size: 12px; white-space: nowrap; }
+  .paybox { margin-top: 12px; background: var(--accent-soft); border-radius: var(--radius-sm); padding: 11px 14px; }
+  .paybox .v { font-size: 19px; font-weight: 800; color: var(--accent); }
+  .paybox .n { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .fact { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 9px 12px; }
+  .fact .k { font-size: 11px; color: var(--muted); }
+  .fact .v { font-weight: 600; font-size: 13px; margin-top: 1px; }
+  .desc { margin-top: 12px; font-size: 13px; }
+  .desc h5 { font-size: 11px; color: var(--muted); font-weight: 600; margin-bottom: 4px; text-transform: uppercase; letter-spacing: .05em; }
+  .safety { margin-top: 12px; display: flex; gap: 10px; padding: 11px 12px; border-radius: var(--radius-sm); background: var(--warn-bg); color: var(--warn); font-size: 12px; border: 1px solid var(--warn-border); }
+  .banner { display: flex; gap: 10px; padding: 11px 12px; border-radius: var(--radius-sm); font-size: 12px; align-items: flex-start; }
+  .banner.gray { background: #EEF1F5; color: var(--text); }
+  .banner.info { background: var(--accent-soft); color: #134C99; }
+  .banner.warn { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); }
+  .banner.err { background: var(--urgent-soft); color: #8F1F23; }
+  .banner.ok { background: var(--ok-soft); color: #11612F; }
+  .masked { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+  .masked span { display: inline-flex; align-items: center; gap: 6px; }
+  .masked b { color: var(--text); letter-spacing: .08em; font-size: 14px; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .phone-line { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .phone-line .num { font-size: 18px; font-weight: 800; letter-spacing: .02em; }
+  .phone-line .who { font-size: 12px; color: var(--muted); }
+
+  /* ---------- Lists, rows ---------- */
+  .group { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); margin: 0 16px 14px; overflow: hidden; }
+  .rowi { display: flex; align-items: center; gap: 12px; padding: 13px 14px; border-top: 1px solid var(--border); font-size: 14px; }
+  .rowi:first-child { border-top: 0; }
+  .rowi .grow { flex: 1; min-width: 0; }
+  .rowi .sub { font-size: 12px; color: var(--muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rowi .chev { color: #94A3B8; }
+  .rowi.red { color: var(--urgent); font-weight: 600; }
+  .rowi .ic { width: 32px; height: 32px; border-radius: 8px; background: var(--bg); display: grid; place-items: center; color: var(--muted); flex: 0 0 auto; }
+
+  /* ---------- Overlays ---------- */
+  .scrim { position: absolute; inset: 0; background: rgba(15,23,42,.45); z-index: 5; }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--surface); border-radius: 20px 20px 0 0; z-index: 6; padding: 8px 16px 18px; box-shadow: 0 -10px 30px -10px rgba(15,23,42,.35); max-height: 86%; display: flex; flex-direction: column; }
+  .sheet .grab { width: 40px; height: 4px; border-radius: 2px; background: #CBD5E1; margin: 0 auto 12px; flex: 0 0 auto; }
+  .sheet h3 { font-size: 17px; font-weight: 700; }
+  .sheet .sub { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .sheet .body { overflow-y: auto; scrollbar-width: none; margin-top: 12px; min-height: 0; }
+  .sheet .body::-webkit-scrollbar { display: none; }
+  .sheet .act { display: flex; align-items: center; gap: 12px; padding: 13px 4px; border-top: 1px solid var(--border); font-size: 14px; font-weight: 500; }
+  .sheet .act:first-child { border-top: 0; }
+  .sheet .act.red { color: var(--urgent); }
+  .fsec { margin-bottom: 16px; }
+  .fsec h6 { font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+  .dialog { position: absolute; left: 20px; right: 20px; top: 50%; transform: translateY(-50%); background: var(--surface); border-radius: 16px; z-index: 6; padding: 20px 18px 16px; box-shadow: 0 20px 40px -12px rgba(15,23,42,.45); }
+  .dialog h3 { font-size: 17px; font-weight: 700; }
+  .dialog p { color: var(--muted); font-size: 13px; margin-top: 6px; }
+  .dialog .btns { margin-top: 18px; }
+  .toast { position: absolute; left: 16px; right: 16px; bottom: 78px; background: #1E293B; color: #fff; border-radius: 10px; padding: 11px 14px; font-size: 13px; display: flex; align-items: center; gap: 10px; z-index: 7; box-shadow: 0 10px 24px -10px rgba(15,23,42,.6); }
+  .toast .link { color: #93C5FD; margin-left: auto; }
+  .radio { display: flex; gap: 10px; align-items: center; padding: 12px 4px; border-top: 1px solid var(--border); font-size: 14px; }
+  .radio:first-child { border-top: 0; }
+  .radio i { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #94A3B8; flex: 0 0 auto; }
+  .radio i.on { border: 6px solid var(--accent); }
+
+  /* ---------- Misc ---------- */
+  .center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; }
+  .bigicon { width: 64px; height: 64px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-size: 28px; margin-bottom: 14px; }
+  .bigicon.ok { background: var(--ok-soft); color: var(--ok); }
+  .bigicon.gray { background: #EEF1F5; color: var(--muted); }
+  .center h2 { font-size: 18px; font-weight: 700; }
+  .center p { color: var(--muted); font-size: 13px; margin-top: 6px; max-width: 250px; }
+  .roles { display: flex; flex-direction: column; gap: 12px; }
+  .role { border: 1px solid var(--border); background: var(--surface); border-radius: var(--radius); padding: 16px; display: flex; gap: 14px; align-items: center; }
+  .role.sel { border: 2px solid var(--accent); background: var(--accent-soft); }
+  .role .em { font-size: 30px; }
+  .role b { font-size: 15px; display: block; }
+  .role small { color: var(--muted); font-size: 12px; }
+  .tpl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tpl { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; display: flex; flex-direction: column; gap: 6px; }
+  .tpl .ico { width: 34px; height: 34px; border-radius: 10px; background: var(--accent-soft); display: grid; place-items: center; font-size: 18px; }
+  .tpl b { font-size: 13px; }
+  .tpl small { color: var(--muted); font-size: 11px; }
+  .tpl.sel { border: 2px solid var(--accent); background: var(--accent-soft); }
+  .tpl.custom { border-style: dashed; }
+  .steps { display: flex; gap: 6px; padding: 0 16px 12px; }
+  .steps i { height: 4px; flex: 1; border-radius: 4px; background: var(--border); }
+  .steps i.on { background: var(--accent); }
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tile { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; }
+  .tile .k { font-size: 11px; color: var(--muted); }
+  .tile .v { font-size: 20px; font-weight: 800; margin-top: 2px; }
+  .tile .d { font-size: 11px; color: var(--ok); font-weight: 600; }
+  .chart { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; margin-top: 10px; }
+  .chart h6 { font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+  .bars { display: flex; align-items: flex-end; gap: 6px; height: 90px; }
+  .bars div { flex: 1; background: var(--accent); border-radius: 4px 4px 0 0; opacity: .85; }
+  .bars div.low { background: #BFD5F5; }
+  .xlab { display: flex; gap: 6px; margin-top: 4px; }
+  .xlab span { flex: 1; text-align: center; font-size: 10px; color: var(--muted); }
+  .hbar { display: flex; align-items: center; gap: 8px; font-size: 12px; margin-top: 8px; }
+  .hbar .n { width: 92px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hbar .t { flex: 1; height: 8px; background: #EEF1F5; border-radius: 4px; overflow: hidden; }
+  .hbar .t i { display: block; height: 100%; background: var(--accent); }
+  .hbar .c { width: 24px; text-align: right; color: var(--muted); }
+  .lock { background: linear-gradient(160deg, #3B6B8C 0%, #20384F 100%); color: #fff; }
+  .lock .time { text-align: center; margin-top: 30px; }
+  .lock .time b { font-size: 60px; font-weight: 300; display: block; line-height: 1; }
+  .lock .time span { font-size: 14px; opacity: .85; }
+  .notif { margin: 10px 12px 0; background: rgba(255,255,255,.88); color: var(--text); border-radius: 18px; padding: 11px 13px; display: flex; gap: 10px; backdrop-filter: blur(10px); }
+  .notif .app { width: 34px; height: 34px; border-radius: 9px; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 13px; flex: 0 0 auto; }
+  .notif .h { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; }
+  .notif .h span { font-weight: 400; color: var(--muted); }
+  .notif p { font-size: 13px; margin-top: 1px; }
+  .notif .acts { display: flex; gap: 6px; margin-top: 8px; }
+  .notif .acts span { font-size: 12px; font-weight: 600; background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; }
+  .q { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; }
+  .q .h { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+  .q h4 { font-size: 14px; font-weight: 600; margin-top: 6px; line-height: 1.35; }
+  .q .s { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .q.late { border-left: 3px solid var(--urgent); }
+  mark { background: #FDE68A; color: inherit; padding: 0 2px; border-radius: 3px; }
+  .drag { color: #94A3B8; letter-spacing: -2px; font-weight: 700; }
+
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; }
+    .side { position: static; height: auto; border-right: 0; border-bottom: 1px solid #DDE1E6; }
+    .content { padding: 24px 16px 60px; }
+    figure { width: 300px; }
+    .phone { width: 300px; height: 630px; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="side" id="side"></aside>
+  <main class="content">
+    <div class="intro">
+      <h2>Màn hình theo chức năng</h2>
+      <p>Bản mẫu HTML theo phong cách <b>A · Sạch &amp; tin cậy</b>, dựng theo tài liệu FSD 1.0. Mỗi chức năng gồm màn chính và các trạng thái quan trọng (lỗi, rỗng, giới hạn, khi chưa đăng nhập).</p>
+      <ul>
+        <li>Dữ liệu (tên quán, lương, số liệu) là giả, có cố ý chèn tên và tiêu đề dài để thử giao diện.</li>
+        <li>Màn quản trị viên (FN-16 → FN-20) cũng dựng dạng điện thoại để cùng một bộ giao diện.</li>
+        <li>Đây là bản tĩnh để duyệt giao diện, chưa bấm được.</li>
+      </ul>
+    </div>
+    <div id="fns"></div>
+  </main>
+</div>
+
+<script>
+/* ================= Icons ================= */
+const S = (d, w = 2) => `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const I = {
+  search: S('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'),
+  filter: S('<path d="M4 6h16M7 12h10M10 18h4"/>'),
+  pin: S('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'),
+  clock: S('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+  users: S('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/>'),
+  bm: S('<path d="M6 3h12v18l-6-4-6 4z"/>'),
+  bmf: '<svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',
+  home: S('<path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/>'),
+  user: S('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'),
+  plus: S('<path d="M12 5v14M5 12h14"/>', 2.5),
+  back: S('<path d="m15 18-6-6 6-6"/>'),
+  close: S('<path d="M6 6l12 12M18 6 6 18"/>'),
+  share: S('<path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>'),
+  lock: S('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
+  shield: S('<path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>'),
+  flag: S('<path d="M5 21V4h11l-2 4 2 4H5"/>'),
+  phone: S('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>'),
+  chat: S('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>'),
+  chev: S('<path d="m9 6 6 6-6 6"/>'),
+  more: '<svg class="icon" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>',
+  eye: S('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
+  bell: S('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 21a2 2 0 0 0 4 0"/>'),
+  logout: S('<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>'),
+  trash: S('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'),
+  edit: S('<path d="M4 20h4L19 9l-4-4L4 16z"/>'),
+  check: S('<path d="m5 12 5 5 9-10"/>', 2.5),
+  copy: S('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>'),
+  swap: S('<path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/>'),
+  chart: S('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),
+  doc: S('<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/>'),
+  grid: S('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'),
+  inbox: S('<path d="M3 13h5l2 3h4l2-3h5"/><path d="M5 5h14l2 8v6H3v-6z"/>'),
+  refresh: S('<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>'),
+  ban: S('<circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/>'),
+  info: S('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'),
+  wifi: S('<path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.2-2.8M19 13a10 10 0 0 0-2-1.5M2 8.8a15 15 0 0 1 4.2-2.6M22 8.8A15 15 0 0 0 11 5"/>'),
+};
+
+/* ================= Data ================= */
+const J = {
+  tom:  { urgent: true, verified: true, title: "Cần 3 người thu hoạch tôm sáng mai", shop: "Đầm tôm Út Hiền · ấp Thừa Long", pay: "300.000 đ/ngày", shift: "Sáng 5h–11h", area: "Thừa Đức", ago: "15 phút trước", slots: 3 },
+  cafe: { title: "Phụ quán cà phê ca tối, ưu tiên bạn ở gần chợ Bình Đại, biết pha chế cơ bản", shop: "Cà phê Gió Biển – chi nhánh chợ Bình Đại (Nguyễn Thị Phương Thảo)", pay: "22.000–25.000 đ/giờ", shift: "Tối 17h–22h", area: "Bình Đại", ago: "2 giờ trước", slots: 1 },
+  bep:  { verified: true, title: "Phụ bếp, rửa chén nhà hàng hải sản cuối tuần", shop: "Nhà hàng Hải Sản Cồn Chài", pay: "250.000 đ/ngày", shift: "Cuối tuần", area: "Thới Thuận", ago: "Hôm qua", slots: 2 },
+  dua:  { title: "Lột dừa khô theo khoán", shop: "Vựa dừa Bảy Tâm", pay: "1.000 đ/trái", shift: "Linh hoạt", area: "Châu Hưng", ago: "3 giờ trước", slots: 5 },
+  tiec: { urgent: true, title: "Phục vụ đám cưới tối thứ Bảy", shop: "Dịch vụ tiệc cưới Kim Ngân", pay: "200.000 đ/buổi", shift: "Tối 16h–22h", area: "Bình Đại", ago: "40 phút trước", slots: 6 },
+};
+
+/* ================= Builders ================= */
+const sb = (dark) => `<div class="statusbar"${dark ? ' style="color:#fff"' : ''}><span>9:41</span><span>●●● 4G</span></div>`;
+const phone = (inner, cap, sub, cls = "") => `<figure><div class="phone"><div class="screen ${cls}">${inner}</div></div><figcaption><b>${cap}</b>${sub || ""}</figcaption></figure>`;
+const nav = (title, right = '<span class="sp"></span>', left = `<span class="iconbtn">${I.back}</span>`) => `<div class="topnav">${left}<div class="t">${title}</div>${right}</div>`;
+const tabbar = (on, role = "employer") => {
+  const t = (k, ic, l) => `<div class="tab ${on === k ? "on" : ""}">${ic}${l}</div>`;
+  if (role === "seeker") return `<nav class="tabbar three">${t("home", I.home, "Trang chủ")}${t("saved", I.bm, "Đã lưu")}${t("me", I.user, "Tài khoản")}</nav>`;
+  if (role === "admin") return `<nav class="tabbar">${t("queue", I.inbox, "Kiểm duyệt")}${t("users", I.users, "Người dùng")}${t("cat", I.grid, "Danh mục")}${t("stats", I.chart, "Thống kê")}</nav>`;
+  return `<nav class="tabbar">${t("home", I.home, "Trang chủ")}${t("saved", I.bm, "Đã lưu")}<div class="tab ${on === "post" ? "on" : ""}"><span class="plus">${I.plus}</span>Đăng tin</div>${t("me", I.user, "Tài khoản")}</nav>`;
+};
+const card = (j, o = {}) => `
+  <article class="card ${o.dim ? "dim" : ""}">
+    <div class="top">${o.status || ""}${j.urgent && !o.status ? '<span class="badge urgent">🔥 Cần gấp</span>' : ""}${j.verified ? '<span class="badge ok">✓ Đã xác minh</span>' : ""}</div>
+    <h4>${j.title}</h4>
+    <div class="shop">${j.shop}</div>
+    <div class="pay">${j.pay}</div>
+    <div class="meta"><span>${I.clock}${j.shift}</span><span>${I.pin}${j.area}</span><span>${I.users}Cần ${j.slots}</span></div>
+    <div class="foot"><span>${o.foot || j.ago}</span><span class="bm ${o.saved ? "on" : ""}">${o.saved ? I.bmf : I.bm}</span></div>
+  </article>`;
+const homeTop = (o = {}) => `
+  <div class="appbar"><div class="row"><div class="brand">Cần Người<small>Việc quanh Bình Đại</small></div>${o.loggedIn ? '<span class="avatar">UH</span>' : '<span class="pill">Đăng nhập</span>'}</div>
+    <div class="search"><div class="box ${o.q ? "filled" : ""}">${I.search}<span>${o.q || "Tìm việc: phụ quán, thu hoạch tôm…"}</span></div><span class="sqbtn">${I.filter}${o.fcount ? `<b>${o.fcount}</b>` : ""}</span></div>
+  </div>`;
+const chipsRow = (active) => `<div class="chips">${active || '<span class="chip urgent">🔥 Cần gấp</span><span class="chip on">Tất cả</span><span class="chip">Phụ quán</span><span class="chip">Thủy sản</span><span class="chip">Đám tiệc</span><span class="chip">Bán hàng</span>'}</div>`;
+const scrim = '<div class="scrim"></div>';
+const sheet = (inner) => `<div class="sheet"><div class="grab"></div>${inner}</div>`;
+const dialog = (h, p, btns) => `<div class="dialog"><h3>${h}</h3><p>${p}</p><div class="btns">${btns}</div></div>`;
+const toast = (t, link = "") => `<div class="toast">${I.check}<span>${t}</span>${link ? `<span class="link">${link}</span>` : ""}</div>`;
+const field = (label, input, extra = "", req = false) => `<div class="field"><label>${label}${req ? " <em>*</em>" : ""}</label>${input}${extra}</div>`;
+const inp = (v, cls = "", pre = "", suf = "") => `<div class="input ${cls}">${pre ? `<span class="pre">${pre}</span>` : ""}<span>${v}</span>${suf ? `<span class="suf">${suf}</span>` : ""}</div>`;
+const detailBody = (j, extraTop = "") => `
+  <div class="hero">🦐</div>
+  <div class="detail">${extraTop}
+    ${j.urgent ? '<span class="badge urgent">🔥 Cần gấp · còn 2 ngày</span>' : ""}
+    <h1>${j.title}</h1>
+    <div class="shop">${j.shop} ${j.verified ? '<span class="verified">✓ Đã xác minh</span>' : ""}</div>
+    <div class="paybox"><div class="v">${j.pay}</div><div class="n">Bao cơm trưa · trả cuối ngày</div></div>
+    <div class="facts">
+      <div class="fact"><div class="k">Ca làm</div><div class="v">${j.shift}</div></div>
+      <div class="fact"><div class="k">Bắt đầu</div><div class="v">Ngày mai, 08/12</div></div>
+      <div class="fact"><div class="k">Số người cần</div><div class="v">${j.slots} người</div></div>
+      <div class="fact"><div class="k">Khu vực</div><div class="v">${j.area}</div></div>
+    </div>
+    <div class="desc"><h5>Mô tả</h5>Kéo lưới, lựa tôm, rửa và xếp vào thùng đá. Không cần kinh nghiệm, có người hướng dẫn. Mang ủng và áo mưa nếu có.</div>
+    <div class="safety">${I.shield}<div><b>Không đặt cọc, không đóng phí</b> để nhận việc. Gặp trường hợp này hãy bấm Báo cáo.</div></div>
+    <div class="meta" style="margin-top:12px">${I.flag}Báo cáo tin này</div>
+  </div>`;
+const detailNav = (saved) => nav("", `<div style="display:flex;gap:8px"><span class="iconbtn" style="${saved ? "color:var(--accent)" : ""}">${saved ? I.bmf : I.bm}</span><span class="iconbtn">${I.share}</span></div>`);
+
+/* ================= Screens per function ================= */
+const F = [];
+const add = (group, id, name, note, screens) => F.push({ group, id, name, note, screens });
+
+/* ---------- FN-01 ---------- */
+add("Tài khoản", "FN-01", "Đăng nhập / Đăng ký bằng số điện thoại", "Một luồng chung: nhập số → OTP → (số mới) chọn vai trò → hồ sơ. Đăng nhập xong quay về đúng trang đang xem.", [
+  phone(`${sb()}${nav("", '<span class="sp"></span>', `<span class="iconbtn">${I.close}</span>`)}
+    <div class="page-title"><h1>Đăng nhập hoặc tạo tài khoản</h1><p>Nhập số điện thoại, chúng tôi sẽ gửi mã xác thực qua tin nhắn.</p></div>
+    <div class="scroll pad">${field("Số điện thoại", inp("0912 345 678", "focus", "+84"))}
+      <div class="banner gray">${I.info}<span>Đăng nhập để xem số điện thoại người tuyển và lưu tin.</span></div></div>
+    <div class="bottom"><div class="btn primary">Nhận mã</div></div>`, "1. Nhập số điện thoại", "Mở từ nút “Đăng nhập để xem liên hệ” hoặc nút Đăng nhập.", "white"),
+  phone(`${sb()}${nav("")}
+    <div class="page-title"><h1>Nhập mã xác thực</h1><p>Mã 6 số đã gửi tới <b style="color:var(--text)">0912 345 678</b>. <span class="link">Đổi số</span></p></div>
+    <div class="scroll pad"><div class="otp"><span>4</span><span>8</span><span>2</span><span class="cur"></span><span></span><span></span></div>
+      <p class="help" style="margin-top:14px;text-align:center">Gửi lại mã sau <b style="color:var(--text)">0:42</b></p></div>
+    <div class="bottom"><div class="btn disabled">Xác nhận</div></div>`, "2. Nhập OTP", "Đếm ngược 60 giây mới gửi lại được.", "white"),
+  phone(`${sb()}${nav("")}
+    <div class="page-title"><h1>Nhập mã xác thực</h1><p>Mã 6 số đã gửi tới <b style="color:var(--text)">0912 345 678</b>. <span class="link">Đổi số</span></p></div>
+    <div class="scroll pad"><div class="otp error"><span>4</span><span>8</span><span>2</span><span>1</span><span>9</span><span>0</span></div>
+      <p class="err" style="margin-top:10px;text-align:center">Mã không đúng, bạn còn 3 lần thử</p>
+      <p class="help" style="margin-top:14px;text-align:center"><span class="link">Gửi lại mã</span></p></div>
+    <div class="bottom"><div class="btn primary">Xác nhận</div></div>`, "2b. OTP sai", "Sai 5 lần: khóa nhập 15 phút.", "white"),
+  phone(`${sb()}<div class="steps" style="padding-top:12px"><i class="on"></i><i></i></div>
+    <div class="page-title"><h1>Bạn dùng app để làm gì?</h1><p>Có thể đổi lại sau trong phần Tài khoản.</p></div>
+    <div class="scroll pad"><div class="roles">
+      <div class="role sel"><span class="em">🧑‍🍳</span><div><b>Tôi cần tuyển người</b><small>Chủ quán, chủ shop, chủ đầm tôm, hộ gia đình</small></div></div>
+      <div class="role"><span class="em">🙋</span><div><b>Tôi cần tìm việc</b><small>Việc thời vụ, bán thời gian, theo ngày</small></div></div>
+    </div></div>
+    <div class="bottom"><div class="btn primary">Tiếp tục</div></div>`, "3. Chọn vai trò (số mới)", "Đặt cờ employer hoặc seeker cho tài khoản.", "white"),
+  phone(`${sb()}<div class="steps" style="padding-top:12px"><i class="on"></i><i class="on"></i></div>
+    <div class="page-title"><h1>Thông tin của bạn</h1></div>
+    <div class="scroll pad">
+      ${field("Tên quán / cửa hàng", inp("Đầm tôm Út Hiền"), '<p class="help">Hiển thị trên các tin bạn đăng.</p>', true)}
+      ${field("Khu vực", inp("Ấp Thừa Long, xã Thừa Đức", "", "", "Đổi"), "", true)}
+      <div class="check" style="margin-top:6px"><i class="on">${I.check}</i><span>Tôi đủ 15 tuổi trở lên</span></div>
+      <div class="check"><i class="on">${I.check}</i><span>Tôi đồng ý <a>Điều khoản sử dụng</a> và <a>Chính sách quyền riêng tư</a></span></div>
+    </div>
+    <div class="bottom"><div class="btn primary">Hoàn tất</div></div>`, "4. Hồ sơ", "Nút Hoàn tất chỉ bật khi đã tích cả hai ô.", "white"),
+  phone(`${sb()}${nav("")}
+    <div class="center"><div class="bigicon gray">${I.lock}</div><h2>Tài khoản đã bị khóa</h2><p>Lý do: đăng tin yêu cầu đặt cọc. Khóa đến 14/12/2026.</p><div class="btn ghost sm" style="margin-top:16px">Liên hệ quản trị viên</div></div>`, "Ngoại lệ: tài khoản bị khóa", "FN-01 A6", "white"),
+]);
+
+/* ---------- FN-02 ---------- */
+const accountScreen = (role = "employer", overlay = "") => `${sb()}
+  <div class="page-title" style="padding-top:8px"><h1>Tài khoản</h1></div>
+  <div class="scroll">
+    <div class="group"><div class="rowi"><span class="avatar" style="width:46px;height:46px;font-size:16px">UH</span><div class="grow"><b>${role === "seeker" ? "Trần Văn Tèo" : "Đầm tôm Út Hiền"}</b><div class="sub">0912 345 678 · ${role === "seeker" ? "Người tìm việc" : "Người tuyển"}</div></div><span class="chev">${I.chev}</span></div></div>
+    <div class="group">
+      ${role === "employer" ? `<div class="rowi"><span class="ic">${I.doc}</span><div class="grow">Tin của tôi<div class="sub">3 đang tuyển · 1 chờ duyệt</div></div><span class="chev">${I.chev}</span></div>` : ""}
+      <div class="rowi"><span class="ic">${I.bell}</span><div class="grow">Thông báo</div><span class="chev">${I.chev}</span></div>
+      <div class="rowi"><span class="ic">${I.swap}</span><div class="grow">Đổi vai trò<div class="sub">Chuyển sang ${role === "seeker" ? "Người tuyển" : "Người tìm việc"}</div></div><span class="chev">${I.chev}</span></div>
+      <div class="rowi"><span class="ic">${I.shield}</span><div class="grow">Điều khoản và quyền riêng tư</div><span class="chev">${I.chev}</span></div>
+    </div>
+    <div class="group"><div class="rowi"><span class="ic">${I.logout}</span><div class="grow">Đăng xuất</div></div><div class="rowi red"><span class="ic" style="color:var(--urgent)">${I.trash}</span><div class="grow">Xóa tài khoản</div></div></div>
+  </div>${tabbar("me", role)}${overlay}`;
+add("Tài khoản", "FN-02", "Đăng xuất", "Hỏi xác nhận trước khi đăng xuất; liên hệ trên các tin bị ẩn lại.", [
+  phone(accountScreen(), "Màn Tài khoản (người tuyển)"),
+  phone(accountScreen("employer", scrim + dialog("Bạn muốn đăng xuất?", "Bạn sẽ cần đăng nhập lại để xem liên hệ của người tuyển.", '<div class="btn ghost">Hủy</div><div class="btn primary">Đăng xuất</div>')), "Hộp xác nhận đăng xuất"),
+]);
+
+/* ---------- FN-03 ---------- */
+add("Tài khoản", "FN-03", "Quản lý hồ sơ và đổi vai trò", "Sửa tên, khu vực, liên kết Zalo/Facebook; người tìm việc chọn ngành và khu vực quan tâm.", [
+  phone(`${sb()}${nav("Hồ sơ", '<span class="link" style="width:38px;text-align:right">Lưu</span>')}
+    <div class="scroll pad">
+      ${field("Số điện thoại", inp("0912 345 678", "ph"), '<p class="help">Không đổi được số điện thoại.</p>')}
+      ${field("Họ tên", inp("Trần Văn Tèo"), "", true)}
+      ${field("Khu vực", inp("Thị trấn Bình Đại", "", "", "Đổi"), "", true)}
+      ${field("Liên kết Zalo", inp("Dùng số 0912 345 678"), "")}
+      ${field("Liên kết Facebook", inp("facebook.com/teo.tran", "error"), '<p class="err">Chỉ chấp nhận liên kết facebook.com, fb.com hoặc m.me</p>')}
+      <div class="field"><label>Ngành nghề quan tâm <span style="color:var(--muted);font-weight:500">(tối đa 5)</span></label><div class="wrapchips"><span class="chip active">${I.check}Phụ quán</span><span class="chip active">${I.check}Thủy sản</span><span class="chip">Đám tiệc</span><span class="chip">Bán hàng</span><span class="chip">Lột dừa</span><span class="chip">Phụ hồ</span></div></div>
+    </div>`, "Sửa hồ sơ (người tìm việc)", "Có lỗi ở ô Facebook (FN-03 A1).", "white"),
+  phone(accountScreen("employer", scrim + dialog("Chuyển sang Người tìm việc?", "Bạn đang có 3 tin đang tuyển. Các tin vẫn hiển thị, nhưng bạn cần chuyển lại vai trò Người tuyển để sửa hoặc đóng tin.", '<div style="display:flex;flex-direction:column;gap:8px;width:100%"><div class="btn primary">Giữ tin và chuyển</div><div class="btn ghost">Đóng tất cả tin rồi chuyển</div><div class="btn" style="color:var(--muted)">Hủy</div></div>')), "Đổi vai trò khi còn tin đang tuyển", "FN-03 A2"),
+]);
+
+/* ---------- FN-04 ---------- */
+add("Tài khoản", "FN-04", "Xóa tài khoản", "Giải thích hệ quả, xác nhận bằng OTP, không khôi phục được.", [
+  phone(`${sb()}${nav("Xóa tài khoản")}
+    <div class="scroll pad">
+      <div class="banner err" style="margin-top:4px">${I.info}<span><b>Không thể khôi phục.</b> Khi xóa tài khoản:</span></div>
+      <div class="group" style="margin:12px 0 0">
+        <div class="rowi"><span class="ic">${I.doc}</span><div class="grow">3 tin đã đăng sẽ bị gỡ</div></div>
+        <div class="rowi"><span class="ic">${I.bm}</span><div class="grow">12 tin đã lưu sẽ bị xóa</div></div>
+        <div class="rowi"><span class="ic">${I.user}</span><div class="grow">Tên, số điện thoại, liên kết bị xóa trong 30 ngày</div></div>
+      </div>
+      <div class="field" style="margin-top:16px"><label>Nhập mã xác nhận gửi tới 0912 345 678</label><div class="otp"><span>7</span><span>3</span><span>0</span><span>5</span><span>1</span><span class="cur"></span></div></div>
+    </div>
+    <div class="bottom"><div class="btn danger">Xóa vĩnh viễn</div></div>`, "Xác nhận xóa bằng OTP", "", "white"),
+  phone(`${sb()}<div class="center"><div class="bigicon gray">${I.check}</div><h2>Tài khoản đã được xóa</h2><p>Cảm ơn bạn đã dùng Cần Người. Bạn có thể đăng ký lại bất cứ lúc nào.</p><div class="btn primary sm" style="margin-top:16px">Về Trang chủ</div></div>`, "Hoàn tất", "", "white"),
+]);
+
+/* ---------- FN-05 ---------- */
+const tpls = [["☕","Phụ quán","Cà phê, quán ăn"],["🦐","Thu hoạch tôm","Đầm tôm, ao nuôi",1],["🍽️","Rửa chén, phụ bếp","Nhà hàng, đám tiệc"],["🥥","Lột dừa","Nông nghiệp"],["🛍️","Bán hàng","Tạp hóa, shop"],["✏️","Tự soạn","Tin khác",0,1]];
+add("Người tuyển", "FN-05", "Đăng tin tuyển", "Ba bước: chọn mẫu → điền (đã có sẵn mặc định) → xem trước và đăng. Tin có từ khóa đáng ngờ vào trạng thái Chờ duyệt.", [
+  phone(`${sb()}${nav('<span style="font-size:13px;color:var(--muted)">Bước 1/3</span>', '<span class="sp"></span>', `<span class="iconbtn">${I.close}</span>`)}
+    <div class="steps"><i class="on"></i><i></i><i></i></div>
+    <div class="page-title" style="padding-top:0"><h1>Bạn cần tuyển việc gì?</h1><p>Chọn mẫu, app điền sẵn nội dung.</p></div>
+    <div class="scroll pad"><div class="tpl-grid">${tpls.map(([i,b,s,sel,c])=>`<div class="tpl ${sel?"sel":""} ${c?"custom":""}"><span class="ico">${i}</span><b>${b}</b><small>${s}</small></div>`).join("")}</div></div>
+    <div class="bottom"><div class="btn primary">Tiếp tục</div></div>`, "1. Chọn mẫu tin"),
+  phone(`${sb()}${nav('<span style="font-size:13px;color:var(--muted)">Bước 2/3</span>')}
+    <div class="steps"><i class="on"></i><i class="on"></i><i></i></div>
+    <div class="scroll pad">
+      ${field("Tiêu đề", inp("Cần 3 người thu hoạch tôm sáng mai", "", "", "35/80"), "", true)}
+      <div class="field"><label>Ca làm <em>*</em></label><div class="wrapchips"><span class="chip active">${I.check}Sáng</span><span class="chip">Chiều</span><span class="chip">Tối</span><span class="chip">Cả ngày</span><span class="chip">Cuối tuần</span></div></div>
+      <div class="field"><label>Hình thức lương <em>*</em></label><div class="seg"><span>Giờ</span><span class="on">Ngày</span><span>Tháng</span><span>Khoán</span></div></div>
+      <div class="row2">${field("Lương từ", inp("300.000", "focus", "", "đ"), "", true)}${field("Đến", inp("Tùy chọn", "ph", "", "đ"))}</div>
+      <div class="row2">${field("Số người", inp("3"), "", true)}${field("Bắt đầu", inp("Ngày mai"), "", true)}</div>
+      <div class="field"><label>Ảnh nơi làm việc</label><div class="photos"><span>🦐</span><span class="add">+ Thêm<br>(tối đa 3)</span></div></div>
+      <div class="rowi" style="padding:12px 0;border:0"><div class="grow"><b>🔥 Cần gấp</b><div class="sub">Tin hiện trên đầu, hạn tối đa 3 ngày</div></div><span class="switch on"></span></div>
+      <div class="field"><label>Thời hạn tin</label><div class="seg"><span>1 ngày</span><span>2 ngày</span><span class="on">3 ngày</span></div></div>
+      <div class="field"><label>Liên hệ (ít nhất 1)</label>${inp("0912 345 678", "", "📞")}<div style="height:8px"></div>${inp("Zalo: 0912 345 678", "", "💬")}</div>
+      <div class="check"><i class="on">${I.check}</i><span>Tôi đồng ý hiển thị liên hệ cho người dùng đã đăng nhập</span></div>
+    </div>
+    <div class="bottom"><div class="btn primary">Xem trước</div></div>`, "2. Điền thông tin", "Mẫu “Thu hoạch tôm” đã điền sẵn; chọn Cần gấp thì thời hạn chỉ còn 1–3 ngày.", "white"),
+  phone(`${sb()}${nav('<span style="font-size:13px;color:var(--muted)">Bước 2/3</span>')}
+    <div class="steps"><i class="on"></i><i class="on"></i><i></i></div>
+    <div class="scroll pad">
+      ${field("Tiêu đề", inp("Tuyển gấp, gọi 0909 111 222", "error", "", "27/80"), '<p class="err">Vui lòng nhập liên hệ ở mục Liên hệ, không ghi trong nội dung</p>', true)}
+      <div class="row2">${field("Lương từ", inp("300.000", "", "", "đ"), "", true)}${field("Đến", inp("250.000", "error", "", "đ"), '<p class="err">Phải lớn hơn Lương từ</p>')}</div>
+      ${field("Mô tả", '<div class="input area">Việc nhẹ lương cao, đóng phí giữ chỗ 200k…</div>')}
+    </div>
+    <div class="bottom"><div class="btn primary">Xem trước</div></div>`, "2b. Lỗi khi điền", "Có số điện thoại trong tiêu đề; lương đến nhỏ hơn lương từ.", "white"),
+  phone(`${sb()}${nav('<span style="font-size:13px;color:var(--muted)">Bước 3/3 · Xem trước</span>')}
+    <div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+    <div class="scroll">${detailBody(J.tom, '<div class="banner info" style="margin-bottom:10px">' + I.eye + '<span>Người tìm việc sẽ thấy tin như thế này.</span></div>')}</div>
+    <div class="bottom"><div class="btns"><div class="btn ghost" style="width:40%">Sửa</div><div class="btn primary">Đăng tin</div></div></div>`, "3. Xem trước"),
+  phone(`${sb()}<div class="center"><div class="bigicon ok">${I.check}</div><h2>Đăng tin thành công</h2><p>Tin “Cần 3 người thu hoạch tôm sáng mai” đã hiển thị. Hết hạn sau 3 ngày.</p>
+      <div style="display:flex;flex-direction:column;gap:8px;width:100%;margin-top:18px"><div class="btn primary">${I.share}Chia sẻ lên Zalo / Facebook</div><div class="btn ghost">Xem tin</div></div></div>`, "4. Thành công", "", "white"),
+  phone(`${sb()}<div class="center"><div class="bigicon" style="background:var(--warn-bg);color:var(--warn)">${I.clock}</div><h2>Tin đang chờ duyệt</h2><p>Tin của bạn cần quản trị viên xem trước, thường trong vòng 24 giờ. Chúng tôi sẽ báo khi tin được duyệt.</p>
+      <div class="btn ghost sm" style="margin-top:16px">Về Tin của tôi</div></div>`, "4b. Chờ duyệt", "Tin có từ khóa đáng ngờ (FN-05 A1).", "white"),
+  phone(`${sb()}${homeTop({ loggedIn: true })}${chipsRow()}<div class="scroll"><div class="label">28 việc đang tuyển</div><div class="list">${card(J.tom)}${card(J.cafe)}</div></div>${tabbar("home")}
+    ${scrim}${sheet(`<h3>Bạn đã có 10 tin đang tuyển</h3><p class="sub">Hãy đóng bớt tin cũ (đánh dấu Đã tuyển đủ hoặc xóa) để đăng tin mới.</p><div class="btns" style="margin-top:16px"><div class="btn ghost">Để sau</div><div class="btn primary">Quản lý tin</div></div>`)}`, "Ngoại lệ: đã đủ 10 tin", "FN-05 A2"),
+]);
+
+/* ---------- FN-06 ---------- */
+const myTop = (on) => `${sb()}<div class="page-title" style="padding-top:8px"><h1>Tin của tôi</h1></div>
+  <div class="chips">${[["Đang tuyển",3],["Chờ duyệt",1],["Đã tuyển đủ",4],["Hết hạn",2],["Bị ẩn",0]].map(([l,n])=>`<span class="chip ${on===l?"on":""}">${l} · ${n}</span>`).join("")}</div>`;
+const myCard = (j, status, foot) => `<article class="card"><div class="top">${status}</div><h4>${j.title}</h4><div class="pay">${j.pay}</div>
+  <div class="meta"><span>${I.eye}128 lượt xem</span><span>${I.phone}14 liên hệ</span></div>
+  <div class="foot"><span>${foot}</span><span>${I.more}</span></div></article>`;
+add("Người tuyển", "FN-06", "Quản lý tin của tôi", "Lọc theo trạng thái; mỗi tin có menu thao tác tùy trạng thái.", [
+  phone(`${myTop("Đang tuyển")}<div class="scroll"><div class="list">
+      ${myCard(J.tom, '<span class="badge urgent">🔥 Cần gấp</span>', "Hết hạn sau 2 ngày")}
+      ${myCard(J.bep, '<span class="badge info">Đang tuyển</span>', "Hết hạn sau 5 ngày")}
+      ${myCard(J.dua, '<span class="badge warn">Sắp hết hạn</span>', "Hết hạn sau 6 giờ")}
+    </div></div>${tabbar("me")}`, "Danh sách tin đang tuyển"),
+  phone(`${myTop("Đang tuyển")}<div class="scroll"><div class="list">${myCard(J.tom, '<span class="badge urgent">🔥 Cần gấp</span>', "Hết hạn sau 2 ngày")}${myCard(J.bep, '<span class="badge info">Đang tuyển</span>', "Hết hạn sau 5 ngày")}</div></div>${tabbar("me")}
+    ${scrim}${sheet(`<h3 style="font-size:15px">Cần 3 người thu hoạch tôm sáng mai</h3><div class="body">
+      <div class="act">${I.check}Đã tuyển đủ</div><div class="act">${I.clock}Gia hạn</div><div class="act">${I.edit}Sửa tin</div><div class="act">${I.copy}Đăng lại (tạo bản sao)</div><div class="act">${I.chart}Xem thống kê</div><div class="act red">${I.trash}Xóa tin</div></div>`)}`, "Menu thao tác (tin Đang tuyển)"),
+  phone(`${myTop("Hết hạn")}<div class="scroll"><div class="list">${myCard(J.cafe, '<span class="badge gray">Hết hạn</span>', "Hết hạn 4 ngày trước")}</div></div>${tabbar("me")}
+    ${scrim}${sheet(`<h3>Gia hạn tin</h3><p class="sub">Tin sẽ trở lại Đang tuyển và được đưa lên đầu danh sách.</p><div class="body">
+      <div class="radio"><i></i>Thêm 3 ngày</div><div class="radio"><i class="on"></i>Thêm 7 ngày <span style="margin-left:auto;color:var(--muted);font-size:12px">đến 14/12</span></div><div class="radio"><i></i>Thêm 14 ngày</div></div>
+      <div class="btn primary" style="margin-top:12px">Gia hạn</div>`)}`, "Gia hạn tin hết hạn"),
+  phone(`${myTop("Bị ẩn")}<div class="scroll"><div class="list">
+      <article class="card"><div class="top"><span class="badge gray">Bị ẩn</span></div><h4>Tuyển nhân viên bán hàng online, thu nhập 15 triệu</h4>
+      <div class="banner err" style="margin-top:10px">${I.info}<span><b>Lý do:</b> Yêu cầu đóng phí đào tạo trước khi nhận việc.</span></div>
+      <div class="btns" style="margin-top:10px"><div class="btn ghost sm" style="flex:1">Liên hệ quản trị viên</div><div class="btn danger-ghost sm">Xóa</div></div></article>
+    </div></div>${tabbar("me")}`, "Tin bị ẩn", "Chỉ xem lý do và xóa, không sửa được (FN-06 A4)."),
+  phone(`${myTop("Đang tuyển")}<div class="scroll"><div class="list">${myCard(J.bep, '<span class="badge info">Đang tuyển</span>', "Hết hạn sau 5 ngày")}</div></div>${tabbar("me")}${toast("Đã đánh dấu tuyển đủ", "Hoàn tác")}`, "Sau khi bấm Đã tuyển đủ"),
+]);
+
+/* ---------- FN-07 ---------- */
+add("Người tuyển", "FN-07", "Thống kê tin", "Lượt xem và lượt liên hệ của từng tin; không hiện danh tính người xem.", [
+  phone(`${sb()}${nav("Thống kê tin")}
+    <div class="scroll pad"><p style="font-weight:600">Cần 3 người thu hoạch tôm sáng mai</p><p class="help" style="margin:2px 0 12px">Đăng 05/12 · hết hạn 08/12</p>
+      <div class="tiles"><div class="tile"><div class="k">Lượt xem</div><div class="v">128</div><div class="d">+34 hôm nay</div></div><div class="tile"><div class="k">Xem liên hệ</div><div class="v">22</div><div class="d">17% lượt xem</div></div>
+      <div class="tile"><div class="k">Bấm gọi</div><div class="v">9</div></div><div class="tile"><div class="k">Nhắn Zalo</div><div class="v">11</div></div><div class="tile"><div class="k">Nhắn Facebook</div><div class="v">2</div></div><div class="tile"><div class="k">Chia sẻ · Lưu</div><div class="v">6 · 15</div></div></div>
+      <div class="chart"><h6>Lượt xem theo ngày</h6><div class="bars"><div style="height:30%"></div><div style="height:65%"></div><div style="height:100%"></div><div class="low" style="height:40%"></div></div><div class="xlab"><span>05/12</span><span>06/12</span><span>07/12</span><span>Hôm nay</span></div></div>
+    </div>`, "Thống kê một tin"),
+]);
+
+/* ---------- FN-08 ---------- */
+add("Tìm việc", "FN-08", "Danh sách tin (Trang chủ)", "Tin Cần gấp lên trước, rồi mới nhất. Không có thông tin liên hệ trên thẻ.", [
+  phone(`${sb()}${homeTop()}${chipsRow()}<div class="scroll"><div class="label">28 việc đang tuyển</div><div class="list">${card(J.tom)}${card(J.tiec)}${card(J.cafe)}${card(J.bep)}</div></div>${tabbar("home","seeker")}`, "Khách / người tìm việc", "Khách thấy nút Đăng nhập; thanh tab không có Đăng tin."),
+  phone(`${sb()}${homeTop({ loggedIn: true })}${chipsRow()}<div class="scroll"><div class="label">28 việc đang tuyển</div><div class="list">${card(J.tom)}${card(J.cafe, { saved: true })}${card(J.bep)}</div></div>${tabbar("home")}`, "Người tuyển đã đăng nhập", "Có nút Đăng tin giữa thanh tab."),
+  phone(`${sb()}${homeTop({ loggedIn: true })}${chipsRow()}<div class="center"><div class="bigicon gray">${I.inbox}</div><h2>Chưa có tin tuyển nào</h2><p>Quay lại sau nhé! Bạn có thể là người đăng tin đầu tiên.</p><div class="btn primary sm" style="margin-top:16px">${I.plus}Đăng tin đầu tiên</div></div>${tabbar("home")}`, "Rỗng", "FN-08 A1"),
+  phone(`${sb()}<div class="banner gray" style="margin:0 16px 6px;border-radius:8px">${I.wifi}<span>Bạn đang ngoại tuyến. Đang hiện tin đã tải lúc 9:12.</span></div>${homeTop()}<div class="scroll"><div class="list">${card(J.tom)}${card(J.cafe)}</div></div>${tabbar("home","seeker")}`, "Mất mạng", "FN-08 A2"),
+]);
+
+/* ---------- FN-09 ---------- */
+const filterSheet = `<div class="sheet" style="max-height:90%"><div class="grab"></div><div style="display:flex;justify-content:space-between;align-items:center"><h3>Bộ lọc</h3><span class="link">Xóa lọc</span></div><div class="body">
+  <div class="fsec"><h6>Ngành nghề</h6><div class="wrapchips"><span class="chip active">${I.check}Phụ quán</span><span class="chip active">${I.check}Rửa chén, phụ bếp</span><span class="chip">Thủy sản</span><span class="chip">Đám tiệc</span><span class="chip">Bán hàng</span><span class="chip">Lột dừa</span><span class="chip">Phụ hồ</span><span class="chip">Giúp việc</span></div></div>
+  <div class="fsec"><h6>Ca làm</h6><div class="wrapchips"><span class="chip">Sáng</span><span class="chip">Chiều</span><span class="chip active">${I.check}Tối</span><span class="chip">Cả ngày</span><span class="chip">Cuối tuần</span><span class="chip">Linh hoạt</span></div></div>
+  <div class="fsec"><h6>Lương tối thiểu</h6><div class="seg"><span>Giờ</span><span class="on">Ngày</span><span>Tháng</span><span>Khoán</span></div><div class="wrapchips" style="margin-top:8px"><span class="chip">150.000</span><span class="chip active">${I.check}200.000</span><span class="chip">300.000</span></div></div>
+  <div class="fsec"><h6>Khu vực</h6><div class="wrapchips"><span class="chip">Bình Đại</span><span class="chip">Thừa Đức</span><span class="chip">Thới Thuận</span><span class="chip">Châu Hưng</span></div></div>
+  <div class="rowi" style="padding:4px 0 8px;border:0"><div class="grow"><b>Chỉ tin Cần gấp</b></div><span class="switch"></span></div>
+  </div><div class="btn primary" style="margin-top:8px">Xem 12 tin</div></div>`;
+add("Tìm việc", "FN-09", "Tìm kiếm và lọc", "VÀ giữa các nhóm, HOẶC trong cùng nhóm. Gõ không dấu vẫn tìm được.", [
+  phone(`${sb()}${homeTop()}${chipsRow()}<div class="scroll"><div class="list">${card(J.tom)}</div></div>${tabbar("home","seeker")}${scrim}${filterSheet}`, "Bảng bộ lọc", "Nút dưới cùng hiện trước số kết quả."),
+  phone(`${sb()}${homeTop({ q: "phu quan", fcount: 3 })}${chipsRow('<span class="chip active">Phụ quán ✕</span><span class="chip active">Rửa chén ✕</span><span class="chip active">Tối ✕</span><span class="chip active">≥ 200.000 đ/ngày ✕</span>')}
+    <div class="scroll"><div class="label">12 kết quả cho “phu quan”</div><div class="list">${card(J.cafe)}${card(J.bep)}</div></div>${tabbar("home","seeker")}`, "Kết quả có điều kiện lọc", "Bấm ✕ trên chip để bỏ từng điều kiện."),
+  phone(`${sb()}${homeTop({ q: "thợ hàn", fcount: 2 })}${chipsRow('<span class="chip active">Châu Hưng ✕</span><span class="chip active">🔥 Cần gấp ✕</span>')}
+    <div class="center"><div class="bigicon gray">${I.search}</div><h2>Không có tin phù hợp</h2><p>Thử bỏ bớt điều kiện, hoặc bật thông báo để được báo khi có việc mới.</p><div class="btn ghost sm" style="margin-top:16px">Bỏ “Cần gấp”</div></div>${tabbar("home","seeker")}`, "Không có kết quả", "FN-09 A1"),
+]);
+
+/* ---------- FN-10 ---------- */
+const guestContact = `<div class="bottom"><div class="masked"><span>${I.lock}Liên hệ người tuyển</span><b>09xx xxx xxx</b></div><div class="btn primary">Đăng nhập để xem liên hệ</div></div>`;
+add("Tìm việc", "FN-10", "Xem chi tiết tin", "Đủ thông tin để quyết định; luôn có khung nhắc an toàn.", [
+  phone(`${sb()}${detailNav()}<div class="scroll">${detailBody(J.tom)}<div class="pad"><div class="label" style="padding:8px 0">Việc tương tự</div>${card(J.tiec)}</div></div>${guestContact}`, "Tin Đang tuyển (khách)"),
+  phone(`${sb()}${detailNav()}<div class="scroll">${detailBody(J.cafe, '<div class="banner gray" style="margin-bottom:10px">' + I.info + '<span><b>Tin này đã ngừng tuyển</b> (đã tuyển đủ ngày 06/12).</span></div>')}</div>
+    <div class="bottom"><div class="btn ghost">Xem 5 việc tương tự</div></div>`, "Tin đã ngừng tuyển", "Không hiện liên hệ với bất kỳ ai, trừ người đăng."),
+  phone(`${sb()}${nav("")}<div class="center"><div class="bigicon gray">${I.ban}</div><h2>Tin không tồn tại hoặc đã bị gỡ</h2><p>Tin có thể đã bị người đăng xóa hoặc vi phạm quy định.</p><div class="btn primary sm" style="margin-top:16px">Về Trang chủ</div></div>`, "Tin bị gỡ / không tồn tại", "FN-10 A2", "white"),
+  phone(`${sb()}${nav("", `<span class="iconbtn">${I.share}</span>`)}<div class="scroll">${detailBody(J.tom, '<div class="banner info" style="margin-bottom:10px">' + I.eye + '<span>Tin của bạn · 128 lượt xem · 22 lượt xem liên hệ</span></div>')}</div>
+    <div class="bottom"><div class="btn primary">Quản lý tin</div></div>`, "Người đăng xem tin của mình", "Ẩn nút Báo cáo (FN-10 A3)."),
+]);
+
+/* ---------- FN-11 ---------- */
+const realContact = `<div class="bottom"><div class="phone-line"><div><div class="who">Út Hiền · Đầm tôm Út Hiền</div><div class="num">0912 345 678</div></div><span class="iconbtn">${I.copy}</span></div>
+  <div class="btn primary">${I.phone}Gọi ngay</div><div class="contact-grid"><div class="btn zalo" style="height:42px">${I.chat}Nhắn Zalo</div><div class="btn fb" style="height:42px">${I.chat}Facebook</div></div></div>`;
+add("Tìm việc", "FN-11", "Xem liên hệ và Gọi / Zalo / Facebook", "Khách chỉ thấy số bị che. Đã đăng nhập thì thấy số và các nút mở app tương ứng.", [
+  phone(`${sb()}${detailNav()}<div class="scroll">${detailBody(J.tom)}</div>${guestContact}`, "Chưa đăng nhập", "Bấm nút → FN-01, xong quay lại đúng tin này."),
+  phone(`${sb()}${detailNav()}<div class="scroll">${detailBody(J.tom)}</div>${realContact}`, "Đã đăng nhập", "Chỉ hiện nút của kênh người tuyển có cung cấp."),
+  phone(`${sb()}${detailNav()}<div class="scroll">${detailBody(J.tom)}</div>
+    <div class="bottom"><div class="banner warn">${I.info}<span>Bạn đã xem liên hệ của nhiều tin hôm nay. Vui lòng thử lại vào ngày mai.</span></div></div>`, "Vượt giới hạn 30 tin/ngày", "FN-11 A1"),
+]);
+
+/* ---------- FN-12 ---------- */
+add("Tìm việc", "FN-12", "Chia sẻ tin", "Mở bảng chia sẻ của máy; bản xem trước khi dán link không chứa liên hệ.", [
+  phone(`${sb()}${detailNav()}<div class="scroll">${detailBody(J.tom)}</div>${scrim}${sheet(`<h3>Chia sẻ tin</h3><div class="body">
+    <div class="card" style="display:flex;gap:10px;padding:10px"><span style="width:56px;height:56px;border-radius:8px;background:#CFE8F0;display:grid;place-items:center;font-size:26px;flex:0 0 auto">🦐</span><div style="min-width:0"><b style="font-size:13px">Cần 3 người thu hoạch tôm sáng mai</b><div class="help" style="margin-top:2px">300.000 đ/ngày · Sáng · Thừa Đức</div><div class="help">cannguoi.vn/viec/1284-thu-hoach-tom</div></div></div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px;text-align:center;font-size:11px">
+      <div><div class="bigicon" style="width:48px;height:48px;margin:0 auto 6px;background:#0068FF;color:#fff;font-weight:800;font-size:14px">Zalo</div>Zalo</div>
+      <div><div class="bigicon" style="width:48px;height:48px;margin:0 auto 6px;background:#0866FF;color:#fff">${I.chat}</div>Messenger</div>
+      <div><div class="bigicon" style="width:48px;height:48px;margin:0 auto 6px;background:#16A34A;color:#fff">${I.chat}</div>Tin nhắn</div>
+      <div><div class="bigicon gray" style="width:48px;height:48px;margin:0 auto 6px">${I.copy}</div>Sao chép</div></div></div>`)}`, "Bảng chia sẻ"),
+  phone(`${sb()}${detailNav()}<div class="scroll">${detailBody(J.tom)}</div>${toast("Đã sao chép liên kết").replace('class="toast"', 'class="toast" style="bottom:24px"')}`, "Đã sao chép (máy không có bảng chia sẻ)"),
+]);
+
+/* ---------- FN-13 ---------- */
+add("Tìm việc", "FN-13", "Lưu tin", "Danh sách Đã lưu; tin ngừng tuyển hiện mờ kèm nhãn.", [
+  phone(`${sb()}<div class="page-title" style="padding-top:8px"><h1>Đã lưu</h1><p>12 tin</p></div><div class="scroll"><div class="list">
+      ${card(J.tom, { saved: true })}${card(J.cafe, { saved: true, dim: true, status: '<span class="badge gray">Đã ngừng tuyển</span>' })}${card(J.bep, { saved: true })}</div>
+      <div style="text-align:center;padding-bottom:16px"><span class="link">Xóa các tin đã ngừng tuyển</span></div></div>${tabbar("saved","seeker")}`, "Danh sách Đã lưu"),
+  phone(`${sb()}<div class="page-title" style="padding-top:8px"><h1>Đã lưu</h1></div><div class="center"><div class="bigicon gray">${I.bm}</div><h2>Chưa lưu tin nào</h2><p>Bấm biểu tượng lưu trên tin để xem lại sau.</p></div>${tabbar("saved","seeker")}`, "Rỗng"),
+  phone(`${sb()}${homeTop({ loggedIn: true })}${chipsRow()}<div class="scroll"><div class="list">${card(J.tom, { saved: true })}${card(J.cafe)}</div></div>${tabbar("home","seeker")}${toast("Đã lưu tin", "Xem")}`, "Vừa bấm Lưu"),
+]);
+
+/* ---------- FN-14 ---------- */
+add("Tìm việc", "FN-14", "Thông báo việc mới phù hợp", "Theo ngành và khu vực quan tâm; không gửi từ 21:00 đến 06:00.", [
+  phone(`${sb(true)}<div class="lock" style="flex:1"><div class="time"><b>6:00</b><span>Thứ Hai, 8 tháng 12</span></div>
+      <div class="notif" style="margin-top:28px"><span class="app">CN</span><div style="flex:1;min-width:0"><div class="h">Cần Người<span>bây giờ</span></div><p><b>🔥 Cần gấp:</b> Cần 3 người thu hoạch tôm sáng mai · 300.000 đ/ngày · Thừa Đức</p></div></div>
+      <div class="notif"><span class="app">CN</span><div style="flex:1;min-width:0"><div class="h">Cần Người<span>bây giờ</span></div><p>Có 3 việc mới phù hợp với bạn: Phụ quán, Thủy sản</p></div></div></div>`, "Thông báo trên màn khóa", "Tin gửi đêm qua được gom và gửi lúc 6:00.", "lock"),
+  phone(`${sb()}${nav("Thông báo")}<div class="scroll">
+    <div class="group"><div class="rowi"><div class="grow"><b>Báo việc mới phù hợp</b><div class="sub">Theo ngành và khu vực bạn quan tâm</div></div><span class="switch on"></span></div>
+      <div class="rowi"><div class="grow">Số thông báo tối đa mỗi ngày</div><div class="seg" style="width:120px"><span>3</span><span class="on">5</span><span>10</span></div></div></div>
+    <div class="label">Ngành quan tâm</div><div class="pad"><div class="wrapchips"><span class="chip active">${I.check}Phụ quán</span><span class="chip active">${I.check}Thủy sản</span><span class="chip">Đám tiệc</span><span class="chip">Bán hàng</span><span class="chip">Lột dừa</span></div></div>
+    <div class="label">Khu vực quan tâm</div><div class="pad"><div class="wrapchips"><span class="chip active">${I.check}Tất cả</span><span class="chip">Bình Đại</span><span class="chip">Thừa Đức</span><span class="chip">Thới Thuận</span></div></div>
+    <div class="pad"><div class="banner gray">${I.clock}<span>Không gửi thông báo từ 21:00 đến 06:00.</span></div></div></div>`, "Cài đặt thông báo"),
+]);
+
+/* ---------- FN-15 ---------- */
+add("An toàn", "FN-15", "Báo cáo tin vi phạm", "Mỗi người báo cáo một tin một lần; đủ 3 người báo cáo thì tin tự ẩn.", [
+  phone(`${sb()}${detailNav()}<div class="scroll">${detailBody(J.cafe)}</div>${scrim}${sheet(`<h3>Báo cáo tin</h3><p class="sub">Người đăng không biết ai đã báo cáo.</p><div class="body">
+    <div class="radio"><i class="on"></i>Lừa đảo, đòi đặt cọc hoặc thu phí</div><div class="radio"><i></i>Thông tin sai (lương, địa điểm…)</div><div class="radio"><i></i>Đã tuyển xong nhưng chưa đóng tin</div><div class="radio"><i></i>Nội dung không phù hợp</div><div class="radio"><i></i>Khác</div>
+    <div class="field" style="margin-top:8px"><label>Ghi chú</label><div class="input area ph">Mô tả thêm (không bắt buộc)…</div></div></div>
+    <div class="btn danger" style="margin-top:8px">Gửi báo cáo</div>`)}`, "Chọn lý do"),
+  phone(`${sb()}${detailNav()}<div class="scroll">${detailBody(J.cafe)}</div>${toast("Cảm ơn bạn, quản trị viên sẽ xem xét trong 24 giờ")}`, "Đã gửi báo cáo"),
+]);
+
+/* ---------- FN-16 ---------- */
+const qItem = (tag, title, sub, wait, late) => `<div class="q ${late ? "late" : ""}"><div class="h">${tag}<span class="help" style="margin:0;${late ? "color:var(--urgent);font-weight:600" : ""}">${wait}</span></div><h4>${title}</h4><div class="s">${sub}</div></div>`;
+add("Quản trị", "FN-16", "Kiểm duyệt tin và xử lý báo cáo", "Hàng chờ xếp theo mức nghiêm trọng; mục quá 24 giờ có viền đỏ.", [
+  phone(`${sb()}<div class="page-title" style="padding-top:8px"><h1>Hàng chờ kiểm duyệt</h1><p>7 mục · thời gian xử lý trung bình 5 giờ</p></div>
+    <div class="chips"><span class="chip on">Tất cả · 7</span><span class="chip">Lừa đảo · 2</span><span class="chip">Tự ẩn · 1</span><span class="chip">Từ khóa · 3</span><span class="chip">Khác · 1</span></div>
+    <div class="scroll"><div class="list">
+      ${qItem('<span class="badge urgent">Báo cáo lừa đảo · 2</span>', "Tuyển nhân viên bán hàng online, thu nhập 15 triệu", "Shop Thời Trang Ánh Dương · 2 vi phạm trước", "26 giờ", true)}
+      ${qItem('<span class="badge gray">Tự động ẩn · 3 báo cáo</span>', "Phụ quán nhậu ca tối", "Quán Nhậu Ba Khía", "4 giờ")}
+      ${qItem('<span class="badge warn">Từ khóa: “đặt cọc”</span>', "Cần người giữ trẻ, ở lại nhà chủ", "Nguyễn Thị Phương Thảo", "1 giờ")}
+    </div></div>${tabbar("queue","admin")}`, "Hàng chờ"),
+  phone(`${sb()}${nav("Xem xét tin")}<div class="scroll pad">
+      <span class="badge warn">Từ khóa đáng ngờ</span><h3 style="font-size:16px;margin-top:8px">Cần người giữ trẻ, ở lại nhà chủ</h3><p class="help">Nguyễn Thị Phương Thảo · 0938 222 111 · 0 vi phạm</p>
+      <div class="card" style="margin-top:10px;font-size:13px">Cần chị giữ bé 2 tuổi, bao ăn ở. Lương 5.000.000 đ/tháng. <mark>Đặt cọc</mark> 500k để giữ chỗ, đi làm trả lại.</div>
+      <div class="field" style="margin-top:14px"><label>Lý do (bắt buộc khi ẩn/xóa)</label>${inp("Yêu cầu đặt cọc", "", "", "▾")}</div>
+      <div class="check"><i></i><span>Khóa tài khoản người đăng</span></div>
+    </div>
+    <div class="bottom"><div class="btns"><div class="btn ghost">Duyệt</div><div class="btn ghost">Ẩn</div><div class="btn danger">Xóa</div></div></div>`, "Chi tiết một mục", "Từ khóa bị bắt được tô vàng.", "white"),
+]);
+
+/* ---------- FN-17 ---------- */
+add("Quản trị", "FN-17", "Khóa / mở khóa tài khoản", "Khóa thì hủy phiên và ẩn mọi tin của tài khoản.", [
+  phone(`${sb()}<div class="page-title" style="padding-top:8px"><h1>Người dùng</h1></div><div style="padding:0 16px 12px"><div class="search" style="margin:0"><div class="box">${I.search}<span>Tìm theo số điện thoại hoặc tên</span></div></div></div>
+    <div class="scroll"><div class="group">
+      <div class="rowi"><span class="avatar">AD</span><div class="grow">Shop Thời Trang Ánh Dương<div class="sub">0977 888 999 · Người tuyển · 2 vi phạm</div></div><span class="badge urgent">Bị khóa</span></div>
+      <div class="rowi"><span class="avatar">UH</span><div class="grow">Đầm tôm Út Hiền<div class="sub">0912 345 678 · Người tuyển</div></div><span class="badge ok">✓ Xác minh</span></div>
+      <div class="rowi"><span class="avatar">TT</span><div class="grow">Trần Văn Tèo<div class="sub">0905 123 456 · Người tìm việc</div></div><span class="chev">${I.chev}</span></div>
+    </div></div>${tabbar("users","admin")}`, "Danh sách người dùng"),
+  phone(`${sb()}<div class="page-title" style="padding-top:8px"><h1>Người dùng</h1></div><div class="scroll"></div>${tabbar("users","admin")}${scrim}${sheet(`<h3>Khóa tài khoản</h3><p class="sub">Shop Thời Trang Ánh Dương · 4 tin đang tuyển sẽ bị ẩn.</p><div class="body">
+    <div class="fsec"><h6>Thời hạn</h6><div class="seg"><span>7 ngày</span><span class="on">30 ngày</span><span>Vĩnh viễn</span></div></div>
+    <div class="field"><label>Lý do <em>*</em></label>${inp("Nhiều lần đăng tin thu phí", "", "", "▾")}</div></div>
+    <div class="btn danger">Khóa tài khoản</div>`)}`, "Khóa tài khoản"),
+]);
+
+/* ---------- FN-18 ---------- */
+add("Quản trị", "FN-18", "Quản lý danh mục", "Ngành nghề, ca làm, khu vực, mẫu tin, lý do. Mục đang dùng thì chỉ ẩn, không xóa.", [
+  phone(`${sb()}<div class="page-title" style="padding-top:8px"><h1>Danh mục</h1></div><div style="padding:0 16px 12px"><div class="seg"><span class="on">Ngành nghề</span><span>Ca làm</span><span>Khu vực</span><span>Mẫu tin</span></div></div>
+    <div class="scroll"><div class="group">
+      ${[["☕","Phụ quán ăn / cà phê",42],["🦐","Thu hoạch tôm, cho tôm ăn",31],["🍽️","Rửa chén, phụ bếp",18],["🎉","Phục vụ đám tiệc",12],["🥥","Lột dừa, nông nghiệp",0,1]].map(([e,n,c,h])=>`<div class="rowi" style="${h?"opacity:.55":""}"><span class="drag">⋮⋮</span><span style="font-size:20px">${e}</span><div class="grow">${n}<div class="sub">${h?"Đang ẩn · ":""}${c} tin đang dùng</div></div><span class="switch ${h?"":"on"}"></span></div>`).join("")}
+    </div><div class="pad"><div class="btn ghost">${I.plus}Thêm ngành nghề</div></div></div>${tabbar("cat","admin")}`, "Danh mục ngành nghề", "Kéo ⋮⋮ để đổi thứ tự; công tắc để ẩn/hiện."),
+]);
+
+/* ---------- FN-19 ---------- */
+add("Quản trị", "FN-19", "Bảng thống kê quản trị", "Đo các mục tiêu MT-01 → MT-05 trong BRS.", [
+  phone(`${sb()}<div class="page-title" style="padding-top:8px"><h1>Thống kê</h1></div><div style="padding:0 16px 12px"><div class="seg"><span>Hôm nay</span><span class="on">7 ngày</span><span>30 ngày</span></div></div>
+    <div class="scroll pad"><div class="tiles">
+      <div class="tile"><div class="k">Tin đang tuyển</div><div class="v">58</div><div class="d">+12</div></div><div class="tile"><div class="k">Người dùng mới</div><div class="v">214</div><div class="d">162 tìm việc · 52 tuyển</div></div>
+      <div class="tile"><div class="k">Tỷ lệ tuyển đủ</div><div class="v">64%</div></div><div class="tile"><div class="k">Xem liên hệ / lượt xem</div><div class="v">13%</div></div>
+      <div class="tile"><div class="k">Báo cáo</div><div class="v">9</div><div class="d" style="color:var(--muted)">xử lý TB 5 giờ</div></div><div class="tile"><div class="k">Thời gian đăng tin</div><div class="v">48s</div></div></div>
+      <div class="chart"><h6>Tin mới theo ngày</h6><div class="bars">${[40,55,35,70,90,60,100].map(h=>`<div style="height:${h}%"></div>`).join("")}</div><div class="xlab">${["T3","T4","T5","T6","T7","CN","T2"].map(d=>`<span>${d}</span>`).join("")}</div></div>
+      <div class="chart"><h6>Ngành nhiều tin nhất</h6>${[["Phụ quán",42,100],["Thủy sản",31,74],["Rửa chén",18,43],["Đám tiệc",12,29]].map(([n,c,w])=>`<div class="hbar"><span class="n">${n}</span><span class="t"><i style="width:${w}%"></i></span><span class="c">${c}</span></div>`).join("")}</div>
+    </div>${tabbar("stats","admin")}`, "Tổng quan"),
+]);
+
+/* ---------- FN-20 ---------- */
+add("Quản trị", "FN-20", "Xác minh người tuyển", "Nhãn ✓ Đã xác minh hiện trên mọi tin của người đó.", [
+  phone(`${sb()}${nav("Người dùng")}<div class="scroll">
+    <div class="center" style="flex:0;padding:8px 16px 16px"><span class="avatar" style="width:64px;height:64px;font-size:22px">UH</span><h2 style="margin-top:10px">Đầm tôm Út Hiền</h2><p>0912 345 678 · Người tuyển · tham gia 02/11/2026</p></div>
+    <div class="group"><div class="rowi"><div class="grow">Tin đã đăng<div class="sub">14 tin · 0 vi phạm</div></div></div><div class="rowi"><div class="grow">Báo cáo nhận được<div class="sub">0</div></div></div></div>
+    <div class="pad"><div class="field"><label>Cách xác minh <em>*</em></label><div class="input area">Đã gọi điện và đến tận đầm tôm ở ấp Thừa Long ngày 06/12.</div></div></div>
+  </div><div class="bottom"><div class="btns"><div class="btn ghost">Khóa</div><div class="btn primary">${I.check}Xác minh</div></div></div>`, "Xác minh một người tuyển", "", "white"),
+]);
+
+/* ---------- FN-21 ---------- */
+add("Hệ thống", "FN-21", "Tự động hết hạn tin và nhắc người tuyển", "Nhắc 24 giờ trước khi hết hạn, và hỏi “đã tuyển được chưa” sau 3 ngày.", [
+  phone(`${sb(true)}<div class="lock" style="flex:1"><div class="time"><b>8:30</b><span>Chủ Nhật, 7 tháng 12</span></div>
+      <div class="notif" style="margin-top:28px"><span class="app">CN</span><div style="flex:1;min-width:0"><div class="h">Cần Người<span>bây giờ</span></div><p>Tin “Phụ bếp, rửa chén nhà hàng hải sản cuối tuần” sẽ hết hạn ngày mai. Bạn còn cần người không?</p><div class="acts"><span>Gia hạn</span><span>Đã tuyển đủ</span></div></div></div></div>`, "Nhắc sắp hết hạn", "", "lock"),
+  phone(`${myTop("Đang tuyển")}<div class="scroll"><div class="list">${myCard(J.bep, '<span class="badge info">Đang tuyển</span>', "Hết hạn sau 4 ngày")}</div></div>${tabbar("me")}
+    ${scrim}${dialog("Bạn đã tuyển được người chưa?", "Tin “Phụ bếp, rửa chén nhà hàng hải sản cuối tuần” đã đăng 3 ngày. Đóng tin giúp người tìm việc không gọi nhầm.", '<div class="btn ghost">Vẫn đang tìm</div><div class="btn primary">Đã tuyển đủ</div>')}`, "Hỏi sau 3 ngày (trong app)"),
+]);
+
+/* ================= Render ================= */
+const groups = [...new Set(F.map((f) => f.group))];
+document.getElementById("side").innerHTML = `<h1>Cần Người Bình Đại</h1><p>Phong cách A · ${F.reduce((n, f) => n + f.screens.length, 0)} màn hình</p>` +
+  groups.map((g) => `<h5>${g}</h5>` + F.filter((f) => f.group === g).map((f) => `<a href="#${f.id}"><b>${f.id.slice(3)}</b>${f.name}</a>`).join("")).join("");
+document.getElementById("fns").innerHTML = groups.map((g) => `<div class="group-title">${g}</div>` +
+  F.filter((f) => f.group === g).map((f) => `<section class="fn" id="${f.id}"><h3><span>${f.id}</span>${f.name}</h3><p class="note">${f.note}</p><div class="phones">${f.screens.join("")}</div></section>`).join("")).join("");
+</script>
+</body>
+</html>

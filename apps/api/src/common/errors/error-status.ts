@@ -1,0 +1,31 @@
+import { HttpStatus } from '@nestjs/common';
+import { ErrorCode } from '@can-nguoi/shared';
+
+export const ERROR_HTTP_STATUS: Record<ErrorCode, HttpStatus> = {
+  [ErrorCode.Unauthorized]: HttpStatus.UNAUTHORIZED,
+  [ErrorCode.Forbidden]: HttpStatus.FORBIDDEN,
+  [ErrorCode.NotFound]: HttpStatus.NOT_FOUND,
+  [ErrorCode.ValidationFailed]: HttpStatus.BAD_REQUEST,
+  [ErrorCode.Internal]: HttpStatus.INTERNAL_SERVER_ERROR,
+  [ErrorCode.PhoneInvalid]: HttpStatus.BAD_REQUEST,
+  [ErrorCode.OtpWrong]: HttpStatus.BAD_REQUEST,
+  [ErrorCode.OtpExpired]: HttpStatus.BAD_REQUEST,
+  [ErrorCode.OtpLocked]: HttpStatus.TOO_MANY_REQUESTS,
+  [ErrorCode.OtpDailyLimitReached]: HttpStatus.TOO_MANY_REQUESTS,
+  [ErrorCode.OtpSendFailed]: HttpStatus.BAD_GATEWAY,
+  [ErrorCode.AccountLocked]: HttpStatus.FORBIDDEN,
+  [ErrorCode.RoleChangeLimitReached]: HttpStatus.TOO_MANY_REQUESTS,
+  [ErrorCode.JobNotFound]: HttpStatus.NOT_FOUND,
+  [ErrorCode.JobActiveLimitReached]: HttpStatus.CONFLICT,
+  [ErrorCode.JobCreateDailyLimitReached]: HttpStatus.TOO_MANY_REQUESTS,
+  [ErrorCode.JobInvalidTransition]: HttpStatus.CONFLICT,
+  [ErrorCode.JobContactMissing]: HttpStatus.BAD_REQUEST,
+  [ErrorCode.JobContainsContactInText]: HttpStatus.BAD_REQUEST,
+  [ErrorCode.JobUnderageTarget]: HttpStatus.BAD_REQUEST,
+  [ErrorCode.ContactDailyLimitReached]: HttpStatus.TOO_MANY_REQUESTS,
+  [ErrorCode.ContactRateLimited]: HttpStatus.TOO_MANY_REQUESTS,
+  [ErrorCode.SavedJobsFull]: HttpStatus.CONFLICT,
+  [ErrorCode.ReportAlreadySent]: HttpStatus.CONFLICT,
+  [ErrorCode.ReportDailyLimitReached]: HttpStatus.TOO_MANY_REQUESTS,
+  [ErrorCode.CatalogItemInUse]: HttpStatus.CONFLICT,
+};

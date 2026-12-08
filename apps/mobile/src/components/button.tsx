@@ -1,0 +1,66 @@
+import { Pressable, StyleSheet, type PressableProps } from 'react-native';
+import {
+  BORDER_WIDTH,
+  BUTTON_HEIGHT,
+  COLORS,
+  DISABLED_OPACITY,
+  FONT_FAMILY,
+  FONT_SIZE,
+  RADIUS,
+  SPACING,
+} from '@/theme/tokens';
+import { AppText } from './app-text';
+
+export type ButtonVariant = 'primary' | 'secondary' | 'danger';
+
+interface ButtonProps extends Omit<PressableProps, 'children'> {
+  label: string;
+  variant?: ButtonVariant;
+}
+
+const VARIANT_STYLES = {
+  primary: {
+    box: { backgroundColor: COLORS.accent, borderColor: COLORS.accent },
+    text: COLORS.onAccent,
+  },
+  secondary: {
+    box: { backgroundColor: COLORS.surface, borderColor: COLORS.border },
+    text: COLORS.text,
+  },
+  danger: {
+    box: { backgroundColor: COLORS.surface, borderColor: COLORS.urgent },
+    text: COLORS.urgent,
+  },
+} as const;
+
+const styles = StyleSheet.create({
+  base: {
+    height: BUTTON_HEIGHT,
+    borderRadius: RADIUS.control,
+    borderWidth: BORDER_WIDTH,
+    paddingHorizontal: SPACING.xl,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  disabled: { opacity: DISABLED_OPACITY },
+  label: { fontFamily: FONT_FAMILY.semibold, fontSize: FONT_SIZE.button },
+});
+
+export function Button({ label, variant = 'primary', disabled, style, ...rest }: ButtonProps) {
+  const palette = VARIANT_STYLES[variant];
+  return (
+    <Pressable
+      accessibilityRole="button"
+      disabled={disabled}
+      style={(state) => [
+        styles.base,
+        palette.box,
+        disabled && styles.disabled,
+        typeof style === 'function' ? style(state) : style,
+      ]}
+      {...rest}
+    >
+      <AppText style={[styles.label, { color: palette.text }]}>{label}</AppText>
+    </Pressable>
+  );
+}
