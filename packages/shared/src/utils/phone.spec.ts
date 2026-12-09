@@ -1,4 +1,4 @@
-import { isValidPhone, maskPhone, normalizePhone } from './phone';
+import { formatPhoneDisplay, isValidPhone, maskPhone, normalizePhone } from './phone';
 
 describe('normalizePhone', () => {
   it.each([
@@ -25,5 +25,14 @@ describe('isValidPhone', () => {
 describe('maskPhone', () => {
   it('che số điện thoại', () => {
     expect(maskPhone('0912345678')).toBe('09xx xxx xxx');
+  });
+});
+
+describe('formatPhoneDisplay', () => {
+  it('groups a 10-digit number as 4-3-3', () => {
+    expect(formatPhoneDisplay('0912345678')).toBe('0912 345 678');
+  });
+  it('keeps an unexpected number as is', () => {
+    expect(formatPhoneDisplay('123')).toBe('123');
   });
 });

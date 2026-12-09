@@ -9,6 +9,7 @@ import { createOtpCodeGenerator, createOtpSender } from './adapters/otp-provider
 import { RedisOtpCodeStore } from './adapters/redis-otp-code-store';
 import { RedisOtpThrottleStore } from './adapters/redis-otp-throttle-store';
 import { AuthController } from './auth.controller';
+import { AccessTokenGuard } from './guards/access-token.guard';
 import { AuthService } from './auth.service';
 import { OtpCodeVault } from './otp-code-vault';
 import { OtpDelivery } from './otp-delivery';
@@ -29,7 +30,9 @@ import { UserRepository } from './user.repository';
 @Module({
   imports: [JwtModule.register({}), CatalogModule],
   controllers: [AuthController],
+  exports: [AccessTokenGuard, TokenSigner, UserRepository],
   providers: [
+    AccessTokenGuard,
     AuthService,
     AccountService,
     RegistrationService,

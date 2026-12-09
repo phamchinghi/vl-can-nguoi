@@ -7,6 +7,8 @@ export interface AccessClaims {
 
 export abstract class TokenSigner {
   abstract signAccess(claims: AccessClaims): string;
+  // Ném AppError(Unauthorized) nếu token sai, hết hạn hoặc không phải token truy cập.
+  abstract readAccess(token: string): AccessClaims;
   abstract signRegistration(phone: string): string;
   // Ném AppError(Unauthorized) nếu token sai, hết hạn hoặc không phải token đăng ký.
   abstract readRegistration(token: string): string;

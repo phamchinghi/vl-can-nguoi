@@ -28,6 +28,18 @@ export class InMemoryUserRepository {
     return record;
   }
 
+  // Tài khoản người đăng tin có sẵn mã, để so khớp với chủ tin trong test.
+  seedOwner(id: string): void {
+    const record = { ...this.createdShape(), id, role: 'employer' as const };
+    this.byPhone.set(`owner-${id}`, record);
+  }
+
+  lock(phone: string, reason: string): void {
+    const account = this.byPhone.get(phone);
+    if (account)
+      this.byPhone.set(phone, { ...account, status: AccountStatus.Locked, lockReason: reason });
+  }
+
   seedLocked(phone: string, reason: string): void {
     const record = { ...this.createdShape(), status: AccountStatus.Locked, lockReason: reason };
     this.byPhone.set(phone, record);

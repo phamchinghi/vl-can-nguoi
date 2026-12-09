@@ -30,3 +30,49 @@ describe('HttpApiClient', () => {
     expect((error as ApiError).message).toBe(MESSAGES.common.offline);
   });
 });
+
+describe('HttpApiClient authenticated requests', () => {
+  const OK = { status: 200, json: async () => ({ ok: true }) };
+  const UNAUTHORIZED = { status: 401, json: async () => ({ code: ErrorCode.Unauthorized }) };
+
+  function authWith(access: string | null, renewed: string | null) {
+    return {
+      getAccessToken: jest.fn().mockResolvedValue(access),
+      refreshAccessToken: jest.fn().mockResolvedValue(renewed),
+    };
+  }
+
+  function sentToken(fetchFn: jest.Mock, call: number): string | undefined {
+    const init = fetchFn.mock.calls[call][1] as RequestInit;
+    return (init.headers as Record<string, string>).Authorization;
+  }
+
+  it('gắn access token vào yêu cầu cần đăng nhập', async () => {
+    const fetchFn = jest.fn().mockResolvedValue(OK);
+    const client = new HttpApiClient(BASE_URL, fetchFn, authWith('tok', null));
+    await client.get(PATH, { authenticated: true });
+    expect(sentToken(fetchFn, 0)).toBe('Bearer tok');
+  });
+
+  it('không gắn token vào yêu cầu công khai', async () => {
+    const fetchFn = jest.fn().mockResolvedValue(OK);
+    const auth = authWith('tok', null);
+    await new HttpApiClient(BASE_URL, fetchFn, auth).get(PATH);
+    expect(auth.getAccessToken).not.toHaveBeenCalled();
+  });
+
+  it('gặp 401 thì đổi token một lần rồi gửi lại', async () => {
+    const fetchFn = jest.fn().mockResolvedValueOnce(UNAUTHORIZED).mockResolvedValueOnce(OK);
+    const client = new HttpApiClient(BASE_URL, fetchFn, authWith('old', 'new'));
+    await expect(client.get(PATH, { authenticated: true })).resolves.toEqual({ ok: true });
+    expect(sentToken(fetchFn, 1)).toBe('Bearer new');
+  });
+
+  it('đổi token thất bại thì báo lỗi 401 gốc', async () => {
+    const fetchFn = jest.fn().mockResolvedValue(UNAUTHORIZED);
+    const client = new HttpApiClient(BASE_URL, fetchFn, authWith('old', null));
+    const error = await client.get(PATH, { authenticated: true }).catch((e: unknown) => e);
+    expect((error as ApiError).code).toBe(ErrorCode.Unauthorized);
+    expect(fetchFn).toHaveBeenCalledTimes(1);
+  });
+});

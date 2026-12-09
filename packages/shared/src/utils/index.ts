@@ -6,3 +6,4 @@ export * from './format-time-ago';
 export * from './format-shifts';
 export * from './format-expiry';
 export * from './format-date';
+export * from './vietnam-day';

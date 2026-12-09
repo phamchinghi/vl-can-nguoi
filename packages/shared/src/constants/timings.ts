@@ -6,4 +6,7 @@ export const TIME = {
   hoursPerDay: 24,
 } as const;
 
+// Ngày làm việc tính theo giờ Việt Nam (UTC+7) cho các giới hạn "trong ngày".
+export const VIETNAM_UTC_OFFSET_HOURS = 7;
+
 export const RELATIVE_TIME = { justNowMinutes: 1, yesterdayDays: 1 } as const;
