@@ -1,0 +1,7 @@
+# FN-10 AC-01 + FN-11: tin Đã tuyển đủ không trả liên hệ, kể cả khi đã đăng nhập
+CSDL có số liên hệ:
+0900000003
+GET /api/jobs/54ad14e7-0844-4ca5-8f69-da8cec9dd532/contact (đã đăng nhập):
+{"statusCode":404,"code":"JOB_NOT_FOUND","message":"Tin không tồn tại hoặc đã bị gỡ"} HTTP 404
+GET /api/jobs/54ad14e7-0844-4ca5-8f69-da8cec9dd532/contact (khách):
+{"statusCode":401,"code":"UNAUTHORIZED","message":"Vui lòng đăng nhập để tiếp tục"} HTTP 401
