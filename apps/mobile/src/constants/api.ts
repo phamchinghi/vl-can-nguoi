@@ -8,6 +8,7 @@ export const API_PATHS = {
   refresh: '/auth/refresh',
   areas: '/catalog/areas',
   jobs: '/jobs',
+  jobDetail: (id: string) => `/jobs/${id}`,
 } as const;
 
 export const HTTP_HEADERS = { contentType: 'Content-Type', json: 'application/json' } as const;

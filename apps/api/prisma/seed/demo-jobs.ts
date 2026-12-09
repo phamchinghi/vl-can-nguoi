@@ -24,6 +24,10 @@ interface DemoJob {
   minutesAgo: number;
   expiresInDays?: number;
   status?: JobStatus;
+  description?: string;
+  payNote?: string;
+  workHours?: string;
+  addressDetail?: string;
 }
 
 const JOBS: DemoJob[] = [
@@ -36,6 +40,11 @@ const JOBS: DemoJob[] = [
     category: 'Đầm tôm, nuôi trồng',
     area: 'Thị trấn Bình Đại',
     shifts: [JobShift.Morning],
+    description:
+      'Kéo lưới, lựa tôm, rửa và xếp vào thùng đá. Không cần kinh nghiệm, có người hướng dẫn. Mang ủng và áo mưa nếu có.',
+    payNote: 'Bao cơm trưa, trả cuối ngày',
+    workHours: '5:00–11:00',
+    addressDetail: 'Ấp 3',
     payType: PayType.Daily,
     payFrom: 300000,
     slots: 3,
@@ -143,13 +152,16 @@ async function upsertOwner(job: DemoJob, areaId: string): Promise<string> {
   return user.id;
 }
 
+function buildTexts(job: DemoJob) {
+  const { description, payNote, workHours, addressDetail } = job;
+  return { title: job.title, description, payNote, workHours, addressDetail };
+}
+
 function buildJobData(job: DemoJob, refs: JobRefs): Prisma.JobUncheckedCreateInput {
   const now = Date.now();
   return {
-    ownerId: refs.ownerId,
-    categoryId: refs.categoryId,
-    areaId: refs.areaId,
-    title: job.title,
+    ...buildTexts(job),
+    ...refs,
     shifts: job.shifts,
     startDate: new Date(now),
     payType: job.payType,

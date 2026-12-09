@@ -19,6 +19,7 @@ interface JobListProps {
   isLoadingMore: boolean;
   onRefresh: () => void;
   onEndReached: () => void;
+  onOpenJob: (id: string) => void;
 }
 
 const styles = StyleSheet.create({
@@ -50,13 +51,13 @@ function LoadingMore({ isLoading }: { isLoading: boolean }) {
 }
 
 export function JobList(props: JobListProps) {
-  const { cards, total, isRefreshing, isLoadingMore, onRefresh, onEndReached } = props;
+  const { cards, total, isRefreshing, isLoadingMore, onRefresh, onEndReached, onOpenJob } = props;
   return (
     <FlatList
       testID={TEST_IDS.jobList}
       data={cards}
       keyExtractor={(card) => card.id}
-      renderItem={({ item }) => <JobCard job={item} />}
+      renderItem={({ item }) => <JobCard job={item} onPress={onOpenJob} />}
       ListHeaderComponent={<CountHeader total={total} />}
       ListEmptyComponent={<JobListEmpty />}
       ListFooterComponent={<LoadingMore isLoading={isLoadingMore} />}

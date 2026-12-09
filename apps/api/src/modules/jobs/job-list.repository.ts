@@ -4,7 +4,7 @@ import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.client';
 import type { JobListQuery, JobListResult, JobListRow } from './job-list.types';
 
-const LIST_SELECT = {
+export const LIST_SELECT = {
   id: true,
   title: true,
   payType: true,
@@ -28,7 +28,7 @@ function listableWhere(now: Date): Prisma.JobWhereInput {
 
 type PrismaListRow = Prisma.JobGetPayload<{ select: typeof LIST_SELECT }>;
 
-function toRow(job: PrismaListRow): JobListRow {
+export function toRow(job: PrismaListRow): JobListRow {
   const { area, owner, ...rest } = job;
   return {
     ...rest,

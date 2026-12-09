@@ -5,7 +5,7 @@ export type TextVariant = 'body' | 'caption' | 'label' | 'subtitle' | 'cardTitle
 
 interface AppTextProps extends TextProps {
   variant?: TextVariant;
-  tone?: 'default' | 'muted' | 'accent' | 'urgent';
+  tone?: 'default' | 'muted' | 'accent' | 'urgent' | 'warn' | 'ok';
 }
 
 const styles = StyleSheet.create({
@@ -27,6 +27,8 @@ const styles = StyleSheet.create({
   muted: { color: COLORS.muted },
   accent: { color: COLORS.accent },
   urgent: { color: COLORS.urgent },
+  warn: { color: COLORS.warn },
+  ok: { color: COLORS.ok },
 });
 
 export function AppText({ variant = 'body', tone = 'default', style, ...rest }: AppTextProps) {

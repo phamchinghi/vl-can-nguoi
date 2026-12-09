@@ -1,0 +1,10 @@
+# AC-01: tin Đã tuyển đủ (status=filled) có liên hệ trong CSDL nhưng API không trả
+CSDL job_contacts của tin này:
+0900000003
+
+GET /api/jobs/4ecd8158-...:
+isRecruiting = False
+keys = ['addressDetail', 'areaName', 'description', 'employerName', 'expiresAt', 'id', 'isEmployerVerified', 'isRecruiting', 'isUrgent', 'payFrom', 'payNote', 'payTo', 'payType', 'refreshedAt', 'shifts', 'slots', 'startDate', 'title', 'workHours']
+
+Tìm số điện thoại 0900000003 trong response (0 = không có):
+0

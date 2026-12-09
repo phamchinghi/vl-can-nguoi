@@ -1,0 +1,24 @@
+{
+ "id": "ef96fa31-c1d7-4f4d-bfaa-308a63108adf",
+ "title": "Cần 3 người thu hoạch tôm sáng mai",
+ "description": "Kéo lưới, lựa tôm, rửa và xếp vào thùng đá. Không cần kinh nghiệm, có người hướng dẫn. Mang ủng và áo mưa nếu có.",
+ "employerName": "Đầm tôm Út Hiền",
+ "isEmployerVerified": true,
+ "payType": "daily",
+ "payFrom": 300000,
+ "payTo": null,
+ "payNote": "Bao cơm trưa, trả cuối ngày",
+ "shifts": [
+  "morning"
+ ],
+ "workHours": "5:00–11:00",
+ "startDate": "2026-12-09T00:00:00.000Z",
+ "slots": 3,
+ "areaName": "Thị trấn Bình Đại",
+ "addressDetail": "Ấp 3",
+ "isUrgent": true,
+ "isRecruiting": true,
+ "refreshedAt": "2026-12-09T14:19:30.961Z",
+ "expiresAt": "2026-12-16T14:34:30.961Z"
+}
+similar: ['Phụ quán cà phê ca tối, ưu tiê', 'Tin thử số 1', 'Tin thử số 2', 'Tin thử số 4', 'Tin thử số 5']

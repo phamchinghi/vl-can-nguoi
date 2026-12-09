@@ -1,0 +1,9 @@
+# AC-02: dữ liệu mẫu có 2 tin không được hiện (1 hết hạn, 1 bị ẩn)
+Tin đã hết hạn (không được hiện)|active|2026-12-08 14:03:01.847|t
+Tin bị ẩn (không được hiện)|hidden|2026-12-16 14:03:01.853|f
+# Tổng tin status=active trong CSDL:
+28
+# Tổng API trả (total):
+27
+# Tìm tin hai tin trên trong cả 2 trang API:
+(không có dòng nào ở trên = không xuất hiện)

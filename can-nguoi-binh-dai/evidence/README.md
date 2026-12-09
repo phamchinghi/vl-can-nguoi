@@ -1,0 +1,11 @@
+# Bằng chứng kiểm thử theo chức năng
+
+Mỗi chức năng một thư mục `FN-xx-<tên>`, bên trong mỗi ca test một thư mục `TCnn-<mô tả>` chứa ảnh chụp từ giả lập (đánh số theo bước) và file `.txt` đối chiếu API/CSDL. `README.md` của từng chức năng có bảng ca test, kết quả theo AC của FSD, lưu ý khi đọc ảnh và phần chưa có.
+
+| Chức năng | Nội dung | Số ca |
+|---|---|---|
+| [FN-01-dang-nhap-otp](FN-01-dang-nhap-otp/README.md) | Đăng nhập / đăng ký OTP, chọn vai trò, hồ sơ | 9 |
+| [FN-08-danh-sach-tin](FN-08-danh-sach-tin/README.md) | Danh sách tin (Trang chủ) | 9 |
+| [FN-10-chi-tiet-tin](FN-10-chi-tiet-tin/README.md) | Xem chi tiết tin | 7 |
+
+Quy ước khi thêm chức năng mới: tạo `FN-xx-<tên-không-dấu>/`, mỗi ca `TCnn-<mô-tả-không-dấu>/`, ảnh `NN-<mô-tả>.png`, rồi thêm một dòng vào bảng trên.
