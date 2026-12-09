@@ -24,6 +24,13 @@ export const MESSAGES = {
     urgent: '🔥 Cần gấp',
     posted: 'Đăng {time}',
   },
+  time: {
+    justNow: 'Vừa xong',
+    minutesAgo: '{count} phút trước',
+    hoursAgo: '{count} giờ trước',
+    yesterday: 'Hôm qua',
+    daysAgo: '{count} ngày trước',
+  },
   tabs: {
     home: 'Trang chủ',
     saved: 'Đã lưu',
@@ -134,6 +141,10 @@ export const MESSAGES = {
     expiresIn: 'Hết hạn sau {time}',
     reportJob: 'Báo cáo tin này',
     cardMeta: '{area} · {posted}',
+    postFirst: 'Đăng tin đầu tiên',
+    offlineShowingCached: 'Bạn đang ngoại tuyến. Đang hiện tin đã tải lúc {time}.',
+    listLoadFailed: 'Không tải được danh sách tin',
+    loadingMore: 'Đang tải thêm…',
   },
   contact: {
     heading: 'Liên hệ người tuyển',
