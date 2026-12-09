@@ -1,0 +1,15 @@
+# AC-01: GET /api/jobs?page=1 (isUrgent, refreshedAt, title) - 6 dòng đầu
+True 2026-12-09T13:48:01.816Z Cần 3 người thu hoạch tôm sáng mai
+True 2026-12-09T13:23:01.825Z Phục vụ đám cưới tối thứ Bảy
+False 2026-12-09T12:03:01.832Z Phụ quán cà phê ca tối, ưu tiên bạn ở gần chợ Bình Đại, biết pha chế cơ bản
+False 2026-12-09T11:03:01.837Z Lột dừa khô theo khoán
+False 2026-12-08T13:03:01.842Z Phụ bếp, rửa chén nhà hàng hải sản cuối tuần
+False 2026-12-08T04:43:01.859Z Tin thử số 1
+total 27 page 1 hasMore True items 20
+
+# Tin gấp 'Phục vụ đám cưới' làm mới 43 phút trước vẫn đứng trên tin thường 2 giờ trước.
+# Tin gấp cũ nhất trong dữ liệu mẫu so với tin thường mới nhất:
+t|2026-12-09 13:48:01.816|Cần 3 người thu hoạch tôm sáng mai
+t|2026-12-09 13:23:01.825|Phục vụ đám cưới tối thứ Bảy
+f|2026-12-09 13:03:01.847|Tin đã hết hạn (không được hiện)
+f|2026-12-09 12:03:01.832|Phụ quán cà phê ca tối, ưu tiên bạn ở gần chợ Bình Đại, biết pha chế cơ bản

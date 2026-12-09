@@ -1,0 +1,5 @@
+# Trang 1 và trang 2 của GET /api/jobs
+page 1 items 20 total 27 hasMore True
+page 2 items 7 total 27 hasMore False
+# page=0 (sai)
+{"statusCode":400,"code":"VALIDATION_FAILED","message":"Thông tin chưa hợp lệ","details":[{"field":"page","code":"Too small: expected number to be >=1"}]} HTTP 400

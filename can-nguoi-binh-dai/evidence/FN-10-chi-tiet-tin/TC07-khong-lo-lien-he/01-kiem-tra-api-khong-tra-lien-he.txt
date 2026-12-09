@@ -1,0 +1,15 @@
+# BR-33: số điện thoại trong job_contacts không lọt ra API công khai
+Số liên hệ của 7 chủ tin mẫu: 0900000001 … 0900000007
+
+GET /api/jobs?page=1 và page=2: số dòng chứa 09000000xx
+0
+0
+GET /api/jobs/<id> của 5 tin (kể cả tin đã tuyển đủ, hết hạn): số dòng chứa 09000000xx
+0
+0
+0
+0
+0
+Từ khóa phone/zalo/facebook/contact trong response chi tiết:
+0
+(0 = không có)

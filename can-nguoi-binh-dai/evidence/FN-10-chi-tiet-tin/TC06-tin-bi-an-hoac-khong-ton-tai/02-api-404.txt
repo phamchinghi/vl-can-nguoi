@@ -1,0 +1,4 @@
+GET /api/jobs/0ec0b47d-00d7-44b4-a437-2272b5af1ba0
+{"statusCode":404,"code":"JOB_NOT_FOUND","message":"Tin không tồn tại hoặc đã bị gỡ"} HTTP 404
+GET /api/jobs/khong-co-tin-nay
+{"statusCode":404,"code":"JOB_NOT_FOUND","message":"Tin không tồn tại hoặc đã bị gỡ"} HTTP 404
