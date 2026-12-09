@@ -5,6 +5,7 @@ import {
   FOCUS_RING_WIDTH,
   FONT_FAMILY,
   FONT_SIZE,
+  LINE_HEIGHT,
   OTP_BOX,
   RADIUS,
 } from '@/theme/tokens';
@@ -32,7 +33,11 @@ const styles = StyleSheet.create({
     boxShadow: `0 0 0 ${FOCUS_RING_WIDTH}px ${COLORS.accentSoft}`,
   },
   error: { borderColor: COLORS.urgent },
-  digit: { fontFamily: FONT_FAMILY.bold, fontSize: FONT_SIZE.otp },
+  digit: {
+    fontFamily: FONT_FAMILY.bold,
+    fontSize: FONT_SIZE.otp,
+    lineHeight: LINE_HEIGHT.otp,
+  },
   digitError: { color: COLORS.urgent },
 });
 

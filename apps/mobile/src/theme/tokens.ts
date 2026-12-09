@@ -50,7 +50,7 @@ export const FONT_SIZE = {
   subtitle: 13,
   tabLabel: 10,
 } as const;
-export const LINE_HEIGHT = { subtitle: 18, body: 20, title: 26, emoji: 38 } as const;
+export const LINE_HEIGHT = { subtitle: 18, body: 20, title: 26, emoji: 38, otp: 28 } as const;
 export const DISABLED_OPACITY = 0.5;
 export const CHECKBOX = { size: 20, radius: 5, borderWidth: 1.5 } as const;
 export const ICON_SIZE = { base: 18, tab: 22, plus: 18 } as const;
