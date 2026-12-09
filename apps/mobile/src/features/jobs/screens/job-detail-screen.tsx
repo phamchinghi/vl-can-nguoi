@@ -5,6 +5,7 @@ import { Banner } from '@/components/banner';
 import { Button } from '@/components/button';
 import { Screen } from '@/components/screen';
 import { TopNav } from '@/components/top-nav';
+import { ContactBlock } from '@/features/contact';
 import { JobDetailBody } from '../components/job-detail-body';
 import { JobRemoved } from '../components/job-removed';
 import { SimilarJobs } from '../components/similar-jobs';
@@ -34,7 +35,10 @@ export function JobDetailScreen() {
   const detail = useJobDetail(id);
   const navigation = useJobNavigation();
   return (
-    <Screen topBar={<TopNav onBack={navigation.goBack} />}>
+    <Screen
+      topBar={<TopNav onBack={navigation.goBack} />}
+      footer={detail.data?.job.isRecruiting ? <ContactBlock jobId={id} /> : undefined}
+    >
       {detail.isLoading ? <AppText tone="muted">{MESSAGES.common.loading}</AppText> : null}
       {detail.isNotFound ? <JobRemoved onGoHome={navigation.goHome} /> : null}
       {detail.hasError ? (

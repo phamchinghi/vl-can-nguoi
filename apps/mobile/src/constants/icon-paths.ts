@@ -22,6 +22,16 @@ export const ICONS = {
     rects: [{ x: 5, y: 11, width: 14, height: 10, rx: 2 }],
     strokeWidth: STROKE,
   },
+  phone: {
+    paths: [
+      'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z',
+    ],
+    strokeWidth: STROKE,
+  },
+  chat: {
+    paths: ['M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z'],
+    strokeWidth: STROKE,
+  },
   pin: {
     paths: ['M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z'],
     circles: [[12, 9.5, 2.5]],

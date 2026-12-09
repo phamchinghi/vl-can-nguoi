@@ -1,0 +1,18 @@
+# FN-11 A3: quá 10 lần/phút thì bị chặn 5 phút
+lần  1: 200
+lần  2: 200
+lần  3: 200
+lần  4: 200
+lần  5: 200
+lần  6: 200
+lần  7: 200
+lần  8: 200
+lần  9: 200
+lần 10: 429
+lần 11: 429
+lần 12: 429
+Phản hồi lần bị chặn:
+{"statusCode":429,"code":"CONTACT_RATE_LIMITED","message":"Bạn thao tác quá nhanh, vui lòng thử lại sau ít phút"}
+Khóa Redis:
+contact:block:a42e5a07-0f98-411e-8607-e484c0bcf897 (còn 300 giây)
+contact:rate:a42e5a07-0f98-411e-8607-e484c0bcf897 (còn 59 giây)

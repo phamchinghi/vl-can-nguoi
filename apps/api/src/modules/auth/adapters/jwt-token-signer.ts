@@ -1,14 +1,16 @@
 import { Injectable } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
-import { AUTH_LIMITS, ErrorCode, minutesToSeconds } from '@can-nguoi/shared';
+import { AUTH_LIMITS, ErrorCode, minutesToSeconds, type UserRole } from '@can-nguoi/shared';
 import { AppError } from '../../../common/errors/app-error';
 import { AppConfigService } from '../../../config/app-config.service';
 import { TokenType } from '../constants/auth.constants';
 import { TokenSigner, type AccessClaims } from '../ports/token-signer';
 
-interface RegistrationPayload {
+interface TokenPayload {
   typ: TokenType;
-  phone: string;
+  sub?: string;
+  role?: UserRole;
+  phone?: string;
 }
 
 @Injectable()
@@ -36,15 +38,21 @@ export class JwtTokenSigner extends TokenSigner {
     );
   }
 
-  readRegistration(token: string): string {
-    const payload = this.verify(token);
-    if (payload.typ !== TokenType.Registration) throw new AppError(ErrorCode.Unauthorized);
-    return payload.phone;
+  readAccess(token: string): AccessClaims {
+    const { typ, sub, role } = this.verify(token);
+    if (typ !== TokenType.Access || !sub || !role) throw new AppError(ErrorCode.Unauthorized);
+    return { userId: sub, role };
   }
 
-  private verify(token: string): RegistrationPayload {
+  readRegistration(token: string): string {
+    const { typ, phone } = this.verify(token);
+    if (typ !== TokenType.Registration || !phone) throw new AppError(ErrorCode.Unauthorized);
+    return phone;
+  }
+
+  private verify(token: string): TokenPayload {
     try {
-      return this.jwt.verify<RegistrationPayload>(token, { secret: this.secret });
+      return this.jwt.verify<TokenPayload>(token, { secret: this.secret });
     } catch {
       throw new AppError(ErrorCode.Unauthorized);
     }

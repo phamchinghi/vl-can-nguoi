@@ -50,3 +50,10 @@ export interface JobDetailResponse {
   job: JobDetail;
   similar: JobListItem[];
 }
+
+// Chỉ trả cho người đã đăng nhập qua API riêng (BR-33); không bao giờ nằm trong JobDetail.
+export interface JobContact {
+  phone: string | null;
+  zaloPhone: string | null;
+  facebookUrl: string | null;
+}

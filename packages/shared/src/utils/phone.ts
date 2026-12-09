@@ -22,3 +22,10 @@ export function maskPhone(phone: string): string {
   const groups = Array.from({ length: hiddenGroups }, () => hidden);
   return [`${visible}${maskChar.repeat(visibleDigits)}`, ...groups].join(' ');
 }
+
+const PHONE_DISPLAY_PATTERN = /^(\d{4})(\d{3})(\d{3})$/;
+
+// 0912345678 thành "0912 345 678"; số lạ giữ nguyên.
+export function formatPhoneDisplay(phone: string): string {
+  return phone.replace(PHONE_DISPLAY_PATTERN, '$1 $2 $3');
+}

@@ -1,0 +1,3 @@
+export const CONTACT_SOURCE = Symbol('CONTACT_SOURCE');
+export const CONTACT_EVENT_STORE = Symbol('CONTACT_EVENT_STORE');
+export const CONTACT_RATE_STORE = Symbol('CONTACT_RATE_STORE');

@@ -1,4 +1,6 @@
 export const ZALO_BASE_URL = 'https://zalo.me/';
+export const TEL_SCHEME = 'tel:';
+export const SECURE_URL_PREFIX = 'https://';
 export const DEFAULT_API_URL = 'http://localhost:3333/api';
 
 export const API_PATHS = {
@@ -9,8 +11,16 @@ export const API_PATHS = {
   areas: '/catalog/areas',
   jobs: '/jobs',
   jobDetail: (id: string) => `/jobs/${id}`,
+  jobContact: (id: string) => `/jobs/${id}/contact`,
+  jobContactClicks: (id: string) => `/jobs/${id}/contact/clicks`,
 } as const;
 
-export const HTTP_HEADERS = { contentType: 'Content-Type', json: 'application/json' } as const;
+export const HTTP_HEADERS = {
+  contentType: 'Content-Type',
+  json: 'application/json',
+  authorization: 'Authorization',
+} as const;
+export const BEARER_PREFIX = 'Bearer ';
+export const UNAUTHORIZED_STATUS = 401;
 
 export const QUERY_PARAMS = { page: 'page' } as const;

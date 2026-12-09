@@ -28,6 +28,8 @@ interface DemoJob {
   payNote?: string;
   workHours?: string;
   addressDetail?: string;
+  zaloPhone?: string;
+  facebookUrl?: string;
 }
 
 const JOBS: DemoJob[] = [
@@ -45,6 +47,8 @@ const JOBS: DemoJob[] = [
     payNote: 'Bao cơm trưa, trả cuối ngày',
     workHours: '5:00–11:00',
     addressDetail: 'Ấp 3',
+    zaloPhone: '0900000001',
+    facebookUrl: 'https://www.facebook.com/dam.tom.ut.hien',
     payType: PayType.Daily,
     payFrom: 300000,
     slots: 3,
@@ -175,13 +179,17 @@ function buildJobData(job: DemoJob, refs: JobRefs): Prisma.JobUncheckedCreateInp
   };
 }
 
+function toContact(job: DemoJob) {
+  return { phone: job.phone, zaloPhone: job.zaloPhone, facebookUrl: job.facebookUrl };
+}
+
 async function createJob(job: DemoJob): Promise<void> {
   const category = await prisma.category.findUniqueOrThrow({ where: { name: job.category } });
   const area = await prisma.area.findUniqueOrThrow({ where: { name: job.area } });
   const ownerId = await upsertOwner(job, area.id);
   const data = buildJobData(job, { ownerId, categoryId: category.id, areaId: area.id });
   await prisma.job.create({
-    data: { ...data, contact: { create: { phone: job.phone, consentShown: true } } },
+    data: { ...data, contact: { create: { ...toContact(job), consentShown: true } } },
   });
 }
 

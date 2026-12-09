@@ -1,0 +1,24 @@
+# AC-01: gọi API không đăng nhập thì không có số điện thoại, Zalo, Facebook
+
+GET /api/jobs/0ad0cae2-4474-48b6-b36a-afe8cbe6dbd0 (không có token)
+,"areaName":"Thị trấn Bình Đại","isUrgent":false,"slots":1,"refreshedAt":"2026-12-08T04:47:15.556Z"}]} HTTP 200
+  số lần xuất hiện 0900000001 / zalo.me / facebook.com / phone / zaloPhone:
+    (không có dòng nào = không lộ)
+
+GET /api/jobs?page=1 (không có token)
+��i","isUrgent":false,"slots":1,"refreshedAt":"2026-12-08T03:17:15.606Z"}],"total":29,"page":1,"hasMore":true} HTTP 200
+  số lần xuất hiện 0900000001 / zalo.me / facebook.com / phone / zaloPhone:
+    (không có dòng nào = không lộ)
+
+GET /api/jobs/0ad0cae2-4474-48b6-b36a-afe8cbe6dbd0/contact (không có token)
+{"statusCode":401,"code":"UNAUTHORIZED","message":"Vui lòng đăng nhập để tiếp tục"} HTTP 401
+  số lần xuất hiện 0900000001 / zalo.me / facebook.com / phone / zaloPhone:
+    (không có dòng nào = không lộ)
+
+GET /api/jobs/0ad0cae2-4474-48b6-b36a-afe8cbe6dbd0/contact (token sai)
+{"statusCode":401,"code":"UNAUTHORIZED","message":"Vui lòng đăng nhập để tiếp tục"} HTTP 401
+
+GET /api/jobs/0ad0cae2-4474-48b6-b36a-afe8cbe6dbd0/contact (đã đăng nhập)
+HTTP/1.1 200 OK
+Cache-Control: no-store
+{"phone":"0900000001","zaloPhone":"0900000001","facebookUrl":"https://www.facebook.com/dam.tom.ut.hien"}

@@ -10,7 +10,7 @@ import {
 } from '@/theme/tokens';
 import { AppText } from './app-text';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'danger';
+export type ButtonVariant = 'primary' | 'secondary' | 'danger' | 'zalo' | 'facebook';
 
 interface ButtonProps extends Omit<PressableProps, 'children'> {
   label: string;
@@ -29,6 +29,14 @@ const VARIANT_STYLES = {
   danger: {
     box: { backgroundColor: COLORS.surface, borderColor: COLORS.urgent },
     text: COLORS.urgent,
+  },
+  zalo: {
+    box: { backgroundColor: COLORS.zalo, borderColor: COLORS.zalo },
+    text: COLORS.onAccent,
+  },
+  facebook: {
+    box: { backgroundColor: COLORS.surface, borderColor: COLORS.border },
+    text: COLORS.facebook,
   },
 } as const;
 

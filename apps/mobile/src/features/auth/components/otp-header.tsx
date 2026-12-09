@@ -1,7 +1,6 @@
-import { MESSAGES } from '@can-nguoi/shared';
+import { MESSAGES, formatPhoneDisplay } from '@can-nguoi/shared';
 import { AppText } from '@/components/app-text';
 import { PageTitle } from '@/components/page-title';
-import { formatPhoneDisplay } from '../lib/format-display';
 
 interface OtpHeaderProps {
   phone: string;

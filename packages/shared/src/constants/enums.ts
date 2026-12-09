@@ -71,6 +71,14 @@ export const JobEventType = {
 } as const;
 export type JobEventType = (typeof JobEventType)[keyof typeof JobEventType];
 
+// FSD FN-11: kênh liên hệ người tuyển; mỗi lần bấm ghi nhận một JobEventType tương ứng.
+export const ContactChannel = {
+  Call: 'call',
+  Zalo: 'zalo',
+  Facebook: 'facebook',
+} as const;
+export type ContactChannel = (typeof ContactChannel)[keyof typeof ContactChannel];
+
 export const ModerationAction = {
   Approve: 'approve',
   Restore: 'restore',

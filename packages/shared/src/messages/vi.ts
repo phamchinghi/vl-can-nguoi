@@ -166,6 +166,11 @@ export const MESSAGES = {
     messageFacebook: 'Nhắn Facebook',
     copyPhone: 'Sao chép số',
     copied: 'Đã sao chép số điện thoại',
+    maskedPhone: '09xx xxx xxx',
+    loginToView: 'Đăng nhập để xem liên hệ',
+    loading: 'Đang tải liên hệ…',
+    loadFailed: 'Không tải được liên hệ',
+    openFailed: 'Không mở được ứng dụng, hãy thử lại',
   },
   report: {
     title: 'Báo cáo tin',

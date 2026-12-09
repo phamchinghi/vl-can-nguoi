@@ -13,6 +13,8 @@ export const COLORS = {
   warnBg: '#FFF7E6',
   warn: '#7A4B00',
   warnBorder: '#F2D9A6',
+  zalo: '#0068FF',
+  facebook: '#0866FF',
   onAccent: '#FFFFFF',
   disabled: '#CBD5E1',
   placeholder: '#94A3B8',

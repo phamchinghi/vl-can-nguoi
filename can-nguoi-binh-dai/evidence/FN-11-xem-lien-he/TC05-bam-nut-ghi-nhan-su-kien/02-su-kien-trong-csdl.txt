@@ -1,0 +1,4 @@
+# Sự kiện ghi nhận cho tin 'Cần 3 người thu hoạch tôm sáng mai' sau khi mở chi tiết và bấm Nhắn Zalo
+type | actorKey (mã tài khoản, không phải số điện thoại) | giờ
+contact_view|a42e5a07-0f98-411e-8607-e484c0bcf897|15:09:46
+zalo_click|a42e5a07-0f98-411e-8607-e484c0bcf897|15:10:09
