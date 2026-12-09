@@ -10,11 +10,13 @@ import { OfflineNotice } from '../components/offline-notice';
 import type { JobListState } from '../hooks/job-list-state';
 import { useJobCards } from '../hooks/use-job-cards';
 import { useJobList } from '../hooks/use-job-list';
+import { useJobNavigation } from '../hooks/use-job-navigation';
 
 const styles = StyleSheet.create({ screen: { flex: 1, backgroundColor: COLORS.bg } });
 
 function HomeBody({ list }: { list: JobListState }) {
   const cards = useJobCards(list.items);
+  const { openJob } = useJobNavigation();
   if (list.isLoading) return <AppText tone="muted">{MESSAGES.common.loading}</AppText>;
   if (list.hasError) return <JobListError onRetry={list.refresh} />;
   return (
@@ -25,6 +27,7 @@ function HomeBody({ list }: { list: JobListState }) {
       isLoadingMore={list.isLoadingMore}
       onRefresh={list.refresh}
       onEndReached={list.loadMore}
+      onOpenJob={openJob}
     />
   );
 }

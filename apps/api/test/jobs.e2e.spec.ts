@@ -5,6 +5,7 @@ import { ErrorCode, JobStatus, LIST_LIMITS, type JobListPage } from '@can-nguoi/
 import { configureApp } from '../src/app.setup';
 import { Clock } from '../src/common/clock/clock';
 import { FakeClock } from '../src/modules/auth/testing/fake-clock';
+import { JobDetailService } from '../src/modules/jobs/job-detail.service';
 import { JobListRepository } from '../src/modules/jobs/job-list.repository';
 import { JobsController } from '../src/modules/jobs/jobs.controller';
 import { JobsService } from '../src/modules/jobs/jobs.service';
@@ -41,6 +42,7 @@ async function createHarness(): Promise<Harness> {
     controllers: [JobsController],
     providers: [
       JobsService,
+      { provide: JobDetailService, useValue: {} },
       { provide: JobListRepository, useValue: jobs },
       { provide: Clock, useValue: new FakeClock(NOW) },
     ],

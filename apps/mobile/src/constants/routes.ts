@@ -8,6 +8,7 @@ export const ROUTES = {
   role: '/role',
   profile: '/profile',
   locked: '/locked',
+  jobDetail: (id: string) => `/jobs/${id}`,
 } as const;
 
 export const ROUTE_PARAMS = { returnTo: 'returnTo' } as const;

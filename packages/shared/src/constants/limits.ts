@@ -49,6 +49,7 @@ export const REPORT_LIMITS = {
 
 export const LIST_LIMITS = {
   pageSize: 20,
+  similarJobs: 5,
   maxSavedJobs: 200,
   maxInterestCategories: 5,
   maxInterestAreas: 5,

@@ -22,3 +22,31 @@ export interface JobListPage {
   page: number;
   hasMore: boolean;
 }
+
+// Chi tiết một tin công khai. Không có liên hệ (BR-33); liên hệ đi qua API riêng (FN-11).
+export interface JobDetail {
+  id: string;
+  title: string;
+  description: string | null;
+  employerName: string;
+  isEmployerVerified: boolean;
+  payType: PayType;
+  payFrom: number;
+  payTo: number | null;
+  payNote: string | null;
+  shifts: JobShift[];
+  workHours: string | null;
+  startDate: string;
+  slots: number;
+  areaName: string;
+  addressDetail: string | null;
+  isUrgent: boolean;
+  isRecruiting: boolean;
+  refreshedAt: string;
+  expiresAt: string | null;
+}
+
+export interface JobDetailResponse {
+  job: JobDetail;
+  similar: JobListItem[];
+}
