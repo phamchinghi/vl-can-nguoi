@@ -1,6 +1,7 @@
 # Bằng chứng kiểm thử FN-01 (Đăng nhập / đăng ký OTP)
 
 - Ngày chụp lại: 09/12/2026 · Thiết bị: iPhone 17 Pro (iOS Simulator) · Branch `feature/fn-01-otp-login`
+- Màn OTP (TC02, TC03, TC04, TC06, TC08) đã chụp lại sau khi sửa lệch chữ số trong ô; số nằm giữa ô.
 - Giao diện: bản đã làm lại cho sát `man-hinh.html` (nền trắng, nút ghim đáy, 6 ô OTP, thanh bước, thẻ vai trò, icon SVG).
 - App: Expo dev client (`vn.cannguoi.app`) nối API NestJS thật + PostgreSQL + Redis. `OTP_PROVIDER=fake` nên mã luôn là `123456`.
 - Mỗi thư mục là một ca test; ảnh đánh số theo từng bước, chụp trực tiếp từ giả lập.
