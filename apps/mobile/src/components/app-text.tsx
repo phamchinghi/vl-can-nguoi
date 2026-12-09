@@ -1,7 +1,7 @@
 import { StyleSheet, Text, type TextProps } from 'react-native';
 import { COLORS, FONT_FAMILY, FONT_SIZE, LINE_HEIGHT } from '@/theme/tokens';
 
-export type TextVariant = 'body' | 'caption' | 'cardTitle' | 'screenTitle';
+export type TextVariant = 'body' | 'caption' | 'label' | 'subtitle' | 'cardTitle' | 'screenTitle';
 
 interface AppTextProps extends TextProps {
   variant?: TextVariant;
@@ -11,6 +11,12 @@ interface AppTextProps extends TextProps {
 const styles = StyleSheet.create({
   body: { fontFamily: FONT_FAMILY.regular, fontSize: FONT_SIZE.body, lineHeight: LINE_HEIGHT.body },
   caption: { fontFamily: FONT_FAMILY.regular, fontSize: FONT_SIZE.caption },
+  subtitle: {
+    fontFamily: FONT_FAMILY.regular,
+    fontSize: FONT_SIZE.subtitle,
+    lineHeight: LINE_HEIGHT.subtitle,
+  },
+  label: { fontFamily: FONT_FAMILY.semibold, fontSize: FONT_SIZE.label },
   cardTitle: { fontFamily: FONT_FAMILY.semibold, fontSize: FONT_SIZE.cardTitle },
   screenTitle: {
     fontFamily: FONT_FAMILY.bold,

@@ -7,6 +7,6 @@ export function getVisibleTabs(role: UserRole | null): readonly TabName[] {
 }
 
 export function useVisibleTabs(): readonly TabName[] {
-  const role = useSessionStore((state) => state.role);
+  const role = useSessionStore((state) => state.user?.role ?? null);
   return getVisibleTabs(role);
 }

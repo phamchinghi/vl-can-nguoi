@@ -6,9 +6,16 @@
     "version": "0.1.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
-    "ios": { "bundleIdentifier": "vn.cannguoi.app", "supportsTablet": false },
-    "android": { "package": "vn.cannguoi.app" },
-    "plugins": ["expo-router", "expo-font"],
-    "experiments": { "typedRoutes": true }
+    "ios": {
+      "bundleIdentifier": "vn.cannguoi.app",
+      "supportsTablet": false
+    },
+    "android": {
+      "package": "vn.cannguoi.app"
+    },
+    "plugins": ["expo-router", "expo-font", "expo-secure-store"],
+    "experiments": {
+      "typedRoutes": true
+    }
   }
 }

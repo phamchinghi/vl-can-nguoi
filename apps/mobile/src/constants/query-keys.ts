@@ -4,5 +4,5 @@ export const QUERY_KEYS = {
     list: (filters: object) => ['jobs', 'list', filters] as const,
     detail: (id: string) => ['jobs', 'detail', id] as const,
   },
-  me: ['me'] as const,
+  catalog: { areas: ['catalog', 'areas'] as const },
 } as const;

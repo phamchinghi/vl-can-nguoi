@@ -31,4 +31,10 @@ describe('validateEnv', () => {
       'JWT_ACCESS_SECRET',
     );
   });
+
+  it('không cho dùng OTP giả ở production', () => {
+    expect(() =>
+      validateEnv({ ...VALID_ENV, NODE_ENV: 'production', OTP_PROVIDER: 'fake' }),
+    ).toThrow('OTP_PROVIDER');
+  });
 });

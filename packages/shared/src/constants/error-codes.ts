@@ -13,6 +13,7 @@ export const ErrorCode = {
   OtpLocked: 'OTP_LOCKED',
   OtpDailyLimitReached: 'OTP_DAILY_LIMIT_REACHED',
   OtpSendFailed: 'OTP_SEND_FAILED',
+  OtpResendTooSoon: 'OTP_RESEND_TOO_SOON',
   AccountLocked: 'ACCOUNT_LOCKED',
   RoleChangeLimitReached: 'ROLE_CHANGE_LIMIT_REACHED',
 
@@ -33,3 +34,13 @@ export const ErrorCode = {
   CatalogItemInUse: 'CATALOG_ITEM_IN_USE',
 } as const;
 export type ErrorCode = (typeof ErrorCode)[keyof typeof ErrorCode];
+
+// Mã lỗi của từng trường nhập; dùng làm `code` trong `details` khi kiểm tra dữ liệu.
+export const FieldErrorCode = {
+  DisplayNameInvalidLength: 'DISPLAY_NAME_INVALID_LENGTH',
+  DisplayNameHasContact: 'DISPLAY_NAME_HAS_CONTACT',
+  AgeNotConfirmed: 'AGE_NOT_CONFIRMED',
+  TermsNotAccepted: 'TERMS_NOT_ACCEPTED',
+  Required: 'REQUIRED',
+} as const;
+export type FieldErrorCode = (typeof FieldErrorCode)[keyof typeof FieldErrorCode];
