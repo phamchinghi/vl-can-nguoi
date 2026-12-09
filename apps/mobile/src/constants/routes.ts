@@ -3,4 +3,11 @@ export const ROUTES = {
   saved: '/saved',
   post: '/post',
   account: '/account',
+  login: '/login',
+  otp: '/otp',
+  role: '/role',
+  profile: '/profile',
+  locked: '/locked',
 } as const;
+
+export const ROUTE_PARAMS = { returnTo: 'returnTo' } as const;

@@ -1,6 +1,6 @@
 // Kho chữ tiếng Việt duy nhất của hệ thống (app, web, API dùng chung).
 // Chỗ điền tham số viết dạng {name}, dùng formatMessage để thay.
-import { ErrorCode } from '../constants/error-codes';
+import { ErrorCode, FieldErrorCode } from '../constants/error-codes';
 import { JobShift, JobStatus, PayType, ReportReason, UserRole } from '../constants/enums';
 
 export const MESSAGES = {
@@ -40,9 +40,10 @@ export const MESSAGES = {
     phoneLabel: 'Số điện thoại',
     sendCode: 'Nhận mã',
     otpTitle: 'Nhập mã xác thực',
-    otpSentTo: 'Mã 6 số đã gửi tới {phone}.',
+    otpSentPrefix: 'Mã 6 số đã gửi tới',
+    otpSentSuffix: '.',
     changePhone: 'Đổi số',
-    resendIn: 'Gửi lại mã sau {seconds} giây',
+    resendPrefix: 'Gửi lại mã sau',
     resend: 'Gửi lại mã',
     verify: 'Xác nhận',
     rolePrompt: 'Bạn dùng app để làm gì?',
@@ -53,11 +54,31 @@ export const MESSAGES = {
     roleSeekerHint: 'Việc thời vụ, bán thời gian, theo ngày',
     profileTitle: 'Thông tin của bạn',
     ageConfirm: 'Tôi đủ 15 tuổi trở lên',
-    termsConfirm: 'Tôi đồng ý Điều khoản sử dụng và Chính sách quyền riêng tư',
+    termsPrefix: 'Tôi đồng ý',
+    termsLink: 'Điều khoản sử dụng',
+    termsJoin: 'và',
+    privacyLink: 'Chính sách quyền riêng tư',
     finish: 'Hoàn tất',
     logout: 'Đăng xuất',
     logoutConfirmTitle: 'Bạn muốn đăng xuất?',
     loginToSeeContact: 'Đăng nhập để xem liên hệ',
+    loginButton: 'Đăng nhập',
+    phonePlaceholder: '0912 345 678',
+    phonePrefix: '+84',
+    phoneBanner: 'Đăng nhập để xem số điện thoại người tuyển và lưu tin.',
+    nameHelpEmployer: 'Hiển thị trên các tin bạn đăng.',
+    change: 'Đổi',
+    lockedTitle: 'Tài khoản đã bị khóa',
+    lockedReason: 'Lý do: {reason}.',
+    contactAdmin: 'Liên hệ quản trị viên',
+    requiredMark: '*',
+    roleContinue: 'Tiếp tục',
+    otpLabel: 'Mã xác thực',
+    nameLabelEmployer: 'Tên quán / cửa hàng',
+    nameLabelSeeker: 'Họ và tên',
+    areaLabel: 'Khu vực',
+    areaPlaceholder: 'Chọn khu vực',
+    greeting: 'Xin chào, {name}',
   },
   errors: {
     [ErrorCode.Unauthorized]: 'Vui lòng đăng nhập để tiếp tục',
@@ -72,6 +93,7 @@ export const MESSAGES = {
     [ErrorCode.OtpDailyLimitReached]:
       'Bạn đã yêu cầu mã quá nhiều lần hôm nay, vui lòng thử lại vào ngày mai',
     [ErrorCode.OtpSendFailed]: 'Không gửi được mã, vui lòng thử lại',
+    [ErrorCode.OtpResendTooSoon]: 'Vui lòng đợi {seconds} giây rồi gửi lại mã',
     [ErrorCode.AccountLocked]: 'Tài khoản đã bị khóa. Lý do: {reason}.',
     [ErrorCode.RoleChangeLimitReached]: 'Bạn đã đổi vai trò nhiều lần, vui lòng thử lại sau',
     [ErrorCode.JobNotFound]: 'Tin không tồn tại hoặc đã bị gỡ',
@@ -93,6 +115,13 @@ export const MESSAGES = {
     [ErrorCode.ReportDailyLimitReached]: 'Bạn đã gửi quá nhiều báo cáo hôm nay',
     [ErrorCode.CatalogItemInUse]: 'Mục đang được {count} tin sử dụng, chỉ có thể ẩn',
   } satisfies Record<ErrorCode, string>,
+  fieldErrors: {
+    [FieldErrorCode.DisplayNameInvalidLength]: 'Nhập từ {min} đến {max} ký tự',
+    [FieldErrorCode.DisplayNameHasContact]: 'Không ghi số điện thoại hoặc đường link vào tên',
+    [FieldErrorCode.AgeNotConfirmed]: 'Bạn cần xác nhận đủ 15 tuổi trở lên',
+    [FieldErrorCode.TermsNotAccepted]: 'Bạn cần đồng ý Điều khoản sử dụng',
+    [FieldErrorCode.Required]: 'Vui lòng chọn',
+  } satisfies Record<FieldErrorCode, string>,
   job: {
     safetyNotice:
       'Không đặt cọc, không đóng phí, không đưa giấy tờ gốc để nhận việc. Gặp trường hợp này hãy bấm Báo cáo.',

@@ -34,3 +34,6 @@ export const PAY_FORMAT = {
   rangeSeparator: '–',
   currencySign: 'đ',
 } as const;
+
+// Họ tên/tên quán không được chứa số điện thoại hoặc đường link (FSD FN-01).
+export const CONTACT_IN_TEXT_PATTERN = /(\d[\s.-]?){9,}|https?:\/\/|www\.|\.(com|vn|net)\b/i;

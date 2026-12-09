@@ -9,6 +9,8 @@ export const AUTH_LIMITS = {
   otpResendSeconds: 60,
   otpSendsPerDay: 5,
   accessTokenMinutes: 15,
+  registrationTokenMinutes: 10,
+  otpSendsWindowHours: 24,
   refreshTokenDays: 90,
   minAgeYears: 15,
   roleChangesPerDay: 3,

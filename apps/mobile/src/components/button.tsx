@@ -3,7 +3,6 @@ import {
   BORDER_WIDTH,
   BUTTON_HEIGHT,
   COLORS,
-  DISABLED_OPACITY,
   FONT_FAMILY,
   FONT_SIZE,
   RADIUS,
@@ -42,8 +41,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  disabled: { opacity: DISABLED_OPACITY },
-  label: { fontFamily: FONT_FAMILY.semibold, fontSize: FONT_SIZE.button },
+  disabled: { backgroundColor: COLORS.disabled, borderColor: COLORS.disabled },
+  label: { fontFamily: FONT_FAMILY.bold, fontSize: FONT_SIZE.button },
 });
 
 export function Button({ label, variant = 'primary', disabled, style, ...rest }: ButtonProps) {
@@ -60,7 +59,9 @@ export function Button({ label, variant = 'primary', disabled, style, ...rest }:
       ]}
       {...rest}
     >
-      <AppText style={[styles.label, { color: palette.text }]}>{label}</AppText>
+      <AppText style={[styles.label, { color: disabled ? COLORS.onAccent : palette.text }]}>
+        {label}
+      </AppText>
     </Pressable>
   );
 }

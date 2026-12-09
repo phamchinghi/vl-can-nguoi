@@ -13,6 +13,7 @@ export const ERROR_HTTP_STATUS: Record<ErrorCode, HttpStatus> = {
   [ErrorCode.OtpLocked]: HttpStatus.TOO_MANY_REQUESTS,
   [ErrorCode.OtpDailyLimitReached]: HttpStatus.TOO_MANY_REQUESTS,
   [ErrorCode.OtpSendFailed]: HttpStatus.BAD_GATEWAY,
+  [ErrorCode.OtpResendTooSoon]: HttpStatus.TOO_MANY_REQUESTS,
   [ErrorCode.AccountLocked]: HttpStatus.FORBIDDEN,
   [ErrorCode.RoleChangeLimitReached]: HttpStatus.TOO_MANY_REQUESTS,
   [ErrorCode.JobNotFound]: HttpStatus.NOT_FOUND,

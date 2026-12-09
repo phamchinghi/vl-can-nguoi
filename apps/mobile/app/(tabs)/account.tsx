@@ -1,6 +1,3 @@
-import { MESSAGES } from '@can-nguoi/shared';
-import { PlaceholderScreen } from '@/components/placeholder-screen';
+import { AccountScreen } from '@/features/auth';
 
-export default function Screen() {
-  return <PlaceholderScreen title={MESSAGES.tabs.account} />;
-}
+export default AccountScreen;

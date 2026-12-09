@@ -1,8 +1,9 @@
 import { Tabs } from 'expo-router';
 import { MESSAGES } from '@can-nguoi/shared';
+import { TabIcon } from '@/components/tab-icon';
 import { TAB_ORDER, TabName } from '@/constants/tabs';
 import { useVisibleTabs } from '@/features/auth/hooks/use-visible-tabs';
-import { BORDER_WIDTH, COLORS, FONT_FAMILY, TAB_BAR_HEIGHT } from '@/theme/tokens';
+import { BORDER_WIDTH, COLORS, FONT_FAMILY, FONT_SIZE, TAB_BAR_HEIGHT } from '@/theme/tokens';
 
 const TAB_TITLES: Record<TabName, string> = {
   [TabName.Home]: MESSAGES.tabs.home,
@@ -15,7 +16,7 @@ const SCREEN_OPTIONS = {
   headerShown: false,
   tabBarActiveTintColor: COLORS.accent,
   tabBarInactiveTintColor: COLORS.muted,
-  tabBarLabelStyle: { fontFamily: FONT_FAMILY.medium },
+  tabBarLabelStyle: { fontFamily: FONT_FAMILY.medium, fontSize: FONT_SIZE.tabLabel },
   tabBarStyle: {
     height: TAB_BAR_HEIGHT,
     backgroundColor: COLORS.surface,
@@ -32,7 +33,11 @@ export default function TabsLayout() {
         <Tabs.Screen
           key={name}
           name={name}
-          options={{ title: TAB_TITLES[name], href: visibleTabs.includes(name) ? undefined : null }}
+          options={{
+            title: TAB_TITLES[name],
+            href: visibleTabs.includes(name) ? undefined : null,
+            tabBarIcon: ({ color }) => <TabIcon tab={name} color={color} />,
+          }}
         />
       ))}
     </Tabs>
