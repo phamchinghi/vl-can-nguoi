@@ -1,0 +1,18 @@
+import { Controller, Get, Query } from '@nestjs/common';
+import { ApiTags } from '@nestjs/swagger';
+import { jobListQuerySchema, type JobListPage, type JobListQuery } from '@can-nguoi/shared';
+import { ZodValidationPipe } from '../../common/pipes/zod-validation.pipe';
+import { JobsService } from './jobs.service';
+
+@ApiTags('jobs')
+@Controller('jobs')
+export class JobsController {
+  constructor(private readonly service: JobsService) {}
+
+  @Get()
+  list(
+    @Query(new ZodValidationPipe(jobListQuerySchema)) query: JobListQuery,
+  ): Promise<JobListPage> {
+    return this.service.listPublic(query.page);
+  }
+}

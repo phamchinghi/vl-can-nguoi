@@ -5,3 +5,5 @@ export const TIME = {
   minutesPerHour: 60,
   hoursPerDay: 24,
 } as const;
+
+export const RELATIVE_TIME = { justNowMinutes: 1, yesterdayDays: 1 } as const;

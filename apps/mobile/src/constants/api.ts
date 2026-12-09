@@ -7,6 +7,9 @@ export const API_PATHS = {
   register: '/auth/register',
   refresh: '/auth/refresh',
   areas: '/catalog/areas',
+  jobs: '/jobs',
 } as const;
 
 export const HTTP_HEADERS = { contentType: 'Content-Type', json: 'application/json' } as const;
+
+export const QUERY_PARAMS = { page: 'page' } as const;

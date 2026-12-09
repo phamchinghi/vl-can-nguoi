@@ -1,6 +1,5 @@
-import { MESSAGES } from '@can-nguoi/shared';
-import { PlaceholderScreen } from '@/components/placeholder-screen';
+import { HomeScreen } from '@/features/jobs';
 
 export default function Screen() {
-  return <PlaceholderScreen title={MESSAGES.tabs.home} hint={MESSAGES.common.appTagline} />;
+  return <HomeScreen />;
 }

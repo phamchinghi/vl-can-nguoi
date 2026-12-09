@@ -22,6 +22,24 @@ export const ICONS = {
     rects: [{ x: 5, y: 11, width: 14, height: 10, rx: 2 }],
     strokeWidth: STROKE,
   },
+  pin: {
+    paths: ['M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z'],
+    circles: [[12, 9.5, 2.5]],
+    strokeWidth: STROKE,
+  },
+  clock: { paths: ['M12 7v5l3 2'], circles: [[12, 12, 9]], strokeWidth: STROKE },
+  users: {
+    paths: ['M2.5 20a6.5 6.5 0 0 1 13 0', 'M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6'],
+    circles: [[9, 8, 3.5]],
+    strokeWidth: STROKE,
+  },
+  inbox: { paths: ['M3 13h5l2 3h4l2-3h5', 'M5 5h14l2 8v6H3v-6z'], strokeWidth: STROKE },
+  wifiOff: {
+    paths: [
+      'M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.2-2.8M19 13a10 10 0 0 0-2-1.5M2 8.8a15 15 0 0 1 4.2-2.6M22 8.8A15 15 0 0 0 11 5',
+    ],
+    strokeWidth: STROKE,
+  },
   plus: { paths: ['M12 5v14M5 12h14'], strokeWidth: STROKE_BOLD },
   user: { paths: ['M4 21a8 8 0 0 1 16 0'], circles: [[12, 8, 4]], strokeWidth: STROKE },
 } as const satisfies Record<string, IconShape>;

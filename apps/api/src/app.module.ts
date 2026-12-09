@@ -5,6 +5,7 @@ import { HealthModule } from './health/health.module';
 import { LoggingModule } from './logging/logging.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { CatalogModule } from './modules/catalog/catalog.module';
+import { JobsModule } from './modules/jobs/jobs.module';
 import { PrismaModule } from './prisma/prisma.client';
 import { RedisModule } from './redis/redis.module';
 
@@ -17,6 +18,7 @@ import { RedisModule } from './redis/redis.module';
     RedisModule,
     HealthModule,
     CatalogModule,
+    JobsModule,
     AuthModule,
   ],
 })
