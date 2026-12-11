@@ -1,0 +1,9 @@
+API thật + PostgreSQL (curl, tài khoản người tuyển 0977000111, OTP giả)
+GET  /api/employer/jobs?status=active  -> 200, items có actions [edit, fill, extend, repost, delete], counts
+POST /api/employer/jobs/:id/extend {"days":7} -> 200, status=active, expiresAt +7 ngày (AC-02)
+GET  /api/employer/jobs/:id            -> 200, đủ trường nội dung + startDate + contact
+POST /api/employer/jobs/:id/fill       -> 200, status=filled
+GET  /api/jobs?page=1                  -> tin vừa fill không còn trong danh sách công khai (AC-01)
+GET  /api/employer/jobs?status=filled  -> có tin, actions [repost, delete]
+DELETE /api/employer/jobs/:id          -> 200, status=deleted
+GET  /api/employer/jobs (không token)  -> 401
