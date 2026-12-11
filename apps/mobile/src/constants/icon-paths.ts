@@ -55,6 +55,8 @@ export const ICONS = {
     strokeWidth: STROKE,
   },
   ban: { paths: ['M5.6 5.6l12.8 12.8'], circles: [[12, 12, 9]], strokeWidth: STROKE },
+  search: { paths: ['m20 20-3.5-3.5'], circles: [[11, 11, 7]], strokeWidth: STROKE },
+  filter: { paths: ['M4 6h16M7 12h10M10 18h4'], strokeWidth: STROKE },
   plus: { paths: ['M12 5v14M5 12h14'], strokeWidth: STROKE_BOLD },
   user: { paths: ['M4 21a8 8 0 0 1 16 0'], circles: [[12, 8, 4]], strokeWidth: STROKE },
 } as const satisfies Record<string, IconShape>;

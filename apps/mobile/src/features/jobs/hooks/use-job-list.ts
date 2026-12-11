@@ -7,7 +7,7 @@ import type { JobListPage } from '@can-nguoi/shared';
 import { QUERY_KEYS } from '@/constants/query-keys';
 import { ApiError } from '@/lib/api/api-error';
 import { useServices } from '@/providers/services-provider';
-import { fetchJobPage } from '../api/jobs-api';
+import { fetchJobPage, type JobSearchParams } from '../api/jobs-api';
 import type { JobListState } from './job-list-state';
 
 const FIRST_PAGE = 1;
@@ -46,11 +46,12 @@ function toJobListState(query: JobListQuery): JobListState {
   };
 }
 
-export function useJobList(): JobListState {
+export function useJobList(search: JobSearchParams, isEnabled: boolean): JobListState {
   const { api } = useServices();
   const query = useInfiniteQuery({
-    queryKey: QUERY_KEYS.jobs.list({}),
-    queryFn: ({ pageParam }) => fetchJobPage(api, pageParam),
+    queryKey: QUERY_KEYS.jobs.list(search),
+    queryFn: ({ pageParam }) => fetchJobPage(api, pageParam, search),
+    enabled: isEnabled,
     initialPageParam: FIRST_PAGE,
     getNextPageParam: (last) => (last.hasMore ? last.page + 1 : undefined),
   });

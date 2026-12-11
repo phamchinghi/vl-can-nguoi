@@ -13,12 +13,16 @@ import { API_PATHS, QUERY_PARAMS } from '@/constants/api';
 import { ROUTES } from '@/constants/routes';
 import { TEST_IDS } from '@/constants/test-ids';
 import { ApiError } from '@/lib/api/api-error';
+import { resetSearchState } from '@/features/search';
 import { useSessionStore } from '@/store/session-store';
 import { createFakeApi, renderWithProviders } from '@/testing/render-with-providers';
 import { HomeScreen } from './home-screen';
 
 const mockPush = jest.fn();
-jest.mock('expo-router', () => ({ useRouter: () => ({ push: mockPush, replace: jest.fn() }) }));
+jest.mock('expo-router', () => ({
+  useRouter: () => ({ push: mockPush, replace: jest.fn(), setParams: jest.fn() }),
+  useLocalSearchParams: () => ({}),
+}));
 
 const NETWORK_STATUS = 0;
 const SERVER_STATUS = 500;
@@ -57,6 +61,7 @@ function loginAs(role: UserRole): void {
 }
 
 beforeEach(() => {
+  resetSearchState();
   mockPush.mockClear();
   useSessionStore.setState({ user: null });
 });

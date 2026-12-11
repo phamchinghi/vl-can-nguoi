@@ -76,3 +76,11 @@ export const JOB_EXPIRY_LIMITS = {
   askIfFilledAfterDays: 3,
   reminderBatchSize: 200,
 } as const;
+
+// FN-09: mức lương tối thiểu gợi ý theo hình thức lương.
+export const MIN_PAY_SUGGESTIONS = {
+  hourly: [20_000, 30_000, 50_000],
+  daily: [150_000, 200_000, 300_000],
+  monthly: [5_000_000, 7_000_000, 10_000_000],
+  piecework: [100_000, 200_000, 500_000],
+} as const;

@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { JobStatus } from '@can-nguoi/shared';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.client';
+import { JobFilterChain } from './filters/job-filter-chain';
 import type { JobListQuery, JobListResult, JobListRow } from './job-list.types';
 
 export const LIST_SELECT = {
@@ -40,10 +41,15 @@ export function toRow(job: PrismaListRow): JobListRow {
 
 @Injectable()
 export class JobListRepository {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly filters: JobFilterChain,
+  ) {}
 
-  async findPage({ now, offset, limit }: JobListQuery): Promise<JobListResult> {
-    const where = listableWhere(now);
+  async findPage({ now, offset, limit, criteria }: JobListQuery): Promise<JobListResult> {
+    const where: Prisma.JobWhereInput = {
+      AND: [listableWhere(now), ...(await this.filters.buildWhere(criteria))],
+    };
     const [jobs, total] = await this.prisma.$transaction([
       this.prisma.job.findMany({
         where,

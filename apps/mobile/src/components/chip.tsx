@@ -4,6 +4,7 @@ import { AppText } from './app-text';
 
 interface ChipProps {
   label: string;
+  accessibilityLabel?: string;
   isSelected?: boolean;
   onPress?: () => void;
 }
@@ -21,10 +22,11 @@ const styles = StyleSheet.create({
   selected: { borderColor: COLORS.accent, backgroundColor: COLORS.accentSoft },
 });
 
-export function Chip({ label, isSelected = false, onPress }: ChipProps) {
+export function Chip({ label, accessibilityLabel, isSelected = false, onPress }: ChipProps) {
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
       accessibilityState={{ selected: isSelected }}
       onPress={onPress}
       style={[styles.base, isSelected && styles.selected]}

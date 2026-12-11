@@ -61,5 +61,6 @@ export const FieldErrorCode = {
   JobFacebookInvalid: 'JOB_FACEBOOK_INVALID',
   JobContactRequired: 'JOB_CONTACT_REQUIRED',
   JobConsentRequired: 'JOB_CONSENT_REQUIRED',
+  SearchPayTypeRequired: 'SEARCH_PAY_TYPE_REQUIRED',
 } as const;
 export type FieldErrorCode = (typeof FieldErrorCode)[keyof typeof FieldErrorCode];
