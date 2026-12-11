@@ -3,6 +3,7 @@ import { API_BASE_URL } from '@/config/env';
 import { HttpApiClient } from '@/lib/api/api-client';
 import { StoredAuthSource } from '@/lib/api/stored-auth-source';
 import { SecureDraftStorage } from '@/lib/storage/draft-storage';
+import { SecureSearchStorage } from '@/lib/storage/search-storage';
 import { SecureSessionStorage } from '@/lib/storage/session-storage';
 import type { AuthTokens } from '@can-nguoi/shared';
 import type { Services } from './services-provider';
@@ -20,4 +21,5 @@ export const defaultServices: Services = {
   api: new HttpApiClient(API_BASE_URL, fetch, authSource),
   sessionStorage,
   draftStorage: new SecureDraftStorage(),
+  searchStorage: new SecureSearchStorage(),
 };

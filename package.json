@@ -6,6 +6,9 @@
     "node": ">=22"
   },
   "scripts": {
+    "stack:up": "docker compose -f docker-compose.dev.yml --profile app up -d --build",
+    "stack:down": "docker compose -f docker-compose.dev.yml --profile app down",
+    "stack:logs": "docker compose -f docker-compose.dev.yml logs -f api",
     "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",

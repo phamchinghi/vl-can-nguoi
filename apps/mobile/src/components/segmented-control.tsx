@@ -9,7 +9,7 @@ export interface SegmentOption<T extends string | number> {
 
 interface SegmentedControlProps<T extends string | number> {
   options: readonly SegmentOption<T>[];
-  value: T;
+  value: T | null;
   onChange: (value: T) => void;
 }
 

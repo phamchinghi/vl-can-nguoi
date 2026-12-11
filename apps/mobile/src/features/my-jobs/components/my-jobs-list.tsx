@@ -1,5 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import { MESSAGES, type EmployerJobSummary } from '@can-nguoi/shared';
+import { SkeletonJobList } from '@/components/skeleton-job-list';
 import { AppText } from '@/components/app-text';
 import { Button } from '@/components/button';
 import { SPACING } from '@/theme/tokens';
@@ -41,7 +42,7 @@ export function MyJobsList({ state, sheets, now }: MyJobsListProps) {
   if (state.hasError) {
     return <Button label={MESSAGES.common.retry} variant="secondary" onPress={state.retry} />;
   }
-  if (state.isLoading) return <AppText tone="muted">{MESSAGES.common.loading}</AppText>;
+  if (state.isLoading) return <SkeletonJobList />;
   const items = state.data?.items ?? [];
   if (items.length === 0) return <AppText tone="muted">{MESSAGES.myJobs.empty}</AppText>;
   return <JobCards items={items} sheets={sheets} now={now} />;

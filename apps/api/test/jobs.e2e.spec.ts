@@ -1,7 +1,15 @@
 import type { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import request from 'supertest';
-import { ErrorCode, JobStatus, LIST_LIMITS, type JobListPage } from '@can-nguoi/shared';
+import {
+  ErrorCode,
+  FieldErrorCode,
+  JobShift,
+  JobStatus,
+  LIST_LIMITS,
+  PayType,
+  type JobListPage,
+} from '@can-nguoi/shared';
 import { configureApp } from '../src/app.setup';
 import { Clock } from '../src/common/clock/clock';
 import { FakeClock } from '../src/modules/auth/testing/fake-clock';
@@ -147,5 +155,53 @@ describe('GET /jobs (FN-08)', () => {
 
     expect(response.status).toBe(400);
     expect((response.body as { code: string }).code).toBe(ErrorCode.ValidationFailed);
+  });
+});
+
+describe('GET /jobs bộ lọc (FN-09)', () => {
+  let harness: Harness;
+
+  beforeEach(async () => {
+    harness = await createHarness();
+  });
+
+  afterEach(async () => {
+    await harness.app.close();
+  });
+
+  it('chuyển các điều kiện trong URL thành tiêu chí tìm kiếm', async () => {
+    const query =
+      '?q=phu%20quan&categoryIds=a,b&areaIds=x&shifts=evening&payType=daily&minPay=200000&urgentOnly=true';
+    await fetchPage(harness.app, query);
+
+    expect(harness.jobs.lastCriteria).toEqual({
+      q: 'phu quan',
+      categoryIds: ['a', 'b'],
+      areaIds: ['x'],
+      shifts: [JobShift.Evening],
+      payType: PayType.Daily,
+      minPay: 200_000,
+      urgentOnly: true,
+    });
+  });
+
+  it('A2: từ khóa dưới 2 ký tự bị bỏ qua, vẫn trả danh sách', async () => {
+    const response = await fetchPage(harness.app, '?q=a');
+
+    expect(response.status).toBe(200);
+    expect(harness.jobs.lastCriteria.q).toBeUndefined();
+  });
+
+  it('nhập lương tối thiểu mà không chọn hình thức lương thì báo lỗi', async () => {
+    const response = await fetchPage(harness.app, '?minPay=200000');
+
+    expect(response.status).toBe(400);
+    expect(response.text).toContain(FieldErrorCode.SearchPayTypeRequired);
+  });
+
+  it('từ chối ca làm không có trong danh mục', async () => {
+    const response = await fetchPage(harness.app, '?shifts=midnight');
+
+    expect(response.status).toBe(400);
   });
 });

@@ -1,5 +1,6 @@
+import type { ReactElement } from 'react';
 import { FlatList, RefreshControl, StyleSheet } from 'react-native';
-import { MESSAGES, formatMessage } from '@can-nguoi/shared';
+import { MESSAGES } from '@can-nguoi/shared';
 import { AppText } from '@/components/app-text';
 import { TEST_IDS } from '@/constants/test-ids';
 import { JobCard, type JobCardData } from '@/components/job-card';
@@ -10,11 +11,11 @@ import {
   LIST_GAP,
   SPACING,
 } from '@/theme/tokens';
-import { JobListEmpty } from './job-list-empty';
 
 interface JobListProps {
   cards: JobCardData[];
-  total: number;
+  countLabel: string | null;
+  emptyState: ReactElement;
   isRefreshing: boolean;
   isLoadingMore: boolean;
   onRefresh: () => void;
@@ -32,11 +33,11 @@ const styles = StyleSheet.create({
   count: { paddingBottom: SPACING.sm },
 });
 
-function CountHeader({ total }: { total: number }) {
-  if (total === 0) return null;
+function CountHeader({ label }: { label: string | null }) {
+  if (!label) return null;
   return (
     <AppText variant="caption" tone="muted" style={styles.count}>
-      {formatMessage(MESSAGES.job.openCount, { count: total })}
+      {label}
     </AppText>
   );
 }
@@ -50,21 +51,27 @@ function LoadingMore({ isLoading }: { isLoading: boolean }) {
   );
 }
 
+function ListRefresh({
+  isRefreshing,
+  onRefresh,
+}: Pick<JobListProps, 'isRefreshing' | 'onRefresh'>) {
+  return (
+    <RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} tintColor={COLORS.accent} />
+  );
+}
+
 export function JobList(props: JobListProps) {
-  const { cards, total, isRefreshing, isLoadingMore, onRefresh, onEndReached, onOpenJob } = props;
   return (
     <FlatList
       testID={TEST_IDS.jobList}
-      data={cards}
+      data={props.cards}
       keyExtractor={(card) => card.id}
-      renderItem={({ item }) => <JobCard job={item} onPress={onOpenJob} />}
-      ListHeaderComponent={<CountHeader total={total} />}
-      ListEmptyComponent={<JobListEmpty />}
-      ListFooterComponent={<LoadingMore isLoading={isLoadingMore} />}
-      refreshControl={
-        <RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} tintColor={COLORS.accent} />
-      }
-      onEndReached={onEndReached}
+      renderItem={({ item }) => <JobCard job={item} onPress={props.onOpenJob} />}
+      ListHeaderComponent={<CountHeader label={props.countLabel} />}
+      ListEmptyComponent={props.emptyState}
+      ListFooterComponent={<LoadingMore isLoading={props.isLoadingMore} />}
+      refreshControl={<ListRefresh isRefreshing={props.isRefreshing} onRefresh={props.onRefresh} />}
+      onEndReached={props.onEndReached}
       onEndReachedThreshold={END_REACHED_THRESHOLD}
       contentContainerStyle={styles.content}
     />

@@ -24,7 +24,7 @@ export class JobsController {
   list(
     @Query(new ZodValidationPipe(jobListQuerySchema)) query: JobListQuery,
   ): Promise<JobListPage> {
-    return this.service.listPublic(query.page);
+    return this.service.listPublic(query);
   }
 
   @Get(':id')

@@ -1,4 +1,4 @@
-import type { JobShift, PayType } from '@can-nguoi/shared';
+import type { JobSearchCriteria, JobShift, PayType } from '@can-nguoi/shared';
 
 export interface JobListRow {
   id: string;
@@ -19,6 +19,7 @@ export interface JobListQuery {
   now: Date;
   offset: number;
   limit: number;
+  criteria: JobSearchCriteria;
 }
 
 export interface JobListResult {

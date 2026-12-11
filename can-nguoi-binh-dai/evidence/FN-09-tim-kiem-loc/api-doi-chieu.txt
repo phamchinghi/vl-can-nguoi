@@ -1,0 +1,8 @@
+API thật + CSDL thật (28 tin mẫu), GET /api/jobs
+q=thu hoach tom                  -> 1 tin "Cần 3 người thu hoạch tôm" (AC-03, không dấu)
+q=phu quan&shifts=evening        -> 1 tin
+payType=daily&minPay=200000      -> 4 tin, đều trả theo ngày >= 200.000
+payType=hourly&minPay=200000     -> 0 tin (AC-02: 200k/giờ không lọt vào lọc theo ngày)
+q=a                              -> bỏ qua (dưới 2 ký tự), 28 tin (A2)
+urgentOnly=true                  -> 2 tin
+minPay=1 (thiếu payType)         -> 400 SEARCH_PAY_TYPE_REQUIRED
