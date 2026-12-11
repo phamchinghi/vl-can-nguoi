@@ -6,6 +6,7 @@ import { Button } from '@/components/button';
 import { Screen } from '@/components/screen';
 import { TopNav } from '@/components/top-nav';
 import { ContactBlock } from '@/features/contact';
+import { ReportJobButton } from '@/features/reporting';
 import { SaveJobButton } from '@/features/saved';
 import { ShareJobButton } from '@/features/sharing';
 import { JobDetailBody } from '../components/job-detail-body';
@@ -33,6 +34,7 @@ function LoadedJob({ data, navigation }: LoadedProps) {
           <ShareJobButton jobId={data.job.id} />
         </>
       ) : null}
+      <ReportJobButton jobId={data.job.id} />
       <SimilarJobs items={data.similar} onOpen={navigation.openJob} />
     </>
   );

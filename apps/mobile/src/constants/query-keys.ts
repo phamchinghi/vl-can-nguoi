@@ -22,6 +22,7 @@ export const QUERY_KEYS = {
     list: (userId: string, status: string) => ['my-jobs', 'list', userId, status] as const,
     detail: (id: string) => ['my-jobs', 'detail', id] as const,
   },
+  report: { mine: (userId: string, jobId: string) => ['report', userId, jobId] as const },
   profile: { detail: (userId: string) => ['profile', userId] as const },
   post: { setup: (userId: string) => ['post', 'setup', userId] as const },
 } as const;

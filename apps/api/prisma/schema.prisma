@@ -276,15 +276,17 @@ model SavedJob {
 }
 
 model Report {
-  id          String       @id @default(uuid())
-  jobId       String
-  reporterId  String?
-  reason      ReportReason
-  note        String?
-  status      ReportStatus @default(new)
-  handledById String?
-  handledAt   DateTime?
-  createdAt   DateTime     @default(now())
+  id             String       @id @default(uuid())
+  jobId          String
+  reporterId     String?
+  reason         ReportReason
+  note           String?
+  status         ReportStatus @default(new)
+  handledById    String?
+  handledAt      DateTime?
+  // FN-15 A3: tài khoản gửi quá hạn mức báo cáo trong ngày; quản trị viên xem xét lạm dụng.
+  isAbuseFlagged Boolean      @default(false)
+  createdAt      DateTime     @default(now())
 
   job      Job   @relation(fields: [jobId], references: [id], onDelete: Cascade)
   reporter User? @relation("ReportReporter", fields: [reporterId], references: [id], onDelete: SetNull)

@@ -1,0 +1,14 @@
+FN-15 AC-01 / AC-02 – đối chiếu API và CSDL thật (curl, 11/12/2026)
+
+Tin a2e16473-... đang tuyển. Ba tài khoản khác nhau báo cáo lý do "scam".
+
+POST /api/jobs/<id>/reports (người 1)  -> 201 {"isReported":true}
+POST /api/jobs/<id>/reports (người 1 lần 2) -> 409 REPORT_ALREADY_SENT "Bạn đã báo cáo tin này"   (AC-02: chỉ tính một)
+GET  /api/jobs/<id>/reports/mine (người 1) -> {"isReported":true}                                  (A1)
+POST /api/jobs/<id>/reports (người 2)  -> 201
+POST /api/jobs/<id>/reports (người 3)  -> 201
+GET  /api/jobs/<id> (công khai)        -> 404                                                      (AC-01: biến mất khỏi danh sách/chi tiết công khai)
+
+CSDL sau báo cáo thứ ba:
+  Job.status = hidden, hiddenReason = "Tự động ẩn: nhiều người báo cáo"
+  ModerationLog: action=hide, reason="Tự động ẩn: nhiều người báo cáo"

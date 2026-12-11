@@ -64,5 +64,8 @@ export const FieldErrorCode = {
   SearchPayTypeRequired: 'SEARCH_PAY_TYPE_REQUIRED',
   InterestCategoriesTooMany: 'INTEREST_CATEGORIES_TOO_MANY',
   InterestAreasTooMany: 'INTEREST_AREAS_TOO_MANY',
+  ReportNoteRequired: 'REPORT_NOTE_REQUIRED',
+  ReportNoteTooLong: 'REPORT_NOTE_TOO_LONG',
+  ReportReasonInvalid: 'REPORT_REASON_INVALID',
 } as const;
 export type FieldErrorCode = (typeof FieldErrorCode)[keyof typeof FieldErrorCode];
