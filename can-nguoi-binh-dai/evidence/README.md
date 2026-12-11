@@ -10,5 +10,6 @@ Mỗi chức năng một thư mục `FN-xx-<tên>`, bên trong mỗi ca test m�
 | [FN-11-xem-lien-he](FN-11-xem-lien-he/README.md) | Xem liên hệ, Gọi / Zalo / Facebook | 10 |
 | [FN-05-dang-tin](FN-05-dang-tin/README.md) | Đăng tin tuyển | 5 |
 | [FN-06-quan-ly-tin](FN-06-quan-ly-tin/README.md) | Quản lý tin của tôi (sửa, đã tuyển đủ, gia hạn, xóa) | 4 |
+| [FN-21-het-han-tu-dong](FN-21-het-han-tu-dong/README.md) | Tự động hết hạn tin và nhắc người tuyển (chạy nền, không có màn hình) | 5 |
 
 Quy ước khi thêm chức năng mới: tạo `FN-xx-<tên-không-dấu>/`, mỗi ca `TCnn-<mô-tả-không-dấu>/`, ảnh `NN-<mô-tả>.png`, rồi thêm một dòng vào bảng trên.
