@@ -15,3 +15,8 @@ export function minutesToMillis(minutes: number): number {
 export function daysToMillis(days: number): number {
   return hoursToSeconds(days * TIME.hoursPerDay) * TIME.millisPerSecond;
 }
+
+// Ngày hết hạn của tin = thời điểm bắt đầu hiệu lực + số ngày (QT-03).
+export function addDays(from: Date, days: number): Date {
+  return new Date(from.getTime() + daysToMillis(days));
+}

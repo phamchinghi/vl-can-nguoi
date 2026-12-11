@@ -1,5 +1,12 @@
-import type { ReactNode } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import type { ReactNode, RefObject } from 'react';
+import {
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  StyleSheet,
+  View,
+  type ScrollViewInstance,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { BORDER_WIDTH, COLORS, SPACING } from '@/theme/tokens';
 
@@ -7,6 +14,7 @@ interface ScreenProps {
   children: ReactNode;
   footer?: ReactNode;
   topBar?: ReactNode;
+  scrollRef?: RefObject<ScrollViewInstance | null>;
 }
 
 const styles = StyleSheet.create({
@@ -23,7 +31,7 @@ const styles = StyleSheet.create({
 });
 
 // Màn đăng nhập/đăng ký nền trắng; nút chính ghim ở đáy theo bản mẫu.
-export function Screen({ children, footer, topBar }: ScreenProps) {
+export function Screen({ children, footer, topBar, scrollRef }: ScreenProps) {
   return (
     <SafeAreaView style={styles.safe}>
       {topBar}
@@ -32,6 +40,7 @@ export function Screen({ children, footer, topBar }: ScreenProps) {
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
         <ScrollView
+          ref={scrollRef}
           contentContainerStyle={[styles.content, !topBar && styles.contentNoBar]}
           keyboardShouldPersistTaps="handled"
         >

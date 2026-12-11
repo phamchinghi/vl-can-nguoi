@@ -1,4 +1,4 @@
-import type { JobShift, PayType } from '../constants/enums';
+import type { JobShift, JobStatus, PayType } from '../constants/enums';
 
 // Thẻ tin ở danh sách công khai. Không có liên hệ (BR-33).
 export interface JobListItem {
@@ -56,4 +56,39 @@ export interface JobContact {
   phone: string | null;
   zaloPhone: string | null;
   facebookUrl: string | null;
+}
+
+export interface CategoryOption {
+  id: string;
+  name: string;
+  icon: string;
+}
+
+// Mẫu tin soạn sẵn theo ngành (FN-05). Dùng để điền sẵn biểu mẫu.
+export interface JobTemplateOption {
+  id: string;
+  categoryId: string;
+  name: string;
+  hint: string;
+  icon: string;
+  title: string;
+  description: string;
+  shifts: JobShift[];
+  payType: PayType;
+}
+
+export interface CreateJobResponse {
+  id: string;
+  title: string;
+  status: JobStatus;
+  durationDays: number;
+  expiresAt: string | null;
+}
+
+// Hạn mức đăng tin và số đăng ký để điền sẵn biểu mẫu (FN-05).
+export interface PostingSetup {
+  activeCount: number;
+  maxActive: number;
+  canPost: boolean;
+  defaultPhone: string | null;
 }

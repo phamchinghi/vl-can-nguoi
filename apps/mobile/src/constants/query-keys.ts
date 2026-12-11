@@ -6,5 +6,10 @@ export const QUERY_KEYS = {
     // Khóa theo người dùng để liên hệ không lẫn sang tài khoản khác (BR-33).
     contact: (userId: string, id: string) => ['jobs', 'contact', userId, id] as const,
   },
-  catalog: { areas: ['catalog', 'areas'] as const },
+  catalog: {
+    areas: ['catalog', 'areas'] as const,
+    categories: ['catalog', 'categories'] as const,
+    templates: ['catalog', 'templates'] as const,
+  },
+  post: { setup: (userId: string) => ['post', 'setup', userId] as const },
 } as const;

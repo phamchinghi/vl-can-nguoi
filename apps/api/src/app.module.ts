@@ -6,6 +6,7 @@ import { LoggingModule } from './logging/logging.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { CatalogModule } from './modules/catalog/catalog.module';
 import { ContactsModule } from './modules/contacts/contacts.module';
+import { JobPostingModule } from './modules/job-posting/job-posting.module';
 import { JobsModule } from './modules/jobs/jobs.module';
 import { PrismaModule } from './prisma/prisma.client';
 import { RedisModule } from './redis/redis.module';
@@ -20,6 +21,7 @@ import { RedisModule } from './redis/redis.module';
     HealthModule,
     CatalogModule,
     JobsModule,
+    JobPostingModule,
     ContactsModule,
     AuthModule,
   ],

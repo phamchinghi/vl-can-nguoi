@@ -2,6 +2,7 @@ import { Tabs } from 'expo-router';
 import { MESSAGES } from '@can-nguoi/shared';
 import { TabIcon } from '@/components/tab-icon';
 import { TAB_ORDER, TabName } from '@/constants/tabs';
+import { usePostTabListeners } from '@/features/post';
 import { useVisibleTabs } from '@/features/auth/hooks/use-visible-tabs';
 import { BORDER_WIDTH, COLORS, FONT_FAMILY, FONT_SIZE, TAB_BAR_HEIGHT } from '@/theme/tokens';
 
@@ -27,12 +28,14 @@ const SCREEN_OPTIONS = {
 
 export default function TabsLayout() {
   const visibleTabs = useVisibleTabs();
+  const postListeners = usePostTabListeners();
   return (
     <Tabs screenOptions={SCREEN_OPTIONS}>
       {TAB_ORDER.map((name) => (
         <Tabs.Screen
           key={name}
           name={name}
+          listeners={name === TabName.Post ? postListeners : undefined}
           options={{
             title: TAB_TITLES[name],
             href: visibleTabs.includes(name) ? undefined : null,

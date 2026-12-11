@@ -1,10 +1,9 @@
 import { StyleSheet, View } from 'react-native';
-import { useRouter } from 'expo-router';
 import { MESSAGES, UserRole } from '@can-nguoi/shared';
 import { AppText } from '@/components/app-text';
 import { Button } from '@/components/button';
 import { Icon } from '@/components/icon';
-import { ROUTES } from '@/constants/routes';
+import { useOpenPostFlow } from '@/lib/navigation/use-open-post-flow';
 import { useSessionStore } from '@/store/session-store';
 import { BIG_ICON, COLORS, SPACING } from '@/theme/tokens';
 
@@ -22,10 +21,7 @@ const styles = StyleSheet.create({
 });
 
 function PostFirstButton() {
-  const router = useRouter();
-  return (
-    <Button label={MESSAGES.job.postFirst} onPress={() => router.push(ROUTES.post as never)} />
-  );
+  return <Button label={MESSAGES.job.postFirst} onPress={useOpenPostFlow()} />;
 }
 
 // FN-08 A1: chưa có tin nào; người tuyển có thêm nút đăng tin đầu tiên.
