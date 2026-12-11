@@ -143,6 +143,20 @@ export interface JobActionResult {
   expiresAt: string | null;
 }
 
+// FN-13: tin đã lưu kèm cờ còn tuyển để app làm mờ tin đã ngừng tuyển. Không có liên hệ (BR-33).
+export interface SavedJobItem extends JobListItem {
+  isRecruiting: boolean;
+}
+
+export interface SavedJobList {
+  items: SavedJobItem[];
+  total: number;
+}
+
+export interface SavedJobIds {
+  ids: string[];
+}
+
 // Kết quả bấm Chia sẻ (FN-12): liên kết công khai và nội dung sẵn để gửi. Không có liên hệ (BR-33).
 export interface JobShareResponse {
   url: string;

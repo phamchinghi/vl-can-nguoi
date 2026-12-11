@@ -21,6 +21,7 @@ interface JobListProps {
   onRefresh: () => void;
   onEndReached: () => void;
   onOpenJob: (id: string) => void;
+  onToggleSave?: (id: string) => void;
 }
 
 const styles = StyleSheet.create({
@@ -66,7 +67,9 @@ export function JobList(props: JobListProps) {
       testID={TEST_IDS.jobList}
       data={props.cards}
       keyExtractor={(card) => card.id}
-      renderItem={({ item }) => <JobCard job={item} onPress={props.onOpenJob} />}
+      renderItem={({ item }) => (
+        <JobCard job={item} onPress={props.onOpenJob} onToggleSave={props.onToggleSave} />
+      )}
       ListHeaderComponent={<CountHeader label={props.countLabel} />}
       ListEmptyComponent={props.emptyState}
       ListFooterComponent={<LoadingMore isLoading={props.isLoadingMore} />}

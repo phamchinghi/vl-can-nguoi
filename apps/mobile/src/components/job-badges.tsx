@@ -6,6 +6,7 @@ import { AppText } from './app-text';
 interface JobBadgesProps {
   isUrgent: boolean;
   isVerified: boolean;
+  isStopped?: boolean;
 }
 
 const styles = StyleSheet.create({
@@ -17,11 +18,18 @@ const styles = StyleSheet.create({
   },
   urgent: { backgroundColor: COLORS.urgentSoft },
   verified: { backgroundColor: COLORS.accentSoft },
+  stopped: { backgroundColor: COLORS.infoBg },
 });
 
-function Badge({ text, tone }: { text: string; tone: 'urgent' | 'accent' }) {
+const BADGE_BACKGROUND = {
+  urgent: styles.urgent,
+  accent: styles.verified,
+  muted: styles.stopped,
+} as const;
+
+function Badge({ text, tone }: { text: string; tone: 'urgent' | 'accent' | 'muted' }) {
   return (
-    <View style={[styles.badge, tone === 'urgent' ? styles.urgent : styles.verified]}>
+    <View style={[styles.badge, BADGE_BACKGROUND[tone]]}>
       <AppText variant="caption" tone={tone}>
         {text}
       </AppText>
@@ -29,12 +37,13 @@ function Badge({ text, tone }: { text: string; tone: 'urgent' | 'accent' }) {
   );
 }
 
-export function JobBadges({ isUrgent, isVerified }: JobBadgesProps) {
-  if (!isUrgent && !isVerified) return null;
+export function JobBadges({ isUrgent, isVerified, isStopped = false }: JobBadgesProps) {
+  if (!isUrgent && !isVerified && !isStopped) return null;
   return (
     <View style={styles.row}>
       {isUrgent ? <Badge text={MESSAGES.common.urgent} tone="urgent" /> : null}
       {isVerified ? <Badge text={MESSAGES.common.verified} tone="accent" /> : null}
+      {isStopped ? <Badge text={MESSAGES.saved.stopped} tone="muted" /> : null}
     </View>
   );
 }

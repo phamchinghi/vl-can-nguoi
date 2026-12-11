@@ -25,6 +25,7 @@ jest.mock('expo-router', () => ({
     back: jest.fn(),
     canGoBack: () => false,
   }),
+  usePathname: () => '/',
   useLocalSearchParams: () => ({ id: 'job-1' }),
 }));
 

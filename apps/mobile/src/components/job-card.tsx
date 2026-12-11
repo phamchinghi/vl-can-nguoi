@@ -1,9 +1,10 @@
 import type { IconName } from '@/constants/icon-paths';
 import { Pressable, StyleSheet, View } from 'react-native';
-import { BORDER_WIDTH, COLORS, ICON_SIZE, RADIUS, SPACING } from '@/theme/tokens';
+import { BORDER_WIDTH, COLORS, ICON_SIZE, RADIUS, SPACING, STOPPED_OPACITY } from '@/theme/tokens';
 import { AppText } from './app-text';
 import { Icon } from './icon';
 import { JobBadges } from './job-badges';
+import { SaveIconButton } from './save-icon-button';
 
 export interface JobCardData {
   id: string;
@@ -16,11 +17,14 @@ export interface JobCardData {
   postedText: string;
   isUrgent: boolean;
   isVerified: boolean;
+  isSaved?: boolean;
+  isStopped?: boolean;
 }
 
 interface JobCardProps {
   job: JobCardData;
   onPress?: (id: string) => void;
+  onToggleSave?: (id: string) => void;
 }
 
 const styles = StyleSheet.create({
@@ -33,6 +37,7 @@ const styles = StyleSheet.create({
     gap: SPACING.xs,
   },
   pay: { marginTop: SPACING.sm },
+  stopped: { opacity: STOPPED_OPACITY },
   meta: { flexDirection: 'row', flexWrap: 'wrap', columnGap: SPACING.lg, rowGap: SPACING.xs },
   metaItem: { flexDirection: 'row', alignItems: 'center', gap: SPACING.xs },
   foot: {
@@ -67,13 +72,16 @@ function JobMeta({ job }: { job: JobCardData }) {
   );
 }
 
-function JobFoot({ postedText }: { postedText: string }) {
+function JobFoot({ job, onToggleSave }: { job: JobCardData; onToggleSave?: (id: string) => void }) {
   return (
     <View style={styles.foot}>
       <AppText variant="caption" tone="muted">
-        {postedText}
+        {job.postedText}
       </AppText>
-      <Icon name="bookmark" color={COLORS.muted} />
+      <SaveIconButton
+        isSaved={job.isSaved ?? false}
+        onPress={onToggleSave ? () => onToggleSave(job.id) : undefined}
+      />
     </View>
   );
 }
@@ -81,7 +89,11 @@ function JobFoot({ postedText }: { postedText: string }) {
 function JobSummary({ job }: { job: JobCardData }) {
   return (
     <>
-      <JobBadges isUrgent={job.isUrgent} isVerified={job.isVerified} />
+      <JobBadges
+        isUrgent={job.isUrgent}
+        isVerified={job.isVerified}
+        isStopped={job.isStopped ?? false}
+      />
       <AppText variant="cardTitle" numberOfLines={2}>
         {job.title}
       </AppText>
@@ -95,17 +107,17 @@ function JobSummary({ job }: { job: JobCardData }) {
   );
 }
 
-export function JobCard({ job, onPress }: JobCardProps) {
+export function JobCard({ job, onPress, onToggleSave }: JobCardProps) {
   return (
     <Pressable
       accessibilityRole="button"
       disabled={!onPress}
       onPress={() => onPress?.(job.id)}
-      style={styles.card}
+      style={[styles.card, job.isStopped ? styles.stopped : null]}
     >
       <JobSummary job={job} />
       <JobMeta job={job} />
-      <JobFoot postedText={job.postedText} />
+      <JobFoot job={job} onToggleSave={onToggleSave} />
     </Pressable>
   );
 }
