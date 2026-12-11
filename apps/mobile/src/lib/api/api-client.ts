@@ -11,6 +11,8 @@ export interface RequestOptions {
 export interface ApiClient {
   get<T>(path: string, options?: RequestOptions): Promise<T>;
   post<T>(path: string, body: unknown, options?: RequestOptions): Promise<T>;
+  put<T>(path: string, body: unknown, options?: RequestOptions): Promise<T>;
+  delete<T>(path: string, options?: RequestOptions): Promise<T>;
 }
 
 interface ErrorBody {
@@ -21,6 +23,11 @@ interface ErrorBody {
 
 const HTTP_OK_MAX = 299;
 const NETWORK_STATUS = 0;
+
+function jsonInit(method: string, body: unknown): RequestInit {
+  const headers = { [HTTP_HEADERS.contentType]: HTTP_HEADERS.json };
+  return { method, headers, body: JSON.stringify(body) };
+}
 
 export class HttpApiClient implements ApiClient {
   constructor(
@@ -34,8 +41,15 @@ export class HttpApiClient implements ApiClient {
   }
 
   post<T>(path: string, body: unknown, options: RequestOptions = {}): Promise<T> {
-    const headers = { [HTTP_HEADERS.contentType]: HTTP_HEADERS.json };
-    return this.request<T>(path, { method: 'POST', headers, body: JSON.stringify(body) }, options);
+    return this.request<T>(path, jsonInit('POST', body), options);
+  }
+
+  put<T>(path: string, body: unknown, options: RequestOptions = {}): Promise<T> {
+    return this.request<T>(path, jsonInit('PUT', body), options);
+  }
+
+  delete<T>(path: string, options: RequestOptions = {}): Promise<T> {
+    return this.request<T>(path, { method: 'DELETE' }, options);
   }
 
   private async request<T>(path: string, init: RequestInit, options: RequestOptions): Promise<T> {

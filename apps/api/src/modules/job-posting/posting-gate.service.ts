@@ -32,13 +32,14 @@ export class PostingGate {
   }
 
   async assertAllowed(ownerId: string, input: PostingInput): Promise<void> {
-    await this.assertQuota(ownerId);
+    await this.assertCanOpenAnother(ownerId);
     await this.assertDailyLimit(ownerId);
     await this.assertCatalog(input);
     this.assertStartDate(input.startDate);
   }
 
-  private async assertQuota(ownerId: string): Promise<void> {
+  // A2 của FN-05 và A3 của FN-06 dùng chung hạn mức tin đang mở.
+  async assertCanOpenAnother(ownerId: string): Promise<void> {
     const quota = await this.getSetup(ownerId);
     if (quota.canPost) return;
     throw new AppError(ErrorCode.JobActiveLimitReached, { params: { max: quota.maxActive } });

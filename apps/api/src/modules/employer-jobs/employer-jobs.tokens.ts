@@ -1,0 +1,1 @@
+export const EMPLOYER_JOB_STORE = Symbol('EMPLOYER_JOB_STORE');

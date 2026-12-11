@@ -11,6 +11,8 @@ export function createFakeApi(responses: Record<string, unknown> = {}): ApiClien
   return {
     get: jest.fn(async (path: string) => responses[path]),
     post: jest.fn(async (path: string) => responses[path]),
+    put: jest.fn(async (path: string) => responses[path]),
+    delete: jest.fn(async (path: string) => responses[path]),
   } as unknown as ApiClient;
 }
 

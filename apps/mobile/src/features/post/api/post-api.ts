@@ -1,6 +1,8 @@
 import type {
   CategoryOption,
   CreateJobResponse,
+  EmployerJobDetail,
+  JobActionResult,
   JobTemplateOption,
   PostingSetup,
 } from '@can-nguoi/shared';
@@ -24,4 +26,16 @@ export function fetchCategories(client: ApiClient): Promise<CategoryOption[]> {
 
 export function createJob(client: ApiClient, input: PostingInput): Promise<CreateJobResponse> {
   return client.post(API_PATHS.jobs, input, AUTHENTICATED);
+}
+
+export function fetchEmployerJobDetail(client: ApiClient, id: string): Promise<EmployerJobDetail> {
+  return client.get(API_PATHS.employerJob(id), AUTHENTICATED);
+}
+
+export function updateJob(
+  client: ApiClient,
+  id: string,
+  input: PostingInput,
+): Promise<JobActionResult> {
+  return client.put(API_PATHS.employerJob(id), input, AUTHENTICATED);
 }

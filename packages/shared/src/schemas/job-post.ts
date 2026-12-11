@@ -61,26 +61,38 @@ export function defaultDuration(isUrgent: boolean): number {
 
 type PostFields = z.infer<typeof baseSchema> & z.infer<typeof jobContactFieldsSchema>;
 
-function checkCrossFields(value: PostFields, ctx: z.RefinementCtx): void {
+type PayAndContact = Pick<PostFields, 'payFrom' | 'payTo' | 'phone' | 'zaloPhone' | 'facebookUrl'>;
+
+function checkPayAndContact(value: PayAndContact, ctx: z.RefinementCtx): void {
   if (value.payTo !== undefined && value.payTo < value.payFrom) {
     ctx.addIssue({ code: 'custom', path: ['payTo'], message: FieldErrorCode.JobPayToBelowFrom });
-  }
-  if (!allowedDurations(value.isUrgent).includes(value.durationDays)) {
-    ctx.addIssue({
-      code: 'custom',
-      path: ['durationDays'],
-      message: FieldErrorCode.JobDurationNotAllowed,
-    });
   }
   if (!hasAnyContact(value)) {
     ctx.addIssue({ code: 'custom', path: ['phone'], message: FieldErrorCode.JobContactRequired });
   }
 }
 
+function checkCrossFields(value: PostFields, ctx: z.RefinementCtx): void {
+  checkPayAndContact(value, ctx);
+  if (allowedDurations(value.isUrgent).includes(value.durationDays)) return;
+  ctx.addIssue({
+    code: 'custom',
+    path: ['durationDays'],
+    message: FieldErrorCode.JobDurationNotAllowed,
+  });
+}
+
 export const createJobSchema = baseSchema
   .extend(jobContactFieldsSchema.shape)
   .superRefine(checkCrossFields);
 
+// FN-06: sửa tin giữ nguyên hạn và sự đồng ý đã có, nên không có hai trường này.
+export const editJobSchema = baseSchema
+  .omit({ durationDays: true, isConsentGiven: true })
+  .extend(jobContactFieldsSchema.shape)
+  .superRefine(checkPayAndContact);
+
 export type CreateJobInput = z.infer<typeof createJobSchema>;
+export type EditJobInput = z.infer<typeof editJobSchema>;
 // Giá trị người dùng nhập ở biểu mẫu, trước khi Zod làm tròn lương và chuẩn hóa số.
 export type CreateJobFormValues = z.input<typeof createJobSchema>;

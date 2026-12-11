@@ -1,4 +1,4 @@
-import type { JobShift, JobStatus, PayType } from '../constants/enums';
+import type { JobAction, JobShift, JobStatus, PayType } from '../constants/enums';
 
 // Thẻ tin ở danh sách công khai. Không có liên hệ (BR-33).
 export interface JobListItem {
@@ -91,4 +91,54 @@ export interface PostingSetup {
   maxActive: number;
   canPost: boolean;
   defaultPhone: string | null;
+}
+
+// FN-06: một dòng trong "Tin của tôi".
+export interface EmployerJobSummary {
+  id: string;
+  title: string;
+  status: JobStatus;
+  isUrgent: boolean;
+  expiresAt: string | null;
+  viewCount: number;
+  contactClickCount: number;
+  hiddenReason: string | null;
+  actions: JobAction[];
+}
+
+export type EmployerJobCounts = Record<
+  'active' | 'pending_review' | 'filled' | 'expired' | 'hidden',
+  number
+>;
+
+export interface EmployerJobList {
+  items: EmployerJobSummary[];
+  counts: EmployerJobCounts;
+}
+
+// FN-06: dữ liệu để mở lại biểu mẫu khi Sửa hoặc Đăng lại. Có liên hệ vì chỉ chủ tin xem được.
+export interface EmployerJobDetail {
+  id: string;
+  status: JobStatus;
+  categoryId: string;
+  areaId: string;
+  title: string;
+  description: string | null;
+  shifts: JobShift[];
+  workHours: string | null;
+  startDate: string;
+  payType: PayType;
+  payFrom: number;
+  payTo: number | null;
+  payNote: string | null;
+  slots: number;
+  addressDetail: string | null;
+  isUrgent: boolean;
+  contact: JobContact;
+}
+
+export interface JobActionResult {
+  id: string;
+  status: JobStatus;
+  expiresAt: string | null;
 }

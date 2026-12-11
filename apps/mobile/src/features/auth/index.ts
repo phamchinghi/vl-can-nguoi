@@ -7,3 +7,4 @@ export { ProfileScreen } from './screens/profile-screen';
 export { useSessionExpiry } from './hooks/use-session-expiry';
 export { useLoginRedirect } from './hooks/use-login-redirect';
 export { useAuthFlowStore } from './state/auth-flow-store';
+export { useContactAdmin } from './hooks/use-contact-admin';
