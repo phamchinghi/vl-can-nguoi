@@ -1,6 +1,6 @@
 import { useLocalSearchParams } from 'expo-router';
 import { MESSAGES, type JobDetailResponse } from '@can-nguoi/shared';
-import { AppText } from '@/components/app-text';
+import { SkeletonJobDetail } from '@/components/skeleton-job-detail';
 import { Banner } from '@/components/banner';
 import { Button } from '@/components/button';
 import { Screen } from '@/components/screen';
@@ -39,7 +39,7 @@ export function JobDetailScreen() {
       topBar={<TopNav onBack={navigation.goBack} />}
       footer={detail.data?.job.isRecruiting ? <ContactBlock jobId={id} /> : undefined}
     >
-      {detail.isLoading ? <AppText tone="muted">{MESSAGES.common.loading}</AppText> : null}
+      {detail.isLoading ? <SkeletonJobDetail /> : null}
       {detail.isNotFound ? <JobRemoved onGoHome={navigation.goHome} /> : null}
       {detail.hasError ? (
         <Button label={MESSAGES.common.retry} variant="secondary" onPress={detail.retry} />
