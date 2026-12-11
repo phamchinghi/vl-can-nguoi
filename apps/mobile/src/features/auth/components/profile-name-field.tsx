@@ -2,7 +2,7 @@ import { Controller, type Control } from 'react-hook-form';
 import { MESSAGES, UserRole, type ProfileFormValues } from '@can-nguoi/shared';
 import { TextField } from '@/components/text-field';
 import { useAuthFlowStore } from '../state/auth-flow-store';
-import { getFieldMessage } from './field-message';
+import { getFieldMessage } from '@/lib/field-message';
 
 const COPY = {
   [UserRole.Employer]: {

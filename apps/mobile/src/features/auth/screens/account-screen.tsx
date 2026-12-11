@@ -5,19 +5,31 @@ import { Button } from '@/components/button';
 import { Screen } from '@/components/screen';
 import { ROUTES } from '@/constants/routes';
 import { useSessionStore } from '@/store/session-store';
+import { LogoutButton } from '../components/logout-button';
+
+function MyJobsButton() {
+  const router = useRouter();
+  return (
+    <Button
+      label={MESSAGES.myJobs.title}
+      variant="secondary"
+      onPress={() => router.push(ROUTES.myJobs as never)}
+    />
+  );
+}
 
 function MemberSection({ user }: { user: SessionUser }) {
   const router = useRouter();
   return (
     <>
       <AppText>{formatMessage(MESSAGES.auth.greeting, { name: user.displayName })}</AppText>
-      {user.role === UserRole.Employer ? (
-        <Button
-          label={MESSAGES.myJobs.title}
-          variant="secondary"
-          onPress={() => router.push(ROUTES.myJobs as never)}
-        />
-      ) : null}
+      <Button
+        label={MESSAGES.profile.openButton}
+        variant="secondary"
+        onPress={() => router.push(ROUTES.myProfile as never)}
+      />
+      {user.role === UserRole.Employer ? <MyJobsButton /> : null}
+      <LogoutButton />
     </>
   );
 }

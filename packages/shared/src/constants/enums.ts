@@ -7,6 +7,10 @@ export const UserRole = {
 } as const;
 export type UserRole = (typeof UserRole)[keyof typeof UserRole];
 
+// FN-03 A2: người tuyển đổi vai trò khi còn tin Đang tuyển.
+export const ActiveJobsAction = { Close: 'close', Keep: 'keep' } as const;
+export type ActiveJobsAction = (typeof ActiveJobsAction)[keyof typeof ActiveJobsAction];
+
 export const AccountStatus = {
   Active: 'active',
   Locked: 'locked',

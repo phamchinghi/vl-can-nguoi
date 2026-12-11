@@ -62,5 +62,7 @@ export const FieldErrorCode = {
   JobContactRequired: 'JOB_CONTACT_REQUIRED',
   JobConsentRequired: 'JOB_CONSENT_REQUIRED',
   SearchPayTypeRequired: 'SEARCH_PAY_TYPE_REQUIRED',
+  InterestCategoriesTooMany: 'INTEREST_CATEGORIES_TOO_MANY',
+  InterestAreasTooMany: 'INTEREST_AREAS_TOO_MANY',
 } as const;
 export type FieldErrorCode = (typeof FieldErrorCode)[keyof typeof FieldErrorCode];

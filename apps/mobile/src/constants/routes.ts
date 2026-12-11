@@ -7,6 +7,7 @@ export const ROUTES = {
   otp: '/otp',
   role: '/role',
   profile: '/profile',
+  myProfile: '/my-profile',
   locked: '/locked',
   newJobTemplate: '/new-job/template',
   newJobForm: '/new-job/form',

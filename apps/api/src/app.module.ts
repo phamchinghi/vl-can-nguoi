@@ -10,6 +10,7 @@ import { EmployerJobsModule } from './modules/employer-jobs/employer-jobs.module
 import { JobExpiryModule } from './modules/job-expiry/job-expiry.module';
 import { JobPostingModule } from './modules/job-posting/job-posting.module';
 import { JobsModule } from './modules/jobs/jobs.module';
+import { ProfileModule } from './modules/profile/profile.module';
 import { SavedJobsModule } from './modules/saved-jobs/saved-jobs.module';
 import { SharingModule } from './modules/sharing/sharing.module';
 import { PrismaModule } from './prisma/prisma.client';
@@ -29,6 +30,7 @@ import { RedisModule } from './redis/redis.module';
     EmployerJobsModule,
     JobExpiryModule,
     ContactsModule,
+    ProfileModule,
     SavedJobsModule,
     SharingModule,
     AuthModule,
