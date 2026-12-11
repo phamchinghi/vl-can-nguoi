@@ -1,0 +1,2 @@
+# POST /api/jobs/0ad0cae2-4474-48b6-b36a-afe8cbe6dbd0/shares
+{"url":"http://localhost:3000/viec/0ad0cae2-4474-48b6-b36a-afe8cbe6dbd0-can-3-nguoi-thu-hoach-tom-sang-mai","message":"Cần 3 người thu hoạch tôm sáng mai\nLương 300.000 đ/ngày · Ca Sáng · Khu vực Thị trấn Bình Đại\nhttp://localhost:3000/viec/0ad0cae2-4474-48b6-b36a-afe8cbe6dbd0-can-3-nguoi-thu-hoach-tom-sang-mai"}

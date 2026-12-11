@@ -6,6 +6,7 @@ import { Button } from '@/components/button';
 import { Screen } from '@/components/screen';
 import { TopNav } from '@/components/top-nav';
 import { ContactBlock } from '@/features/contact';
+import { ShareJobButton } from '@/features/sharing';
 import { JobDetailBody } from '../components/job-detail-body';
 import { JobRemoved } from '../components/job-removed';
 import { SimilarJobs } from '../components/similar-jobs';
@@ -25,6 +26,7 @@ function LoadedJob({ data, navigation }: LoadedProps) {
     <>
       {data.job.isRecruiting ? null : <Banner text={MESSAGES.job.stoppedNotice} />}
       <JobDetailBody job={data.job} view={view} />
+      {data.job.isRecruiting ? <ShareJobButton jobId={data.job.id} /> : null}
       <SimilarJobs items={data.similar} onOpen={navigation.openJob} />
     </>
   );

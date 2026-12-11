@@ -1,0 +1,14 @@
+# Thẻ xem trước khi dán link (GET /viec/<mã>-<tiêu-đề>)
+<title>Cần 3 người thu hoạch tôm sáng mai | Cần Người</title>
+<meta name="description" content="Lương 300.000 đ/ngày · Ca Sáng · Khu vực Thị trấn Bình Đại"/>
+<meta property="og:title" content="Cần 3 người thu hoạch tôm sáng mai"/>
+<meta property="og:description" content="Lương 300.000 đ/ngày · Ca Sáng · Khu vực Thị trấn Bình Đại"/>
+<meta property="og:site_name" content="Cần Người"/>
+<meta property="og:locale" content="vi_VN"/>
+<meta property="og:image" content="http://localhost:3000/viec/0ad0cae2-4474-48b6-b36a-afe8cbe6dbd0-x/opengraph-image?60e44bff60d43da5"/>
+<meta property="og:image:type" content="image/png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:type" content="website"/>
+<meta name="twitter:description" content="Lương 300.000 đ/ngày · Ca Sáng · Khu vực Thị trấn Bình Đại"/>
+Số điện thoại trong HTML: không có
