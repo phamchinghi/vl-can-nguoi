@@ -1,10 +1,13 @@
 import { createContext, useContext, type ReactNode } from 'react';
 import type { ApiClient } from '@/lib/api/api-client';
+import type { PostFormValues } from '@/features/post';
+import type { DraftStorage } from '@/lib/storage/draft-storage';
 import type { SessionStorage } from '@/lib/storage/session-storage';
 
 export interface Services {
   api: ApiClient;
   sessionStorage: SessionStorage;
+  draftStorage: DraftStorage<PostFormValues>;
 }
 
 const ServicesContext = createContext<Services | null>(null);

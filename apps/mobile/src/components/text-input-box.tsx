@@ -10,6 +10,7 @@ import {
   PHONE_PREFIX_GAP,
   RADIUS,
   SPACING,
+  TEXTAREA_MIN_HEIGHT,
 } from '@/theme/tokens';
 import { AppText } from './app-text';
 
@@ -35,6 +36,12 @@ const styles = StyleSheet.create({
     boxShadow: `0 0 0 ${FOCUS_RING_WIDTH}px ${COLORS.accentSoft}`,
   },
   error: { borderColor: COLORS.urgent },
+  multiline: {
+    height: undefined,
+    minHeight: TEXTAREA_MIN_HEIGHT,
+    alignItems: 'flex-start',
+    paddingVertical: SPACING.md,
+  },
   prefix: {
     paddingRight: PHONE_PREFIX_GAP,
     borderRightWidth: BORDER_WIDTH,
@@ -43,10 +50,25 @@ const styles = StyleSheet.create({
   input: { flex: 1, fontFamily: FONT_FAMILY.regular, fontSize: FONT_SIZE.body, color: COLORS.text },
 });
 
+interface BoxState {
+  isMultiline: boolean | undefined;
+  isFocused: boolean;
+  hasError: boolean;
+}
+
+function boxStyle({ isMultiline, isFocused, hasError }: BoxState) {
+  return [
+    styles.box,
+    isMultiline && styles.multiline,
+    isFocused && styles.focused,
+    hasError && styles.error,
+  ];
+}
+
 export function TextInputBox({ prefix, hasError, style, ...rest }: TextInputBoxProps) {
   const [isFocused, setIsFocused] = useState(false);
   return (
-    <View style={[styles.box, isFocused && styles.focused, hasError && styles.error]}>
+    <View style={boxStyle({ isMultiline: rest.multiline, isFocused, hasError })}>
       {prefix ? (
         <AppText tone="muted" style={styles.prefix}>
           {prefix}

@@ -104,7 +104,9 @@ describe('ContactBlock (FN-11)', () => {
     const storage = createFakeStorage();
     const message = formatMessage(MESSAGES.errors[ErrorCode.AccountLocked], { reason: 'Spam' });
     const error = new ApiError(ErrorCode.AccountLocked, message, { status: FORBIDDEN_STATUS });
-    await renderWithProviders(<ContactBlock jobId={JOB_ID} />, apiFailing(error), storage);
+    await renderWithProviders(<ContactBlock jobId={JOB_ID} />, apiFailing(error), {
+      sessionStorage: storage,
+    });
     await waitFor(() => expect(mockReplace).toHaveBeenCalledWith(ROUTES.locked));
     expect(storage.clear).toHaveBeenCalled();
     await act(async () => undefined);

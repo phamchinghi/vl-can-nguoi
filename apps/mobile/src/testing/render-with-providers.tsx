@@ -2,6 +2,8 @@ import type { ReactElement } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render } from '@testing-library/react-native';
 import type { ApiClient } from '@/lib/api/api-client';
+import type { PostFormValues } from '@/features/post';
+import type { DraftStorage } from '@/lib/storage/draft-storage';
 import type { SessionStorage } from '@/lib/storage/session-storage';
 import { ServicesProvider } from '@/providers/services-provider';
 
@@ -16,12 +18,31 @@ export function createFakeStorage(): SessionStorage {
   return { load: jest.fn(), save: jest.fn(), clear: jest.fn() };
 }
 
+export function createFakeDraftStorage(): DraftStorage<PostFormValues> {
+  return {
+    loadDraft: jest.fn(async () => null),
+    saveDraft: jest.fn(async () => undefined),
+    clearDraft: jest.fn(async () => undefined),
+    loadConsent: jest.fn(async () => false),
+    saveConsent: jest.fn(async () => undefined),
+  };
+}
+
+export interface StorageOverrides {
+  sessionStorage?: SessionStorage;
+  draftStorage?: DraftStorage<PostFormValues>;
+}
+
 export async function renderWithProviders(
   ui: ReactElement,
   api: ApiClient = createFakeApi(),
-  sessionStorage: SessionStorage = createFakeStorage(),
+  storages: StorageOverrides = {},
 ) {
-  const services = { api, sessionStorage };
+  const services = {
+    api,
+    sessionStorage: storages.sessionStorage ?? createFakeStorage(),
+    draftStorage: storages.draftStorage ?? createFakeDraftStorage(),
+  };
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false, gcTime: Infinity } },
   });

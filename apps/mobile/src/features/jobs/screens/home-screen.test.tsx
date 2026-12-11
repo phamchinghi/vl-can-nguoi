@@ -92,7 +92,7 @@ describe('HomeScreen (FN-08)', () => {
     loginAs(UserRole.Employer);
     await renderWithProviders(<HomeScreen />, createFakeApi({ [pageUrl(1)]: buildPage([]) }));
     await fireEvent.press(await screen.findByText(MESSAGES.job.postFirst));
-    expect(mockPush).toHaveBeenCalledWith(ROUTES.post);
+    expect(mockPush).toHaveBeenCalledWith(ROUTES.newJobTemplate);
   });
 
   it('loads the next page when the list end is reached', async () => {
