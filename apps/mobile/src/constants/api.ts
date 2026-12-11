@@ -13,6 +13,10 @@ export const API_PATHS = {
   templates: '/catalog/templates',
   postingSetup: '/employer/posting-setup',
   jobs: '/jobs',
+  employerJobs: '/employer/jobs',
+  employerJob: (id: string) => `/employer/jobs/${id}`,
+  employerJobFill: (id: string) => `/employer/jobs/${id}/fill`,
+  employerJobExtend: (id: string) => `/employer/jobs/${id}/extend`,
   jobDetail: (id: string) => `/jobs/${id}`,
   jobContact: (id: string) => `/jobs/${id}/contact`,
   jobContactClicks: (id: string) => `/jobs/${id}/contact/clicks`,
@@ -26,4 +30,4 @@ export const HTTP_HEADERS = {
 export const BEARER_PREFIX = 'Bearer ';
 export const UNAUTHORIZED_STATUS = 401;
 
-export const QUERY_PARAMS = { page: 'page' } as const;
+export const QUERY_PARAMS = { page: 'page', status: 'status' } as const;

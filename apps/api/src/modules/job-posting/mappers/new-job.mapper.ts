@@ -1,4 +1,4 @@
-import { JobStatus, addDays } from '@can-nguoi/shared';
+import { JobStatus, addDays, type EditJobInput } from '@can-nguoi/shared';
 import type { NewJobData, PostingInput } from '../job-posting.types';
 
 export interface NewJobContext {
@@ -10,7 +10,7 @@ export interface NewJobContext {
 
 const orNull = <T>(value: T | undefined): T | null => value ?? null;
 
-function toContent(input: PostingInput) {
+export function toContent(input: EditJobInput) {
   return {
     categoryId: input.categoryId,
     areaId: input.areaId,
@@ -25,7 +25,7 @@ function toContent(input: PostingInput) {
   };
 }
 
-function toPay(input: PostingInput) {
+export function toPay(input: EditJobInput) {
   return {
     payType: input.payType,
     payFrom: input.payFrom,
@@ -35,7 +35,7 @@ function toPay(input: PostingInput) {
 }
 
 // BR-33: liên hệ đi vào bảng riêng, không lẫn vào nội dung tin.
-function toContact(input: PostingInput): NewJobData['contact'] {
+export function toContact(input: EditJobInput): NewJobData['contact'] {
   return {
     phone: orNull(input.phone),
     zaloPhone: orNull(input.zaloPhone),

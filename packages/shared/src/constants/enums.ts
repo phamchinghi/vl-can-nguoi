@@ -107,3 +107,14 @@ export const CatalogType = {
   ReportReason: 'report_reason',
 } as const;
 export type CatalogType = (typeof CatalogType)[keyof typeof CatalogType];
+
+// FN-06: thao tác người tuyển làm được trên một tin, tùy trạng thái.
+export const JobAction = {
+  Edit: 'edit',
+  Fill: 'fill',
+  Extend: 'extend',
+  Repost: 'repost',
+  Delete: 'delete',
+  ViewReason: 'view_reason',
+} as const;
+export type JobAction = (typeof JobAction)[keyof typeof JobAction];

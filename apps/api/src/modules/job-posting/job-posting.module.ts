@@ -18,6 +18,7 @@ import { SuspiciousKeywordRepository } from './suspicious-keyword.repository';
 @Module({
   imports: [AuthModule, CatalogModule],
   controllers: [JobPostingController],
+  exports: [PostingGate, PostingReview],
   providers: [
     JobPostingService,
     PostingGate,

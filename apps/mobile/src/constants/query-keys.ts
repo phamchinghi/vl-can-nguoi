@@ -11,5 +11,10 @@ export const QUERY_KEYS = {
     categories: ['catalog', 'categories'] as const,
     templates: ['catalog', 'templates'] as const,
   },
+  myJobs: {
+    all: ['my-jobs'] as const,
+    list: (userId: string, status: string) => ['my-jobs', 'list', userId, status] as const,
+    detail: (id: string) => ['my-jobs', 'detail', id] as const,
+  },
   post: { setup: (userId: string) => ['post', 'setup', userId] as const },
 } as const;
