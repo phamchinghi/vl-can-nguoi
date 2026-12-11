@@ -8,5 +8,6 @@ Mỗi chức năng một thư mục `FN-xx-<tên>`, bên trong mỗi ca test m�
 | [FN-08-danh-sach-tin](FN-08-danh-sach-tin/README.md) | Danh sách tin (Trang chủ) | 9 |
 | [FN-10-chi-tiet-tin](FN-10-chi-tiet-tin/README.md) | Xem chi tiết tin | 7 |
 | [FN-11-xem-lien-he](FN-11-xem-lien-he/README.md) | Xem liên hệ, Gọi / Zalo / Facebook | 10 |
+| [FN-05-dang-tin](FN-05-dang-tin/README.md) | Đăng tin tuyển | 5 |
 
 Quy ước khi thêm chức năng mới: tạo `FN-xx-<tên-không-dấu>/`, mỗi ca `TCnn-<mô-tả-không-dấu>/`, ảnh `NN-<mô-tả>.png`, rồi thêm một dòng vào bảng trên.
