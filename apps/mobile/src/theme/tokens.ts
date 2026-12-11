@@ -26,6 +26,7 @@ export const COLORS = {
 export const SPACING = { xs: 4, sm: 8, md: 10, lg: 14, xl: 16, xxl: 24 } as const;
 export const RADIUS = { card: 12, control: 8, pill: 999 } as const;
 export const BORDER_WIDTH = 1;
+export const STOPPED_OPACITY = 0.55;
 export const HIT_SLOP_MIN = 40;
 export const HIT_SLOP = { top: 10, bottom: 10, left: 10, right: 10 } as const;
 export const BUTTON_HEIGHT = 46;

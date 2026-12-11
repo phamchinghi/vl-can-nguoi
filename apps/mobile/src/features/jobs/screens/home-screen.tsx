@@ -17,7 +17,7 @@ import { JobListEmpty } from '../components/job-list-empty';
 import { JobListError } from '../components/job-list-error';
 import { OfflineNotice } from '../components/offline-notice';
 import type { JobListState } from '../hooks/job-list-state';
-import { useJobCards } from '../hooks/use-job-cards';
+import { useSaveableCards } from '../hooks/use-saveable-cards';
 import { useJobList } from '../hooks/use-job-list';
 import { useJobNavigation } from '../hooks/use-job-navigation';
 
@@ -38,7 +38,7 @@ function toCountLabel({ list, isSearching, keyword }: HomeBodyProps): string | n
 
 function HomeBody(props: HomeBodyProps) {
   const { list, isSearching } = props;
-  const cards = useJobCards(list.items);
+  const { cards, toggleSave } = useSaveableCards(list.items);
   const { openJob } = useJobNavigation();
   if (list.isLoading) return <SkeletonJobList />;
   if (list.hasError) return <JobListError onRetry={list.refresh} />;
@@ -52,6 +52,7 @@ function HomeBody(props: HomeBodyProps) {
       onRefresh={list.refresh}
       onEndReached={list.loadMore}
       onOpenJob={openJob}
+      onToggleSave={toggleSave}
     />
   );
 }

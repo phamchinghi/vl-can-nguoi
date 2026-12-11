@@ -21,6 +21,7 @@ import { HomeScreen } from './home-screen';
 const mockPush = jest.fn();
 jest.mock('expo-router', () => ({
   useRouter: () => ({ push: mockPush, replace: jest.fn(), setParams: jest.fn() }),
+  usePathname: () => '/',
   useLocalSearchParams: () => ({}),
 }));
 

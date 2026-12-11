@@ -1,6 +1,5 @@
-import { MESSAGES } from '@can-nguoi/shared';
-import { PlaceholderScreen } from '@/components/placeholder-screen';
+import { SavedScreen } from '@/features/saved/screens/saved-screen';
 
 export default function Screen() {
-  return <PlaceholderScreen title={MESSAGES.tabs.saved} />;
+  return <SavedScreen />;
 }

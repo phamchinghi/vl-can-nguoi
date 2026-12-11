@@ -6,6 +6,7 @@ interface IconProps {
   name: IconName;
   color: string;
   size?: number;
+  isFilled?: boolean;
 }
 
 type Shape = (typeof ICONS)[IconName];
@@ -41,9 +42,15 @@ function ShapePaths({ shape }: { shape: Shape }) {
   );
 }
 
-export function Icon({ name, color, size = ICON_SIZE.base }: IconProps) {
+export function Icon({ name, color, size = ICON_SIZE.base, isFilled = false }: IconProps) {
   return (
-    <Svg width={size} height={size} viewBox={ICON_VIEWBOX} fill="none" stroke={color}>
+    <Svg
+      width={size}
+      height={size}
+      viewBox={ICON_VIEWBOX}
+      fill={isFilled ? color : 'none'}
+      stroke={color}
+    >
       <ShapeBasics shape={ICONS[name]} />
       <ShapePaths shape={ICONS[name]} />
     </Svg>
