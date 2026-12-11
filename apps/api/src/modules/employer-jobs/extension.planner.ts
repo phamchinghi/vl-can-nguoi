@@ -24,6 +24,6 @@ export class ExtensionPlanner {
       now,
     });
     if (record.status === JobStatus.Expired) await this.gate.assertCanOpenAnother(record.ownerId);
-    return { status: JobStatus.Active, expiresAt, refreshedAt: now };
+    return { status: JobStatus.Active, expiresAt, refreshedAt: now, expiringReminderSentAt: null };
   }
 }
