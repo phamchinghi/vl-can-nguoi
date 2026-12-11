@@ -5,6 +5,7 @@ import { AppText } from '@/components/app-text';
 import { Button } from '@/components/button';
 import { Icon } from '@/components/icon';
 import { Screen } from '@/components/screen';
+import { ShareJobButton } from '@/features/sharing';
 import { ROUTES } from '@/constants/routes';
 import { BIG_ICON, COLORS, SPACING } from '@/theme/tokens';
 import { usePostDraftStore } from '../state/post-draft-store';
@@ -49,6 +50,17 @@ function ResultAction({ result, isPending }: { result: CreateJobResponse; isPend
   return <Button label={label} onPress={() => router.replace(target as never)} />;
 }
 
+function ResultActions({ result, isPending }: { result: CreateJobResponse; isPending: boolean }) {
+  return (
+    <View style={styles.actions}>
+      {isPending ? null : (
+        <ShareJobButton jobId={result.id} label={MESSAGES.share.afterPostButton} />
+      )}
+      <ResultAction result={result} isPending={isPending} />
+    </View>
+  );
+}
+
 // Kết quả đăng: Đang tuyển (hiện ngay) hoặc Chờ duyệt (A1).
 export function ResultScreen() {
   const result = usePostDraftStore((state) => state.result);
@@ -63,9 +75,7 @@ export function ResultScreen() {
         <AppText tone="muted" style={styles.text}>
           {texts.body}
         </AppText>
-        <View style={styles.actions}>
-          <ResultAction result={result} isPending={isPending} />
-        </View>
+        <ResultActions result={result} isPending={isPending} />
       </View>
     </Screen>
   );
