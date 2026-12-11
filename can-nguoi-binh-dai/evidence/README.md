@@ -12,5 +12,6 @@ Mỗi chức năng một thư mục `FN-xx-<tên>`, bên trong mỗi ca test m�
 | [FN-06-quan-ly-tin](FN-06-quan-ly-tin/README.md) | Quản lý tin của tôi (sửa, đã tuyển đủ, gia hạn, xóa) | 4 |
 | [FN-21-het-han-tu-dong](FN-21-het-han-tu-dong/README.md) | Tự động hết hạn tin và nhắc người tuyển (chạy nền, không có màn hình) | 5 |
 | [FN-09-tim-kiem-loc](FN-09-tim-kiem-loc/README.md) | Tìm kiếm và lọc tin | 4 |
+| [FN-13-luu-tin](FN-13-luu-tin/README.md) | Lưu tin, tab Đã lưu, khách lưu rồi đăng nhập | 3 |
 
 Quy ước khi thêm chức năng mới: tạo `FN-xx-<tên-không-dấu>/`, mỗi ca `TCnn-<mô-tả-không-dấu>/`, ảnh `NN-<mô-tả>.png`, rồi thêm một dòng vào bảng trên.
