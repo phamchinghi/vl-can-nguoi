@@ -44,6 +44,8 @@ export interface JobLifecyclePatch {
   status?: JobStatus;
   expiresAt?: Date | null;
   refreshedAt?: Date;
+  // FN-21: gia hạn thì được nhắc lại cho kỳ hạn mới.
+  expiringReminderSentAt?: null;
 }
 
 export interface JobUpdate {

@@ -68,3 +68,11 @@ export const NOTIFICATION_LIMITS = {
 export const STATS_LIMITS = {
   viewDedupeHours: 24,
 } as const;
+
+// FN-21: tác vụ chạy định kỳ hết hạn tin và nhắc người tuyển.
+export const JOB_EXPIRY_LIMITS = {
+  sweepEveryMinutes: 15,
+  remindBeforeExpiryHours: 24,
+  askIfFilledAfterDays: 3,
+  reminderBatchSize: 200,
+} as const;

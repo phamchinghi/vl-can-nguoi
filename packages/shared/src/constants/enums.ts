@@ -118,3 +118,10 @@ export const JobAction = {
   ViewReason: 'view_reason',
 } as const;
 export type JobAction = (typeof JobAction)[keyof typeof JobAction];
+
+// FN-21: loại nhắc gửi cho người tuyển; mỗi loại chỉ gửi một lần cho mỗi tin.
+export const OwnerReminderKind = {
+  ExpiringSoon: 'expiring_soon',
+  AskIfFilled: 'ask_if_filled',
+} as const;
+export type OwnerReminderKind = (typeof OwnerReminderKind)[keyof typeof OwnerReminderKind];

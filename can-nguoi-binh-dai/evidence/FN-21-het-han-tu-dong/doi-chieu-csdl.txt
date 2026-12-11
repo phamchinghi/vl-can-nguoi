@@ -1,0 +1,4 @@
+Tin đang tuyển, đặt expiresAt lùi 10 phút, thêm job 'sweep-jobs' vào hàng đợi 'job-expiry' (Redis thật):
+  trạng thái sau 4 giây: expired
+  GET /api/jobs chứa mã tin: 0 lần
+(Đã trả tin demo về active, hạn +7 ngày sau khi thử.)
