@@ -14,6 +14,7 @@ export const AUTH_LIMITS = {
   refreshTokenDays: 90,
   minAgeYears: 15,
   roleChangesPerDay: 3,
+  roleChangeWindowHours: 24,
 } as const;
 
 export const JOB_LIMITS = {

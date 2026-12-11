@@ -1,4 +1,4 @@
-import { AccountStatus } from '@can-nguoi/shared';
+import { AccountStatus, type UserRole } from '@can-nguoi/shared';
 import type { AccountRecord, NewAccount } from '../account.types';
 
 export class InMemoryUserRepository {
@@ -32,6 +32,25 @@ export class InMemoryUserRepository {
   seedOwner(id: string): void {
     const record = { ...this.createdShape(), id, role: 'employer' as const };
     this.byPhone.set(`owner-${id}`, record);
+  }
+
+  phoneOf(id: string): string | undefined {
+    return [...this.byPhone.entries()].find(([, account]) => account.id === id)?.[0];
+  }
+
+  changeRole(id: string, role: UserRole): AccountRecord | null {
+    const phone = this.phoneOf(id);
+    const account = phone ? this.byPhone.get(phone) : undefined;
+    if (!phone || !account) return null;
+    const updated = { ...account, role };
+    this.byPhone.set(phone, updated);
+    return updated;
+  }
+
+  updateProfile(id: string, fields: { displayName: string; areaId: string }): void {
+    const phone = this.phoneOf(id);
+    const account = phone ? this.byPhone.get(phone) : undefined;
+    if (phone && account) this.byPhone.set(phone, { ...account, ...fields });
   }
 
   lock(phone: string, reason: string): void {
