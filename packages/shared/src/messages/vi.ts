@@ -153,6 +153,9 @@ export const MESSAGES = {
     [FieldErrorCode.JobConsentRequired]: 'Bạn cần đồng ý hiển thị liên hệ để đăng tin',
     [FieldErrorCode.InterestCategoriesTooMany]: 'Chọn tối đa 5 ngành nghề',
     [FieldErrorCode.InterestAreasTooMany]: 'Chọn tối đa 5 khu vực',
+    [FieldErrorCode.ReportNoteRequired]: 'Vui lòng mô tả vấn đề',
+    [FieldErrorCode.ReportNoteTooLong]: 'Ghi chú tối đa {max} ký tự',
+    [FieldErrorCode.ReportReasonInvalid]: 'Vui lòng chọn lý do',
   } satisfies Record<FieldErrorCode, string>,
   saved: {
     save: 'Lưu tin',
@@ -391,6 +394,11 @@ export const MESSAGES = {
     send: 'Gửi báo cáo',
     thanks: 'Cảm ơn bạn, quản trị viên sẽ xem xét trong 24 giờ',
     alreadySent: 'Đã báo cáo',
+    autoHideReason: 'Tự động ẩn: nhiều người báo cáo',
+    reasonTitle: 'Lý do báo cáo',
+    noteLabel: 'Ghi chú',
+    notePlaceholder: 'Mô tả thêm (không bắt buộc)',
+    noteRequiredPlaceholder: 'Mô tả vấn đề bạn gặp',
   },
   notification: {
     newJob: 'Việc mới: {title} – {pay} – {area}',

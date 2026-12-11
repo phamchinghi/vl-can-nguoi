@@ -25,6 +25,8 @@ export const API_PATHS = {
   profile: '/me/profile',
   role: '/me/role',
   jobShares: (id: string) => `/jobs/${id}/shares`,
+  jobReports: (id: string) => `/jobs/${id}/reports`,
+  jobReportMine: (id: string) => `/jobs/${id}/reports/mine`,
   jobContact: (id: string) => `/jobs/${id}/contact`,
   jobContactClicks: (id: string) => `/jobs/${id}/contact/clicks`,
 } as const;
