@@ -20,6 +20,8 @@ import { OtpThrottleStore } from '../src/modules/auth/ports/otp-throttle-store';
 import { RefreshTokenRepository } from '../src/modules/auth/refresh-token.repository';
 import { UserRepository } from '../src/modules/auth/user.repository';
 import { AreaRepository } from '../src/modules/catalog/area.repository';
+import { CategoryRepository } from '../src/modules/catalog/category.repository';
+import { TemplateRepository } from '../src/modules/catalog/template.repository';
 import { FakeClock } from '../src/modules/auth/testing/fake-clock';
 import {
   InMemoryAreaRepository,
@@ -64,6 +66,10 @@ async function createHarness(): Promise<Harness> {
     .useValue(new InMemoryRefreshTokenRepository())
     .overrideProvider(AreaRepository)
     .useValue(new InMemoryAreaRepository())
+    .overrideProvider(CategoryRepository)
+    .useValue({})
+    .overrideProvider(TemplateRepository)
+    .useValue({})
     .compile();
   const app = module.createNestApplication();
   configureApp(app);

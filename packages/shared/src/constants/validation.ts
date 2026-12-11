@@ -37,3 +37,9 @@ export const PAY_FORMAT = {
 
 // Họ tên/tên quán không được chứa số điện thoại hoặc đường link (FSD FN-01).
 export const CONTACT_IN_TEXT_PATTERN = /(\d[\s.-]?){9,}|https?:\/\/|www\.|\.(com|vn|net)\b/i;
+
+export const ISO_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+
+// QT-07: chặn ngôn ngữ cho thấy tuyển người dưới 15 tuổi.
+export const UNDERAGE_TEXT_PATTERN =
+  /dưới\s*15\s*tuổi|\b(?:[5-9]|1[0-4])\s*tuổi\b|trẻ\s*(?:em|con)\s*(?:đi\s*)?làm/i;
