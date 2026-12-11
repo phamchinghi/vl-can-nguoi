@@ -34,5 +34,6 @@ import { JobsService } from './jobs.service';
     },
     { provide: JOB_DETAIL_SOURCE, useClass: JobDetailRepository },
   ],
+  exports: [JOB_DETAIL_SOURCE],
 })
 export class JobsModule {}

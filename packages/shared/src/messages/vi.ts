@@ -168,6 +168,20 @@ export const MESSAGES = {
     loadFailed: 'Không tải được danh sách đã lưu',
     actionFailed: 'Không thực hiện được, thử lại sau',
   },
+  share: {
+    button: 'Chia sẻ',
+    afterPostButton: 'Chia sẻ lên Zalo/Facebook',
+    summary: 'Lương {pay} · Ca {shift} · Khu vực {area}',
+    message: '{title}\n{summary}\n{url}',
+    shareFailed: 'Không chia sẻ được tin này, thử lại sau',
+    webOpenInApp: 'Mở ứng dụng Cần Người để xem số điện thoại và liên hệ ngay.',
+    webStopped: 'Tin này đã ngừng tuyển',
+    webNotFound: 'Tin không tồn tại hoặc đã bị gỡ',
+    webAbout: 'Mô tả công việc',
+    webWhere: 'Địa điểm',
+    webSlots: 'Cần {count} người',
+    webHome: 'Xem thêm việc làm',
+  },
   job: {
     safetyNotice:
       'Không đặt cọc, không đóng phí, không đưa giấy tờ gốc để nhận việc. Gặp trường hợp này hãy bấm Báo cáo.',
