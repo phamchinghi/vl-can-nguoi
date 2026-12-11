@@ -142,3 +142,9 @@ export interface JobActionResult {
   status: JobStatus;
   expiresAt: string | null;
 }
+
+// Kết quả bấm Chia sẻ (FN-12): liên kết công khai và nội dung sẵn để gửi. Không có liên hệ (BR-33).
+export interface JobShareResponse {
+  url: string;
+  message: string;
+}

@@ -84,3 +84,6 @@ export const MIN_PAY_SUGGESTIONS = {
   monthly: [5_000_000, 7_000_000, 10_000_000],
   piecework: [100_000, 200_000, 500_000],
 } as const;
+
+// FSD FN-12: liên kết chia sẻ dạng /viec/<mã-tin>-<tiêu-đề-không-dấu>.
+export const SHARE_LINK = { pathPrefix: '/viec', slugTitleMaxLength: 60 } as const;
