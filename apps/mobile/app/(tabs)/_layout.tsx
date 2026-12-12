@@ -11,6 +11,7 @@ const TAB_TITLES: Record<TabName, string> = {
   [TabName.Saved]: MESSAGES.tabs.saved,
   [TabName.Post]: MESSAGES.tabs.post,
   [TabName.Account]: MESSAGES.tabs.account,
+  [TabName.Moderation]: MESSAGES.tabs.moderation,
 };
 
 const SCREEN_OPTIONS = {

@@ -88,3 +88,10 @@ export const MIN_PAY_SUGGESTIONS = {
 
 // FSD FN-12: liên kết chia sẻ dạng /viec/<mã-tin>-<tiêu-đề-không-dấu>.
 export const SHARE_LINK = { pathPrefix: '/viec', slugTitleMaxLength: 60 } as const;
+
+// FN-16: mục trong hàng chờ quá hạn xử lý thì hiện màu đỏ.
+export const MODERATION_LIMITS = {
+  handleWithinHours: 24,
+  queuePageSize: 50,
+  repeatScamSuggestLock: 2,
+} as const;

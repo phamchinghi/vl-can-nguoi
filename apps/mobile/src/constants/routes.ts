@@ -3,6 +3,8 @@ export const ROUTES = {
   saved: '/saved',
   post: '/post',
   account: '/account',
+  moderation: '/moderation',
+  review: (id: string) => `/review/${id}`,
   login: '/login',
   otp: '/otp',
   role: '/role',
