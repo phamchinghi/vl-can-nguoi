@@ -17,5 +17,6 @@ Mỗi chức năng một thư mục `FN-xx-<tên>`, bên trong mỗi ca test m�
 | [FN-03-ho-so-doi-vai-tro](FN-03-ho-so-doi-vai-tro/README.md) | Hồ sơ, đổi vai trò | 3 |
 | [FN-02-dang-xuat](FN-02-dang-xuat/README.md) | Đăng xuất | 1 |
 | [FN-15-bao-cao-tin](FN-15-bao-cao-tin/README.md) | Báo cáo tin vi phạm, tự ẩn khi đủ 3 người | 4 |
+| [FN-16-kiem-duyet](FN-16-kiem-duyet/README.md) | Hàng chờ kiểm duyệt, xem xét và xử lý tin | 4 |
 
 Quy ước khi thêm chức năng mới: tạo `FN-xx-<tên-không-dấu>/`, mỗi ca `TCnn-<mô-tả-không-dấu>/`, ảnh `NN-<mô-tả>.png`, rồi thêm một dòng vào bảng trên.

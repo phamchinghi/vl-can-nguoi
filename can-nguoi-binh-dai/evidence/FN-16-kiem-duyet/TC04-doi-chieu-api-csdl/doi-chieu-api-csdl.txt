@@ -1,0 +1,12 @@
+FN-16 – đối chiếu API và CSDL thật (curl, 12/12/2026). Tài khoản quản trị: người dùng role=admin.
+
+Người tìm việc gọi GET /api/admin/moderation/queue            -> 403
+GET /api/admin/moderation/queue (admin)                       -> 4 mục: lừa đảo x2, từ khóa x1, khác x1; lừa đảo đứng đầu, mục cũ hơn trước
+GET /api/admin/moderation/items/<tin chờ duyệt>               -> matchedKeywords ["đặt cọc"], decisions [approve, hide, delete]
+POST .../actions {"decision":"hide"}                          -> 400 MODERATION_REASON_REQUIRED   (AC-02)
+POST .../actions {"decision":"approve"}                       -> 201 {"status":"active"}          (AC-01)
+GET /api/jobs/<id> (công khai)                                -> 200, tin hiện công khai
+CSDL: Job.status=active, expiresAt = lúc duyệt + 7 ngày; ModerationLog action=approve, actorId là quản trị viên.
+
+POST .../actions {"decision":"hide","reason":"scam"} (tin bị báo cáo lừa đảo, qua giao diện)
+CSDL: Job.status=hidden, hiddenReason="Lừa đảo"; ModerationLog action=hide, reason="Lừa đảo"; báo cáo của tin chuyển resolved.

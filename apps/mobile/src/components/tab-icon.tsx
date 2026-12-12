@@ -9,6 +9,7 @@ const TAB_ICONS: Record<TabName, IconName> = {
   [TabName.Saved]: 'bookmark',
   [TabName.Post]: 'plus',
   [TabName.Account]: 'user',
+  [TabName.Moderation]: 'shield',
 };
 
 const styles = StyleSheet.create({

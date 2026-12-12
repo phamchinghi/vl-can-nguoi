@@ -34,6 +34,8 @@ export const ErrorCode = {
   SavedJobsFull: 'SAVED_JOBS_FULL',
   ReportAlreadySent: 'REPORT_ALREADY_SENT',
   ReportDailyLimitReached: 'REPORT_DAILY_LIMIT_REACHED',
+  ModerationItemNotFound: 'MODERATION_ITEM_NOT_FOUND',
+  ModerationDecisionNotAllowed: 'MODERATION_DECISION_NOT_ALLOWED',
   CatalogItemInUse: 'CATALOG_ITEM_IN_USE',
 } as const;
 export type ErrorCode = (typeof ErrorCode)[keyof typeof ErrorCode];
@@ -67,5 +69,7 @@ export const FieldErrorCode = {
   ReportNoteRequired: 'REPORT_NOTE_REQUIRED',
   ReportNoteTooLong: 'REPORT_NOTE_TOO_LONG',
   ReportReasonInvalid: 'REPORT_REASON_INVALID',
+  ModerationReasonRequired: 'MODERATION_REASON_REQUIRED',
+  ModerationDecisionInvalid: 'MODERATION_DECISION_INVALID',
 } as const;
 export type FieldErrorCode = (typeof FieldErrorCode)[keyof typeof FieldErrorCode];

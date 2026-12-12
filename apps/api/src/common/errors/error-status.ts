@@ -31,5 +31,7 @@ export const ERROR_HTTP_STATUS: Record<ErrorCode, HttpStatus> = {
   [ErrorCode.SavedJobsFull]: HttpStatus.CONFLICT,
   [ErrorCode.ReportAlreadySent]: HttpStatus.CONFLICT,
   [ErrorCode.ReportDailyLimitReached]: HttpStatus.TOO_MANY_REQUESTS,
+  [ErrorCode.ModerationItemNotFound]: HttpStatus.NOT_FOUND,
+  [ErrorCode.ModerationDecisionNotAllowed]: HttpStatus.CONFLICT,
   [ErrorCode.CatalogItemInUse]: HttpStatus.CONFLICT,
 };

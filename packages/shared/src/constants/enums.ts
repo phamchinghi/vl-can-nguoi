@@ -129,3 +129,30 @@ export const OwnerReminderKind = {
   AskIfFilled: 'ask_if_filled',
 } as const;
 export type OwnerReminderKind = (typeof OwnerReminderKind)[keyof typeof OwnerReminderKind];
+
+// FN-16: nhóm trong hàng chờ kiểm duyệt, theo thứ tự ưu tiên giảm dần.
+export const ModerationGroup = {
+  Scam: 'scam',
+  AutoHidden: 'auto_hidden',
+  Keyword: 'keyword',
+  Other: 'other',
+} as const;
+export type ModerationGroup = (typeof ModerationGroup)[keyof typeof ModerationGroup];
+
+export const ModerationDecision = {
+  Approve: 'approve',
+  Restore: 'restore',
+  Hide: 'hide',
+  Delete: 'delete',
+  Dismiss: 'dismiss',
+} as const;
+export type ModerationDecision = (typeof ModerationDecision)[keyof typeof ModerationDecision];
+
+export const ModerationReason = {
+  Scam: 'scam',
+  FeeRequired: 'fee_required',
+  Inappropriate: 'inappropriate',
+  WrongInfo: 'wrong_info',
+  Other: 'other',
+} as const;
+export type ModerationReason = (typeof ModerationReason)[keyof typeof ModerationReason];

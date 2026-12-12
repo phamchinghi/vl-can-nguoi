@@ -1,7 +1,16 @@
 // Kho chữ tiếng Việt duy nhất của hệ thống (app, web, API dùng chung).
 // Chỗ điền tham số viết dạng {name}, dùng formatMessage để thay.
 import { ErrorCode, FieldErrorCode } from '../constants/error-codes';
-import { JobShift, JobStatus, PayType, ReportReason, UserRole } from '../constants/enums';
+import {
+  JobShift,
+  JobStatus,
+  ModerationDecision,
+  ModerationGroup,
+  ModerationReason,
+  PayType,
+  ReportReason,
+  UserRole,
+} from '../constants/enums';
 
 export const MESSAGES = {
   common: {
@@ -125,6 +134,9 @@ export const MESSAGES = {
     [ErrorCode.SavedJobsFull]: 'Danh sách đã đầy, hãy bỏ bớt tin cũ',
     [ErrorCode.ReportAlreadySent]: 'Bạn đã báo cáo tin này',
     [ErrorCode.ReportDailyLimitReached]: 'Bạn đã gửi quá nhiều báo cáo hôm nay',
+    [ErrorCode.ModerationItemNotFound]: 'Mục này không còn trong hàng chờ',
+    [ErrorCode.ModerationDecisionNotAllowed]:
+      'Không thực hiện được hành động này với tin đang ở trạng thái hiện tại',
     [ErrorCode.CatalogItemInUse]: 'Mục đang được {count} tin sử dụng, chỉ có thể ẩn',
   } satisfies Record<ErrorCode, string>,
   fieldErrors: {
@@ -156,6 +168,8 @@ export const MESSAGES = {
     [FieldErrorCode.ReportNoteRequired]: 'Vui lòng mô tả vấn đề',
     [FieldErrorCode.ReportNoteTooLong]: 'Ghi chú tối đa {max} ký tự',
     [FieldErrorCode.ReportReasonInvalid]: 'Vui lòng chọn lý do',
+    [FieldErrorCode.ModerationReasonRequired]: 'Vui lòng chọn lý do',
+    [FieldErrorCode.ModerationDecisionInvalid]: 'Hành động không hợp lệ',
   } satisfies Record<FieldErrorCode, string>,
   saved: {
     save: 'Lưu tin',
@@ -399,6 +413,49 @@ export const MESSAGES = {
     noteLabel: 'Ghi chú',
     notePlaceholder: 'Mô tả thêm (không bắt buộc)',
     noteRequiredPlaceholder: 'Mô tả vấn đề bạn gặp',
+  },
+  moderation: {
+    queueTitle: 'Hàng chờ kiểm duyệt',
+    queueEmpty: 'Không có mục nào đang chờ',
+    summary: '{count} mục đang chờ',
+    filterAll: 'Tất cả',
+    chipLabel: '{name} · {count}',
+    loadFailed: 'Không tải được dữ liệu kiểm duyệt',
+    detailTitle: 'Xem xét tin',
+    waitingHours: '{count} giờ',
+    reportsCount: '{count} báo cáo',
+    ownerViolations: '{count} vi phạm trước',
+    keywordTag: 'Từ khóa: “{keyword}”',
+    reasonLabel: 'Lý do (bắt buộc khi ẩn/xóa)',
+    noteLabel: 'Ghi chú thêm',
+    reportsTitle: 'Báo cáo của người dùng',
+    ownerTitle: 'Người đăng',
+    contentTitle: 'Nội dung tin',
+    suggestLock: 'Người đăng có nhiều tin bị xóa vì lừa đảo, nên cân nhắc khóa tài khoản.',
+    done: 'Đã xử lý',
+    notifyApproved: 'Tin “{title}” đã được duyệt',
+    notifyHidden: 'Tin “{title}” đã bị ẩn. Lý do: {reason}',
+    notifyDeleted: 'Tin “{title}” đã bị xóa. Lý do: {reason}',
+    group: {
+      [ModerationGroup.Scam]: 'Báo cáo lừa đảo',
+      [ModerationGroup.AutoHidden]: 'Tự động ẩn',
+      [ModerationGroup.Keyword]: 'Từ khóa đáng ngờ',
+      [ModerationGroup.Other]: 'Khác',
+    } satisfies Record<ModerationGroup, string>,
+    decision: {
+      [ModerationDecision.Approve]: 'Duyệt',
+      [ModerationDecision.Restore]: 'Khôi phục',
+      [ModerationDecision.Hide]: 'Ẩn',
+      [ModerationDecision.Delete]: 'Xóa',
+      [ModerationDecision.Dismiss]: 'Bỏ qua báo cáo',
+    } satisfies Record<ModerationDecision, string>,
+    reason: {
+      [ModerationReason.Scam]: 'Lừa đảo',
+      [ModerationReason.FeeRequired]: 'Yêu cầu đặt cọc, thu phí',
+      [ModerationReason.Inappropriate]: 'Nội dung không phù hợp',
+      [ModerationReason.WrongInfo]: 'Thông tin sai sự thật',
+      [ModerationReason.Other]: 'Lý do khác',
+    } satisfies Record<ModerationReason, string>,
   },
   notification: {
     newJob: 'Việc mới: {title} – {pay} – {area}',
